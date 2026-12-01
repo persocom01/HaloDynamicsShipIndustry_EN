@@ -828,7 +828,7 @@ Turning to the Director, he says: ""You've brought along quite an interesting as
 
 That strange calling sensation doesn't return. You can't tell whether it has given up, or whether the Professor has nothing to do with it after all.
 
-The Director laughs as well. It is a laugh unlike anything you've ever seen from her. She shakes her head. ""$playerName $SirOrMadam, there's no one else here.""",HSITC2Think:(silence),
+The Director laughs as well. It is a laugh unlike anything you've ever seen from her. She shakes her head. ""$SirOrMadam, there's no one else here.""",HSITC2Think:(silence),
 HSITC2VisitRUN,DialogOptionSelected,$option == HSITC2RUN,,"You don't wait for the Professor's reply. None of this matters anymore. You turn away, leaving the conversation, playing out behind you like an answering machine, behind you in the study.
 
 Once you realized everything you've seen is an illusion, the house's spell had lost much of its power. You finally hear a buzzing sound, one that has been going on for a long time. The warm air inside the house gradually grows cold and lifeless.

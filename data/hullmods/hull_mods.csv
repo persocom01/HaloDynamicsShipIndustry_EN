@@ -23,8 +23,8 @@ Light Torpedo Scheme,HSI_LightTorpDesign,2,,Halo Dynamics Ship Industry,"special
 Incompatible with Expanded Missile Racks.
 ",,,graphics/icons/hullmods/HSI_TorpedoDesign.png
 Arbalétrier,HSI_Arbaletrier,2,,Halo Dynamics Ship Industry,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIArbaletrier,Greatly reduces the time required to repair weapons and engines (in combat).,,,graphics/icons/hullmods/HSI_Halo.png
-Entrophy Feedback System,HSI_EntrophyFeedbackSystem,2,,Halo Dynamics Ship Industry,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIEntrophyFeedbackSystem,,,,graphics/icons/hullmods/HSI_EntrophyFeedback.png
-Entrophy Feedback Capacitor,HSI_EntropyFeedbackCapacitor,2,,Halo Dynamics Ship Industry,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIEntropyFeedbackCapacitor,,,,graphics/icons/hullmods/HSI_EntrophyFeedback.png
+Entropy Feedback System,HSI_EntropyFeedbackSystem,2,,Halo Dynamics Ship Industry,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIEntropyFeedbackSystem,,,,graphics/icons/hullmods/HSI_EntrophyFeedback.png
+Entropy Feedback Capacitor,HSI_EntropyFeedbackCapacitor,2,,Halo Dynamics Ship Industry,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIEntropyFeedbackCapacitor,,,,graphics/icons/hullmods/HSI_EntrophyFeedback.png
 Matrix Targeting,HSI_MatrixTargeting,2,,Halo Dynamics Ship Industry,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIMatrixTargeting,"When friendly vessels are within approximately %s of this ship, extend their range by %s. Extends the range of this ship by %s.
 Has a well-balanced range.",,,graphics/icons/hullmods/HSI_MatrixTargeting.png
 Enhanced Sensors,HSI_EnhancedSensor,2,,Halo Dynamics Ship Industry,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIEnhancedSensor,Increases the ship's in-combat vision range.,,,graphics/icons/hullmods/HSI_MatrixTargeting.png

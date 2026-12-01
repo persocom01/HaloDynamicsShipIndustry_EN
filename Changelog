@@ -306,7 +306,7 @@ charge recovery rate 0.05->0.0333
 
 Bug Fixes
 Fixed hull damage causing crew/marine losses during bar mission with the Director
-Fixed Ephemeral Entrophy Feedback System overcounting stacks
+Fixed Ephemeral Entropy Feedback System overcounting stacks
 Fixed incorrect damage nullification during active venting
 Fixed Butterfly-class incorrectly reducing (instead of increasing) max HP on respawn
 Fixed HPSID HiNet cumulative reward calculation
