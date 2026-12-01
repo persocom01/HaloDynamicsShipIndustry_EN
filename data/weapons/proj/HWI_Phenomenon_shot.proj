@@ -2,7 +2,7 @@
 	"id":"HWI_Phenomenon_shot",
 	"specClass":"missile",
 	"missileType":"ROCKET",
-	"onFireEffect":"data.weapons.scripts.proj.HWIPhenomenonEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIPhenomenonEffect",
 	#"sprite":"graphics/missiles/shell_gauss_cannon.png",
 	"sprite":"",
 	"size":[10,14],	

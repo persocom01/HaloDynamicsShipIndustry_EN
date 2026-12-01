@@ -1,7 +1,7 @@
 {
     "displayName": "Defense",
     "fluxCapacitors": 50,
-    "fluxVents": 37,
+    "fluxVents": 42,
     "goalVariant": true,
     "hullId": "HSI_Oath",
     "hullMods": [

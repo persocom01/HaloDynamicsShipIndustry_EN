@@ -1,5 +1,135 @@
-1.7.0
+1.8.0
+New Additions
+Ships
+Ripple-class Destroyer Flagship
+A state-of-the-art destroyer serving as the flagship of a destroyer-frigate task force.
 
+Aircraft
+Warlock—Intelligence-Based Unmanned Combat Unit
+A military support drone capable of deploying several powerful support systems.
+
+Tactical System: Lightning Storm
+
+Orpheus – Heavy Interceptor
+Heavy air-superiority and anti-ship fighter
+
+Celine – Fighter-Bomber
+Inertial bomb bomber
+
+Calliope – Heavy Attack Aircraft
+Heavy rocket attack aircraft
+
+Modules
+Sentinel Turret Deployment System
+Sunblock Upgrade
+Barrier System
+Dead Eye System
+
+Vision – Modernization Upgrade
+To accommodate new missile armaments, the Vision (M) has had its subsystems redesigned, transforming it from a torpedo corvette into a missile-armed vessel. The addition and modification of these subsystems have occupied some of the space originally allocated for defensive systems, making the Vision (M) more vulnerable than the prototype.
+Removed built-in ship modules: Torpedo Strike Design
+Structure and armor reduced; energy capacity increased
+Tactical System: Missile Factory
+
+Changes
+Aura System
+Aura Ratio: 80%/75%/65%/60% → 100%/66%/47%/38%
+Regeneration Time: 18/14/10/18
+
+Elite Blueprint Pool
+Appearance Frequency in Auto-Generated Fleets: 1.0 → 0.3
+
+Changfeng
+Aura Capacity: 2000 → 1800
+New Ship Modules: Dream Bubble, Precision Machinery
+
+Cloud Smoke
+Tactical System: Space Wind -> Illusion
+Aura Capacity: 2250 -> 2000
+Fitting Slots: 60 -> 65
+Deployment Slots: 8 -> 7
+
+Skylight
+Deployment Slots: 15 -> 12
+
+Apostle
+Can no longer use shields
+Base Barrier Efficiency: 0.6
+Special System: Emergency Barrier
+Deployment Points: 32->22
+
+Kite
+Aura Capacity: 5000->4400
+Special System: Solidified Barrier -> Shield Charge
+Base Barrier Efficiency: 0.4
+
+Dawn
+Deployment Points: 13->10
+
+Elegy
+Tactical System: Funeral -> Soul Bind
+Moved to the Elite Blueprint Pool
+
+Planet
+Armor: 1000->900
+Energy Capacity: 7500->7000
+Special System: Solidified Barrier -> Shield Charge
+Base Barrier Efficiency: 0.3
+
+Promise
+Energy Capacity: 8800->8000
+
+Guardian III
+No longer has a toggle-type barrier
+Added special system
+
+Citadel
+Temporarily moved to a new blueprint pool. Awaiting further adjustments
+
+Tyrant
+Rarity 1.0 → 0.2, to match the design
+
+Floating World
+Base Barrier Efficiency: 0.6
+Peak Duration (Assault, Air): 840–1080
+Peak Duration (Heavy): 1200
+
+Floating Life
+Peak Duration: 900 → 1200
+Base Barrier Efficiency: 0.6
+Increased coverage of the Spacetime Operating System
+
+T-01-68
+Rework
+Fixed an issue where E.G.O. was not functioning correctly.
+Added a tooltip for E.G.O.
+
+Extended Shield
+Now adds an additional 5-second regeneration cooldown.
+
+Hardened Shield
+Additional damage reduction increased to 20% for damage exceeding 400.
+
+Emergency Shield
+Cooldown: 1 second → 6 seconds
+
+Laminar Flow
+Recharge time: 25 seconds → 30 seconds
+Duration: 3 seconds → 4 seconds
+Cooldown: 6 seconds → 8 seconds
+
+Fixes
+Guardian Third Fleet patrols from other factions will no longer spawn when a space bridge is occupied.
+Fixed an issue with sub-fleets checking transponders in hyperspace.
+
+Peace Mission
+Modified the rendering logic for the battle background.
+Updated the artwork.
+
+Chairman
+Updated the character artwork.
+
+1.7.0
 Updated to 0.98a
 
 Skylight

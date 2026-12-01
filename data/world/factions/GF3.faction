@@ -8,7 +8,7 @@
   "displayNameWithArticle": "3rd Guards Fleet",
   "logo": "graphics/factions/HSI.png",
   "crest": "graphics/factions/crest_HSI.png",
-  "shipNamePrefix": "HPS",
+  "shipNamePrefix": "HCGS",
   "shipNameSources": {
     "BRITISH_NAVY":1,
 		"ROMAN":1,

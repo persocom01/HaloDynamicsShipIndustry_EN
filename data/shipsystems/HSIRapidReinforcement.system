@@ -1,9 +1,9 @@
 {
 	"id":"HSI_RapidReinforcement",
 	"type":"STAT_MOD",
-	"statsScript":"data.shipsystems.scripts.HSIRapidReinforcement",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIRapidReinforcement",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSIRapidReinforcementAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSIRapidReinforcementAI",
 	
 	"outOfUsesSound":"gun_out_of_ammo",
 }

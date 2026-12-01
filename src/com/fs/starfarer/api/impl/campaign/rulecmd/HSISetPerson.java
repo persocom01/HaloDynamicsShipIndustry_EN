@@ -11,8 +11,8 @@ import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.util.Misc.Token;
 
-import data.kit.HSIIds;
-import data.scripts.HSIGenerator.HSIIPManager;
+import org.ajimu.HaloDynamics.kit.HSIIds;
+import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIIPManager;
 
 public class HSISetPerson extends BaseCommandPlugin {
     public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Token> params,

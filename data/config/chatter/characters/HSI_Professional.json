@@ -1,0 +1,72 @@
+{
+	"name":"HSI_Professional",
+	"personalities":["steady", "cautious", "aggressive"],
+	"gender":["m","f","n"],
+	"chance":0.5,
+	"talkativeness":0.5,
+	"categoryTags":["HSI"],
+
+	"lines":{
+		"start":[
+			{"id":"battlestart_crew_ready", "text":"All hands - to battle stations."},
+			{"id":"battlestart_loaded", "text":"Weapons checked. Power systems checked. Shields online."},
+			{"id":"battlestart_AIS", "text":"AIS and IFF activated."},
+			{"id":"battlestart_officer_bridge", "text":"$officerLastName $officerRank reporting."},
+		],
+		"start_boss":[
+			{"id":"battlestart_boss", "text":"High-threat target detected."},
+			{"id":"battlestart_boss", "text":"High-priority target confirmed."}
+		],
+		"retreat":[
+			{"id":"retreat_caution", "text":"Plotting retreat route."},
+		],
+		"engaged":[
+			{"id":"engaged_steady", "text":"Exchanging fire."},
+			{"id":"engaged_ship_steady", "text":"$shipNameNoPrefix entering combat."},
+			{"id":"engaged_direct_report", "text":"Target contacted, $commanderHonorific."}
+		],
+		"need_help":[
+			{"id":"need_help_gunnery", "text":"Requesting fire support."},
+			{"id":"need_help_reinforcements", "text":"I can't hold out here. Need support."},
+		],
+		"out_of_missiles":[
+			{"id":"oom_empty", "text":"Missile stores depleted."},
+		],
+		"pursuing":[
+			{"id":"pursue_pressure", "text":"Maintain suppression."},
+			{"id":"pursue_focus", "text":"Focus fire - our priority is thinning their numbers."},
+		],
+		"running":[
+			{"id":"running", "text":"Falling back to safety."},
+			{"id":"running_steady", "text":"Leaving the combat zone."},
+		],
+		"hull_90":[
+			{"id":"hull90_light", "text":"Minor hull damage."},
+			{"id":"hull90_light", "text":"Engineering - proceed to the damaged decks."},
+		],
+		"hull_50":[
+			{"id":"hull50", "text":"All hands - note the damage reports."},
+			{"id":"hull50_engineer", "text":"Engineering - moderate hull damage. Proceed to the damaged decks immediately."},
+		],
+		"hull_30":[
+			{"id":"hull30_wanna_run", "text":"$commanderHonorific, we need to retreat immediately."},
+			{"id":"hull30_casualties", "text":"Casualty report - heavy casualties."},
+			{"id":"hull30_high", "text":"We're suffering heavy losses."},
+		],
+		"overload":[
+			{"id":"overload_evade", "text":"Flux grid overloaded. "},
+			{"id":"overload", "text":"Flux grid overload detected."}
+		],
+		"death":[
+			{"id":"death_abandon", "text":"Abandon ship!"},
+			{"id":"death_pods", "text":"All hands - head to the nearest escape pod and abandon ship."},
+			{"id":"death_bulkhead", "text":"$commanderHonorific, $shipNameNoPrefix can no longer continue the fight."},
+		],
+		"victory":[
+			{"id":"victory", "text":"A battle worth analyzing."},
+		],
+		"victory_boss":[
+			{"id":"victory_boss", "text":"Elimination of high-priority target confirmed."},
+		],
+	}
+}

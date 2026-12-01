@@ -17,8 +17,7 @@
     "shieldRadius": 217,
     "viewOffset": 0,
     "builtInMods": [
-        "HSI_Halo",
-        "HSI_ManuverTransfer"
+        "HSI_Halo"
     ],
     "builtInWeapons": {
         "WS 000": "HSI_LongBlinker",

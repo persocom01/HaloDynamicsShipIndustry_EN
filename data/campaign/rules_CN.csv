@@ -1,6 +1,11 @@
 id,trigger,conditions,script,text,options,notes
 #RULESET_NAME HSI,,,,,,
+#Test,,,,,,
 ,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+#END Test,,,,,,
 # greetings,,,,,,
 greetingHSIFriendly,OpenCommLink,"$faction.id == HSI
 $faction.friendlyToPlayer","$menuState = fleetConvMain 0
@@ -68,8 +73,7 @@ $global.HSITC0Finished
 $faction.HSIisTraitor
 !$faction.HSIforgiven
 $isPerson","$contact_printedFirstReturnGreeting = true 0
-ShowPersonVisual
-FireBest HSITraitor","""贵安， $playerName 阁下。你好像闹得不太好看，我还以为你不会再来了。""",cutCommLink:离开,
+","""贵安， $playerName 阁下。您最近好像弄出了不小的动静。""",,
 convCommissionerGreetingTraitor2,PickGreeting,"HSIPersonIdentityCheck PersonIsTheCommissioner
 $global.HSITC0Finished
 $faction.HSIisTraitor
@@ -78,8 +82,13 @@ $isPerson","$contact_printedFirstReturnGreeting = true 0
 ShowDefaultVisual",没有人会原谅一个背叛过两次的人。你最好在招来巡逻队之前自行离开。,cutCommLink:离开,
 barDesc_HSI,BarPrintDesc,$faction.id == HSI,ShowImageVisual space_bar,不明的能量网络在酒吧的墙壁上编织出各种图形，显然这些只是装饰用途。空气清新剂压制了各种奇怪的气味，酒座设计得低调而奢侈，其中既有看起来是高管的人物，也有压低嗓门的太空人和军官。,,
 ,,,,,,
+HSIDelayedTest,PickGreetingNV,"$isPerson
+HSIPersonIdentityCheck PersonIsStalkerContact","ShowPersonVisual
+HSIAddDelayedFire HSIDelayedTestFire 2","""QAQ""",,
+HSIDelayedTestSelected,DialogOptionSelected,$option == HSIDelayedTestFire,ShowPersonVisual,"""ovo""",cutCommLink:OwO,
 #END greetings,,,,,,
-#Traitor,,,,,,
+,,,,,,
+# Traitor,,,,,,
 HSITraitor0,HSITraitor,,,,"HSITraitorTryToDeal1:""我也不想事情闹得那么难看。""",
 HSITraitor1_1,DialogOptionSelected,"$option == HSITraitorTryToDeal1
 !$faction.HSIFLLostToPlayer",,"""什么叫不想事情闹得那么难看呢， $playerName 阁下。袭击光环动力资产可不是什么小罪名，特别是对一位拿过好处的合作者而言。""","HSITraitorTryToDeal2:""也许我能带来更多的利益。""",
@@ -93,18 +102,22 @@ HSITraitor3_1,DialogOptionSelected,$option == HSITraitorDeal1,FireAll HSITraitor
 HSITraitorDeal3:""10,000,000星币。""
 cutCommLink:离开",
 HSITraitor3_2,DialogOptionSelected,"$option == HSITraitorDeal2
-!$faction.HSIFLLostToPlayer",HSISetPerson RemoveTraitor,"""5,000,000星币，成交。""",cutCommLink:离开,
+!$faction.HSIFLLostToPlayer","HSISetPerson RemoveTraitor
+AddCredits -5000000","""5,000,000星币，成交。""",cutCommLink:离开,
 HSITraitor3_3,DialogOptionSelected,"$option == HSITraitorDeal2
 $faction.HSIFLLostToPlayer",FireAll HSITraitorDealTurnOffOptions,"""本来这些也就够了。但是算上那条无畏舰就不太够了。$playerName 阁下，那是另外的价钱。""","HSITraitorDeal3:""10,000,000星币。""
 cutCommLink:离开",
-HSITraitor3_4,DialogOptionSelected,$option == HSITraitorDeal3,HSISetPerson RemoveTraitor,"""10,000,000星币，成交。""",cutCommLink:离开,
+HSITraitor3_4,DialogOptionSelected,$option == HSITraitorDeal3,"HSISetPerson RemoveTraitor
+AddCredits -10000000","""10,000,000星币，成交。""",cutCommLink:离开,
 ,,,,,,
 ,,,,,,
 HSITraitorTurnOff1M,HSITraitorDealTurnOffOptions,$player.credits < 1000000,SetEnabled HSITraitorDeal1 false,,,
 HSITraitorTurnOff5M,HSITraitorDealTurnOffOptions,$player.credits < 5000000,SetEnabled HSITraitorDeal2 false,,,
 HSITraitorTurnOff10M,HSITraitorDealTurnOffOptions,$player.credits < 10000000,SetEnabled HSITraitorDeal3 false,,,
+#END Traitor,,,,,,
 ,,,,,,
-#StellaArena,,,,,,
+# StellaArena,,,,,,
+#Common,,,,,,
 HSISA_First,PopulateOptions,"$faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
 $global.HSITC0Finished
@@ -139,9 +152,43 @@ HSISA_Explain,DialogOptionSelected,$option == HSISA_Explain,FireAll HSISAOptions
 HSISA_AdventureStatus,DialogOptionSelected,$option == HSISA_BattleOpenAdventure,HSISABattle ShowAdventureStatus,,,
 HSISA_StartBattleAdventure,DialogOptionSelected,$option == HSISA_BattleStartAdventure,HSISABattle Adventure,,,
 HSISA_PickedBuffAdventure,DialogOptionSelected,HSISABattle PickedBuffOption,HSISABattle AddBuff,,,
+#END Common,,,,,,
+#FakeStar,,,,,,
+HSI_SA_FakeStar_Begin,ShroudedHullmodItemRC,$player.shroudedHullmodId == HSI_BurstFire,"HSISetPerson TheCommissioner
+ShowPersonVisual
+$option = HSI_SA_FakeStar_Begin 0
+FireBest DialogOptionSelected",,,
+HSI_SA_FakeStar_Talk1,DialogOptionSelected,$option == HSI_SA_FakeStar_Begin,,"从你把这条项链拿回船上开始，技术专家和总工程师就在研究它。项链的材质被确定为一种老式的合金，配方如今已经很少见到；而对于其中的那颗玻璃珠，整个技术部都快发疯了。
+
+虽然材料学分析显示这就是一颗玻璃珠，但光谱分析又显示它是一颗恒星。由于无法进行破坏性实验，技术专家和总工程师只能拿着它回来找你。现在它又回到了你的手中，你不得不思考是否应该联系理事长。",HSI_SA_FakeStar_Talk2:拿起通讯器。,
+HSI_SA_FakeStar_Talk2,DialogOptionSelected,$option == HSI_SA_FakeStar_Talk2,HSIAddDelayedFire HSI_SA_FakeStar_Talk3 3,"理事长很快接起了通讯。""贵安，$playerName 阁下。""
+
+你把项链展示给她看，""我的人研究了半天也搞不明白这是做什么的。有没有使用说明书之类的东西？""
+
+理事长似乎在思考怎么告诉你……",,
+HSI_SA_FakeStar_Talk3,DialogOptionSelected,$option == HSI_SA_FakeStar_Talk3,,"""听我说，$playerName阁下。""她说，""看着它。""
+
+你不由自主地看向项链上的玻璃珠，一段记忆浮现在你的眼前。","HSI_SA_FakeStar_Talk4:""什...""",
+HSI_SA_FakeStar_Talk4,DialogOptionSelected,$option == HSI_SA_FakeStar_Talk4,HSIAddDelayedFire HSI_SA_FakeStar_Talk5 4,"没有星星的种族，怀着对遥远星空的崇拜，为自己创造了一颗星星。
+
+当它诞生时，所有人都欣喜若狂。
+
+""这是我们的星星。""人们如是说。",,
+HSI_SA_FakeStar_Talk5,DialogOptionSelected,$option == HSI_SA_FakeStar_Talk5,,"幻想的星星并不真实。失控的赝作之星焚尽万物，随着信众的毁灭行将熄灭。
+
+路过的记录者拾起了它。
+
+""一颗弹珠。""","HSI_SA_FakeStar_Talk6:""...么？""",
+HSI_SA_FakeStar_Talk6,DialogOptionSelected,$option == HSI_SA_FakeStar_Talk6,DwellerCMD unlockHullmod,"记忆一闪而过，一种利用它的方式自然地出现在你的心中。
+
+通讯器那头，理事长好整以暇地看着你，""快去吧，$playerName 阁下，灵感稍纵即逝。""
+
+你没空纠结她是不是又对你用了那招，匆匆赶到技术部和技术专家讨论了你的想法。在技术专家表示这个想法或许可行之后——","defaultLeave:""尽快通知我结果。""",
 ,,,,,,
+#END FakeStar,,,,,,
+#END StellaArena,,,,,,
 ,,,,,,
-#HPSID,,,,,,
+# HPSID,,,,,,
 HSI_startTurnIn,PopulateOptions,"$isPerson
 HSIPersonIdentityCheck PersonIsHPSIDOperator
 !$faction.HSIisTraitor
@@ -154,26 +201,27 @@ $faction.HSIisTraitor
 $faction.id == HSI",FireAll PopulateOptions,"""没人会信任一个背后捅过刀子的人，$PlayerSirOrMadam。""",,
 HSI_aiCores_disableTurnInOption,DisableTurnInCoresOptionIfNeeded,"$isPerson
 AICores personCanAcceptCores
-$faction.id == HSI score:1000","SetTooltip aiCores_startTurnIn ""你应该去找能接收这些东西的人。按照规定，这些物品不该由我处理。""
+$faction.id == HSI score:1000","SetTooltip aiCores_startTurnIn ""寻找 光环动力安全情报部对外干员""
 SetEnabled aiCores_startTurnIn false",,,
 HSI_aiCores_turnInOptionSel,DialogOptionSelected,"$option == HSI_aiCores_startTurnIn
 $faction.id == HSI",FireAll HSICoresTurnInOptions,"""你找对人了。我们很乐意回收这些危险物品。""",,
-HSI_aiCores_playerHasOption,HSICoresTurnInOptions,,,AI核心据按照等级折算为5/10/20/40进度点数，同时也会影响关系。,0:HSI_aiCores_selectCores:选择提交的ai核心,
+HSI_aiCores_playerHasOption,HSICoresTurnInOptions,,,AI核心据按照等级折算为 $global.HPSID_TurnInAICore 进度点数，同时也会影响关系。,0:HSI_aiCores_selectCores:选择提交的ai核心,
 HSI_aiCores_neverMindOption,HSICoresTurnInOptions,,,,"100:aiCores_neverMind:""我其实没有ai核心。""",
 HSI_aiCores_turnInOptionSelected,DialogOptionSelected,$option == HSI_aiCores_selectCores,HPSIDTurnIn AI_CORE selectCores,,,
 HSI_aiCores_turnInResponse,HSIAICoresTurnedIn,,FireAll PopulateOptions,"干员 $personLastName 不动声色地收下了你提交的东西。""做的很好，我会向上级报告你的贡献。""",,
-HSI_ships_turnInOptionSelected,DialogOptionSelected,$option == HSI_specialShip_startTurnIn,,"""这些舰船会根据舰船等级折算为15/30/45/60进度点数，并以原价购入，立刻到账。""","HSI_specialShip_startTurnInContinue:继续
+HSI_ships_turnInOptionSelected,DialogOptionSelected,$option == HSI_specialShip_startTurnIn,,"""这些舰船会根据舰船等级折算为 $global.HPSID_TurnInShip 进度点数，并以原价购入，立刻到账。""","HSI_specialShip_startTurnInContinue:继续
 HSI_specialShip_startTurnInBreak:换个话题",
 HSI_ships_turnInOptionSelectedContinue,DialogOptionSelected,$option == HSI_specialShip_startTurnInContinue,HPSIDTurnIn SPECIAL_SHIP selectRareship,,,
 HSI_ships_turnInOptionSelectedBreak,DialogOptionSelected,$option == HSI_specialShip_startTurnInBreak,FireAll PopulateOptions,,,
 HSI_ships_turnInResponse,HSITurnedInRareShip,,FireAll PopulateOptions,"干员 $personLastName 打量了一下Tripad上的舰船状态。""做的很好。我们不会让你后悔的。""",,
 HSI_surveydata_turnInOptionSelectedContinue,DialogOptionSelected,$option == HSI_surveyData_startTurnInContinue,HPSIDTurnIn SURVEY_DATA selectSurveyData,,,
 HSI_surveydata_turnInOptionSelectedBreak,DialogOptionSelected,$option == HSI_surveyData_startTurnInBreak,FireAll PopulateOptions,,,
-HSI_surveydata_turnInOptionSelected,DialogOptionSelected,$option == HSI_surveyData_startTurnIn,,勘探数据按照等级折算为2/4/7/11/15进度点数，同时也会影响关系。,"HSI_surveyData_startTurnInContinue:继续
+HSI_surveydata_turnInOptionSelected,DialogOptionSelected,$option == HSI_surveyData_startTurnIn,,勘探数据按照等级折算为 $global.HPSID_TurnInSD 进度点数，同时也会影响关系。,"HSI_surveyData_startTurnInContinue:继续
 HSI_surveyData_startTurnInBreak:换个话题",
 HSI_surveydata_turnInResponse,HSISurveyDataTurnedIn,,FireAll PopulateOptions,"干员 $personLastName 敲打了几下Tripad。""做的很好。光环动力感谢你的勘探。""",,
+#END HPSID,,,,,,
 ,,,,,,
-#HSIContractForge,,,,,,
+# HSIContractForge,,,,,,
 HSI_Forge_Start,PopulateOptions,"$isPerson
 HSIPersonIdentityCheck PersonIsHSIForgeContact
 !$faction.HSIisTraitor
@@ -182,12 +230,167 @@ HSI_Forge_Pick,DialogOptionSelected,$option == HSI_Forge_Pick,HSIContactForge,,,
 HSI_Forge_Picked,HSIForgePicked,,"$option = HSI_Forge_out 0
 FireBest DialogOptionSelected",,,
 HSI_Forge_Out,DialogOptionSelected,$option == HSI_Forge_out,FireAll PopulateOptions,"""感谢惠顾。一般在六十日内就能完成生产，不提供包邮服务，请本人或持有有效证明的代理人到空间桥取货。""",,
+#END HSIContractForge,,,,,,
+,,,,,,
+# HSILife,,,,,,
+#HSI_Life_Wreck_Normal,CheckSalvageSpecial,"$customType == wreck
+$HSI_Life score:1000",SalvageSpecialInteraction,,,
+#HSI_Life_Wreck,CheckSalvageSpecial,"$customType == wreck
+$HSI_Life score:1000
+!$explored",$explored = true,这条宏伟的巨舰如今失去了动力反应。你确信附近应该不会再有敌人来妨碍你的打捞工作，传感器技师开始执行分析工作，行动长官和工程师则在一旁组织打捞工作所需的人手。,,
+#END HSILife,,,,,,
+,,,,,,
+# 人鱼之歌,,,,,,
+,,,,,,
+# 人鱼之歌:序章,,,,,,
+HSI_Skye_Planet,OpenInteractionDialog,"$market.isPlanetConditionMarketOnly
+$tag:HSI_Perureino
+$global.HSITC0Finished
+!$global.HSI_Scythe_Saved",ShowDefaultVisual,"你的 $shipOrFleet 接近了 $entityName。
+
+似乎有什么人在尝试和轨道上取得联系，但轨道上空无一物。",HSI_Skye_TryContact:询问通讯技师能否定位来源,
+HSI_Skye_1,DialogOptionSelected,$option == HSI_Skye_TryContact,,"""这种通讯模式……""通讯技师鼓捣着面板，""就快……成了！""
+
+""喂喂————今天有人吗……""你和军官们面面相觑，镜头里只有一条鱼尾巴。","HSI_Skye_1:""你确定视频没错吗？""",
+HSI_Skye_2,DialogOptionSelected,$option == HSI_Skye_1,"HSISetPerson Skye
+ShowPersonVisual","通讯技师使劲示意你通讯还开着。对方显然是听到了你刚刚说的话，镜头开始剧烈抖动起来。
+
+不一会，一位少女出现在镜头里。""乃好啊。这个盒子果然会说话诶。""","HSI_Skye_2:""你好？""",
+HSI_Skye_3,DialogOptionSelected,$option == HSI_Skye_2,,"""乃好————给咱这个盒子的人类说有一天会有天上的人用它说话的辽。""对方认真地盯着镜头，""咱问了好久终于说话辽。""
+
+你看到通讯技师在查阅刚刚的记录确认自己是不是真看到了鱼尾巴，行动长官在考虑是不是最近幻觉有点多。看得出来你也没机会得到什么建议了。","HSI_Skye_3:""你是失事的船员吗？下面还有其他人吗？""",
+HSI_Skye_4,DialogOptionSelected,$option == HSI_Skye_3,,"""失事的船员？在问那些人类吗？他们早就回去辽。""对方似乎找了个地方把'盒子'放下了，""咱只是听说辽盒子的故事才每天拿着问一问辽。""
+
+你感觉对方并不是很能沟通，行动长官朝你挑了挑眉毛，你心领神会。不一会，一支小型队伍搭着穿梭机前往行星地表。通讯技师指引你们前往信号源，同时勉为其难地和对方保持着通讯。
+
+这颗行星上的落脚处很少，你们降落在一串岛屿附近。很快，你就看到了石头上的通讯器，和正在使用通讯器的'人'。","HSI_Skye_4:""我觉得你不用查记录了。是真的。""",
+HSI_Skye_5,DialogOptionSelected,$option == HSI_Skye_4,,"""啊，是天空中的人类。""对方甩着背后的尾巴，""乃们下来辽。""
+
+对方逮着你们问了许多""天空""上的事情。等到你终于有空从暴风骤雨般的问题里收拢思绪的时候，你终于问出了那个你一开始就想问的问题：""你是谁？""
+
+""辽？对辽，还有……""
+
+为了避免你们继续遭受无穷的问题轰炸，""我有个提议。""你几乎把'闭嘴'用一切可表达的肢体语言表达了一遍。
+
+","HSI_Skye_5:""你跟我们一起走怎么样。或许亲眼看到会比较容易理解。""",
+HSI_Skye_6,DialogOptionSelected,$option == HSI_Skye_5,,"""但是姐姐们说外面的世界很可怕的辽，会有人类打来打去的辽，还有人类会来抓辽的辽。""
+
+这倒是实话。""但还是想出去看看辽。""对方小心翼翼地收起了通讯器，""人类什么时候可以出发辽。""
+
+你觉得今天你和行动长官面面相觑的次数有些多了。你们缩到一边开始讨论要没要必要把这家伙带回去，她看起来对外面的世界毫无认识，稍不注意恐怕就是灭顶之灾。
+
+行动长官突然灵感爆发：""她看起来不是人类，你不是刚好认识那位……""你立时福临心至，摸出了理事长给的通讯器。
+
+""……你的意思是你在外面捡到了人鱼娘，对方还想看看外面的世界要跟你走，你觉得外面太危险了要交给我。""理事长的语气仿佛带着一丝无奈的裂痕，""好吧，好吧。 $playername 阁下，你真的很适合接触这行。""","HSI_Skye_6:""我给你找了张饭票。""",
+HSI_Skye_7,DialogOptionSelected,$option == HSI_Skye_6,"ShowDefaultVisual
+$global.HSI_Scythe_Saved = true
+HSITC1Orders ClearImportant HSI_Skye","""什么叫饭票辽？""
+
+你感觉自己自讨苦吃。就这样有一搭没一搭地聊到理事长派来的舰队抵达，你目送她乘上穿梭机，感恩于再也不用被问题轰炸辽。",defaultLeave:该继续辽,
 ,,,,,,
 ,,,,,,
+HSI_Skye_Random1_Start,PopulateOptions,"$global.HSI_Scythe_Saved
+$faction.id == HSI
+$market.id == HSI_SpaceBridge_Market
+HSIPersonIdentityCheck SkyeRandom1
+!$isPerson
+!$global.HSI_ScytheRandomHappened
+!$global.HSI_ScytheNotInSpaceBridge",,,HSI_Skye_Random1:窗外是不是有什么东西在游……,
+HSI_Skye_Random1,DialogOptionSelected,$option == HSI_Skye_Random1,"HSISetPerson Skye
+ShowPersonVisual
+$global.HSI_ScytheRandomHappened = true 3",那个蓝色的身影越来越近然后一头撞在了窗户上，你这才发现这是在太空中漂流的Skye。也许不是漂流，更像是游泳……游泳？,cutCommLink:总之看起来活蹦乱跳的，大概是没什么事辽。,
+#END 人鱼之歌:序章,,,,,,
+#END 人鱼之歌,,,,,,
 ,,,,,,
+# HSI_Stalker,,,,,,
+HSI_Stalker_GreetingTraitor,PickGreeting,"HSIPersonIdentityCheck PersonIsStalkerContact
+$faction.HSIisTraitor
+$isPerson",,"""你还活着？看来那些旧刀子钝了。""",defaultLeave:离开,
+HSI_Stalker_GreetingTooLowLevel,PickGreeting,"HSIPersonIdentityCheck PersonIsStalkerContact
+HSIPersonIdentityCheck PlayerLevelBelow5
+!$global.HSISS_Start
+$isPerson",ShowDefaultVisual,对方似乎没有接起你通讯的兴趣。,,
+HSI_Stalker_Greeting_Not_Joined,PickGreeting,"HSIPersonIdentityCheck PersonIsStalkerContact
+HSIPersonIdentityCheck PlayerLevelAbove5
+!$global.HSISS_Start
+$isPerson","$contact_printedFirstReturnGreeting = true 0
+ShowPersonVisual
+","""你是来报名的？""","HSI_SS_Ask:""什么报名？""
+cutCommLink:离开",
+HSI_Stalker_Ask,DialogOptionSelected,$option == HSI_SS_Ask,,"对方沉默了一会。""追猎者军团。我们需要一些雇佣兵，我们出钱，你出力，除此之外还能卖给你一些外面搞不到的好东西，就这样。只要不背叛，其他事情随便你。""","HSI_SS_Join:""我加入。""
+defaultLeave:不感兴趣",
+HSI_Stalker_Join,DialogOptionSelected,$option == HSI_SS_Join,"$global.HSISS_Start = true
+$global.HSI_Traitor_Base = true","""欢迎加入，猎手。我会把你的信息录入系统，下次来的时候也许会有些新货。""",defaultLeave:离开,
+HSI_Stalker_Contact,PopulateOptions,"$isPerson
+HSIPersonIdentityCheck PersonIsStalkerContact
+$faction.id == HSI
+!$faction.HSIisTraitor",,"""你好，猎手。""","HSI_Stalker_OpenShop:""看看有什么新货。""",
+HSI_Stalker_Shop,DialogOptionSelected,$option == HSI_Stalker_OpenShop,HSIStalkerShop,,,
+#END HSI_Stalker,,,,,,
 ,,,,,,
+# HSI_RandomTalk,,,,,,
+HSI_DirectorRandomTalk_Start,PopulateOptions,"$global.HSITC1AFinished
+$faction.id == HSI
+$market.id == HSI_SpaceBridge_Market
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner",,,HSI_DirectorRandomTalk_Begin:和理事长讨论你的见闻,
+HSI_DirectorRandomTalk_Menu,DialogOptionSelected,$option == HSI_DirectorRandomTalk_Begin,FireAll HSIDirectorRandomTalk,"""$playerName 阁下，这次又有什么新故事？""
+OR
+""你的奇遇有点太多了，$playerName 阁下。你是有什么未卜先知的能力吗？""",,
+HSI_DRT_Leave,HSIDirectorRandomTalk,,,,HSI_DRT_Leave:随便谈谈,
+HSI_DRT_End,DialogOptionSelected,$option == HSI_DRT_Leave,FireAll PopulateOptions,你和理事长谈了谈近期的见闻，她似乎兴趣缺缺。,,
+HSI_DRT_Zig_0,HSIDirectorRandomTalk,"$entity.hasZiggurat
+!$global.HSI_DRT_Zig_Finished",,,HSI_DRT_Zig_Start:提起通灵塔,
+HSI_DRT_Zig_1,DialogOptionSelected,$option == HSI_DRT_Zig_Start,,你在Tripad上调出了 通灵塔 的资料递给理事长。,"HSI_DRT_Zig_1:""我从Alpha研究站搞到的。""",
+HSI_DRT_Zig_2,DialogOptionSelected,$option == HSI_DRT_Zig_1,,"理事长扫了几眼舰船数据，随后开始翻阅你们的研究报告。过了一会，她突然抬起头打量着你。
+
+你感觉她好像试图看出些什么。","HSI_DRT_Zig_2:""为什么突然盯着我？""",
+HSI_DRT_Zig_3,DialogOptionSelected,$option == HSI_DRT_Zig_2,,"""只是在想英仙座的技术水平竟然如此飘忽不定——以及你的好运气，$playerName 阁下。""
+
+正当你感到困惑时，理事长把Tripad推回你面前，""说说看，Galatia学院的结论是什么？""","HSI_DRT_Zig_3:""有人试图给我解释一长串术语，但院长似乎不太想让我听到。""",
+HSI_DRT_Zig_4_Betrayed,DialogOptionSelected,"$option == HSI_DRT_Zig_3
+$global.gaATG_completed score:1000
+",FireAll HSIDRTZigOther,"""倒也可以理解。不过……""理事长翻动着她办公桌上的全息影像，""我并未从任何渠道得知霸主了解此事。那位Baird院长确实瞒住了所有事，包括那两位消失的无影无踪的研究员。""
+
+""当然，您并没有泄露秘密，安全部很早就把这件事汇报给我了，包括 $zigguratShipName 的外观、武装配置和相位特征。""她温和地说，""即使Baird院长获得了她所需的一切，要重构星门网络也是完全不可能的事情。""
+
+""也许文明曾经的辉煌只是建立在无数次好运之上。$playerName 阁下，有些时候，活着本就是一种奢侈的好运。""
+
+她并没有和你开始一场哲学辩论的意思，你决定换些问题。",,
+HSI_DRT_Zig_4,DialogOptionSelected,$option == HSI_DRT_Zig_3,FireAll HSIDRTZigOther,"""倒也可以理解。不过……""理事长翻动着她办公桌上的全息影像，""我并未从任何渠道得知霸主了解此事。那位Baird院长确实瞒住了所有事。""
+
+""当然，您并没有泄露秘密，安全部很早就把这件事汇报给我了，包括 $zigguratShipName 的外观、武装配置和相位特征。我相当怀疑Baird院长和她的前任并无区别，至于霸主……""理事长斟酌着字句，""我希望他们能控制局势。""",,
+HSI_DRT_Zig_O0,HSIDRTZigOther,!$AskZigO0,,,"HSI_DRT_Zig_O0:""到底是怎么回事？""",
+HSI_DRT_Zig_O1,HSIDRTZigOther,!$AskZigO1,,,"HSI_DRT_Zig_O1:""Gargoyle还提到AI核心自毁的事。""",
+HSI_DRT_Zig_O2,HSIDRTZigOther,!$AskZigO2,,,"HSI_DRT_Zig_O2:""那个神秘设备有办法修复吗？""",
+HSI_DRT_Zig_Leave,HSIDRTZigOther,,,,HSI_DRT_Zig_Leave:谈些别的,
+HSI_DRT_Zig_O0_0,DialogOptionSelected,$option == HSI_DRT_Zig_O0,"$AskZigO0 = true 0
+FireAll HSIDRTZigOther","""用古地球的话说，这叫四两拨千斤。调制超空间相位是一项极端精密的工作，对超空间链接很容易造成冲击。速子科技不太可能不知道这一点，我怀疑Alpha研究站的跳跃点崩溃在他们的设计之内。但是他们不知道另一些东西。""
+
+话语突然在这里中断，稍有些走神的你听到她说，""忘记我接下来展示的东西。""随后，你的目光不受控制地被她舞动的手吸引。一颗很小的光尘从她的手中凭空出现，你从未在不隔着传感器和厚重装甲的情况下见到这些东西。它的尺寸远小于通灵塔产生的那些同类，但一种令人战栗的感觉叫嚣着告诉你，这就是光尘。
+
+""它们是活的。""理事长挥了挥手，光尘随之消失。你感觉自己受到了严重的冲击，张了张嘴却发现自己说不出话。""那是全息影像，$playerName 阁下。您不会真以为我能挥挥手造出这种东西吧？""理事长笑着说，""别害怕。""
+
+你感觉精神上的压力突然减轻了。这好像不是什么应该更加深入的话题……你刚刚问了什么？",,
+HSI_DRT_Zig_O0_1,DialogOptionSelected,$option == HSI_DRT_Zig_O1,"$AskZigO1 = true 0
+FireAll HSIDRTZigOther","""如果换成教会的人来，他们会告诉你P空间里有恶魔。虽然事实并非如此，但这确实是对普通人来说最好理解的说法。""
+
+""人类足够愚钝，而AI核心承受着来自P空间的全部恶意，迅速崩溃也在情理之中。""理事长叹了口气，""您听到过那种声音的，$playerName 阁下。""
+
+你想起那稍纵即逝的音乐。对AI核心而言，那又是何种感受呢。",,
+HSI_DRT_Zig_O0_2,DialogOptionSelected,$option == HSI_DRT_Zig_O2,"$AskZigO2 = true 0
+FireAll HSIDRTZigOther","""是或不是。""理事长意味深长地看着你，""速子科技使用的方案极端不合理，我不觉得您的船员有能力控制好它的影响。""
+
+""为了星区的稳定和安全，恐怕没办法帮您修复它。非常抱歉，$playerName 阁下。""",,
+HSI_DRT_Zig_End,DialogOptionSelected,$option == HSI_DRT_Zig_Leave,"FireAll HSIDirectorRandomTalk
+$global.HSI_DRT_Zig_Finished = true",,,
+#END HSI_RandomTalk,,,,,,
 ,,,,,,
-#HSI_TCEvent0,,,,,,
+# 剧情,,,,,,
+,,,,,,
+# 主线,,,,,,
+,,,,,,
+# 面向对象,,,,,,
 HSI_TC0Start,AddBarEvents,"!$global.HSITC0Started
 !$global.HSITC0Finished
 !$market.isHidden
@@ -209,17 +412,19 @@ HSI_TC0Fight,DialogOptionSelected,$option == HSI_TC0_4_1,HSITCEventFight TC0,,,
 HSI_TC0Leave,DialogOptionSelected,$option == HSI_TC0_4_2,"AddText ""对方没有再说话。"" 255，140，200，255
 BarCMD returnFromEvent false",,,
 HSI_TC0End,DialogOptionSelected,$option == HSI_TC0_End,"AddText ""你骤然恍惚了一下。等你回过神来，对方已经不见了。你的Tripad上提示有一笔信用点转入，和一条奇怪的未读消息。奇怪……"" 255，140，200，255
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 10
 $global.HSITC0Finished = true",,"backToBar:""请来空间桥面谈……这是什么意思？""",
+#END 面向对象,,,,,,
 ,,,,,,
-#HSI_TCEvent1,,,,,,
+# 绝望侵染,,,,,,
 HSI_TC1_Start,PopulateOptions,"$faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
 $global.HSITC0Finished
 !$global.HSITC1Accepted
 $isPerson
-HSIPersonIdentityCheck PersonIsTheCommissioner",,,HSI_TC1_1:理事长正在等你。,
+HSIPersonIdentityCheck PersonIsTheCommissioner",,,HSI_TC1_1:理事长正在等你,
 HSI_TC1_1,DialogOptionSelected,$option == HSI_TC1_1,"AddText ""\""贵安 ， $playerName 阁下。\""理事长坐在窗边。这里可能是空间桥上视野最好的舱室之一，她的背后正是庞大的Intrusion。你盯着那片巨大的幽暗，即使对最老练的太空人来说也是极为不安的存在。\n\""我不建议您继续盯着它看，事件视界确实是很有魔力的东西。，看多了也许会导致黑洞恐惧症。\""理事长的声音从背后响起。你吃了一惊，发现不知何时她已经不在座位上了。\""抱歉，让您久等了。\"""" 255，140，200，255
-$global.HSITC1Accepted = true",,HSI_TC1_2:摇头。,
+$global.HSITC1Accepted = true",,HSI_TC1_2:摇头,
 HSI_TC1_2,DialogOptionSelected,$option == HSI_TC1_2,"AddText ""\""您上次做的很好，所以这次我想请您帮一个忙。\""她望着你，\""从上次的测试来看，您完全没有受到影响，这非常罕见。\"""" 255，140，200，255",,"HSI_TC1_3_1:""测试？""
 HSI_TC1_4_1:""可以，说吧。""
 HSI_TC1_4_2:""除非你说明白，否则我不会接受这种含糊其辞的委托。""",
@@ -230,7 +435,8 @@ HSI_TC1_4_2:""我对猜谜不感兴趣。""",
 HSI_TC1_4_1,DialogOptionSelected,$option == HSI_TC1_4_1,"AddText ""\""回收一份特殊存在，我不知道它具体是什么样子。\""理事长说道，\""我只知道它非常虚弱——想必您的能力足够控制它。我恰好抽不出身，只能拜托您了。坐标会发送到你的TriPad上，它似乎并不具备转移的能力。\"""" 255，140，200，255",,"HSI_TC1_5_1:""好吧，替你跑一趟。""",
 HSI_TC1_4_2,DialogOptionSelected,$option == HSI_TC1_4_2,"AddText ""理事长思考良久，最终说道：\""是我冒昧了。请回吧，$playerName 阁下。\"""" 255，140，200，255",,cutCommLink:离开她的办公室,
 HSI_TC1_5_1,DialogOptionSelected,$option == HSI_TC1_5_1,"AddText ""\""谢谢您，$playerName 阁下。不过……正如您上次见到的那样。大部分特殊存在都相当灵敏且诡异。尽管有些冒昧，还是希望您安全为上。\""她拿出一个小巧的通讯器：\""遇到突发情况的话，请及时联系我。\"""" 255，140，200，255
-HSITC1Orders ShowMap",,cutCommLink:接过通讯器,
+HSITC1Orders ShowMap
+$player.HSIHistorianBless = 5",,cutCommLink:接过通讯器,
 HSI_TC1_6,OpenInteractionDialog,"$HSI_TC1_MeetTheKnight score:1000
 !$global.HSITC1Finished","ShowDefaultVisual
 FireBest HSITC1MeetTheKnight
@@ -284,15 +490,17 @@ HSITC1Orders GenKnight_SP
 AddText ""\""嗯……皆大欢喜？\""沉默了很久的通讯器又响了起来，你发现自己没有关掉它。很难想象另一头的理事长以什么表情听完了你的表演。你迅速关掉了它。"" 110，110，250，255
 $global.HSITC1Finished = true
 HSITC1Orders ClearImportant HSI_TC1_MeetTheKnight
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 1
 $player.KnownByTheCommissioner = true",,defaultLeave:该离开这里了,
 HSI_TC1_14_2,DialogOptionSelected,$option == HSI_TC1_14_2,"AddText ""\""我将守护你。\""你听见骑士这样说。"" 110，110，250，255
 HSITC1Orders GenKnight
 AddText ""\""嗯……皆大欢喜？\""沉默了很久的通讯器又响了起来，你发现自己没有关掉它。很难想象另一头的理事长以什么表情听完了你的表演。你迅速关掉了它。"" 110，110，250，255
 $global.HSITC1Finished = true
 HSITC1Orders ClearImportant HSI_TC1_MeetTheKnight
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 1
 $player.KnownByTheCommissioner = true",,defaultLeave:该离开这里了,
 ,,,,,,
-#HSITC1_后日谈,,,,,,
+# HSITC1_后日谈,,,,,,
 HSI_TC1_A_0,PopulateOptions,"$global.HSITC1Finished
 !$global.HSITC1AFinished
 $faction.id == HSI
@@ -313,135 +521,434 @@ HSI_TC1_A_4,DialogOptionSelected,$option == HSI_TC1_A_4,,"在你们进入那扇�
 HSI_TC1_A_5,DialogOptionSelected,$option == HSI_TC1_A_5,,"正当你思考的时候，面容模糊的""理事长""突然向你们冲来。你终于意识到整件事情透露着诡异。骑士毫不犹豫地拔剑，""理事长""在触碰到剑尖的时候，周围的一切都仿佛溶解一般，在一瞬间变成了另一种样子。你甚至开始怀疑是不是看错了什么。
 
 理事长正坐在桌前，拨弄着一个水晶摆件。","HSI_TC1_A_6:""我需要一个解释。""",
-HSI_TC1_A_6,DialogOptionSelected,$option == HSI_TC1_A_6,$global.HSITC1AFinished = true,"""这是一点安全测试。对您的，也是对它的。""理事长把摆件扔给你，你手忙脚乱地接住它。骑士仍然没有放下它的剑，直到理事长以一种哄孩子的口气让它""放下武器""。你总感觉骑士的手似乎突然有了自己的想法，在骑士极不情愿的目光下把剑插回了剑鞘。
+HSI_TC1_A_6,DialogOptionSelected,$option == HSI_TC1_A_6,"$global.HSITC1AFinished = true
+$global.HSI_TC1A_JustFinished = true 5","""这是一点安全测试。对您的，也是对它的。""理事长把摆件扔给你，你手忙脚乱地接住它。骑士仍然没有放下它的剑，直到理事长以一种哄孩子的口气让它""放下武器""。你总感觉骑士的手似乎突然有了自己的想法，在骑士极不情愿的目光下把剑插回了剑鞘。
 
 ""总之，结果还算满意。$playerName 阁下，您得到了一位可靠的帮手。""她停了一下，""也许我也得到了一位可靠的帮手。下次再见，助手。""
 
 你感觉自己好像没得到什么解释，不知怎么就跟着秘书回到了空间桥的大厅。
-",cutCommLink:也许还有别的事要做,
+
+--绝望侵染 完--",cutCommLink:也许还有别的事要做,
+#END HSITC1_后日谈,,,,,,
+#END 绝望侵染,,,,,,
 ,,,,,,
-#HSI_TCEvent2,,,,,,
-HSI_TC2_0,AddBarEvents,"$global.HSITC1AFinished
-!$market.isHidden
-RepIsAtWorst HSI COOPERATIVE
-$global.HSILifeSentBack","AddBarEvent HSI_TC2_BarEvent ""和他一起喝酒。"" ""一位看起来非常忧郁而绝望的男人在自顾自喝闷酒。"" 255，40，40，255",,,
-HSI_TC2_1,DialogOptionSelected,$option == HSI_TC2_BarEvent,"HSISetPerson Salvation
-ShowPersonVisual",男人醉醺醺地坐在吧台前，自顾自地喝着酒。你一边高声呼喊着酒保给酒吧里所有人都再上一轮，一边坐到他边上的座位。男人听到你面前的酒杯发出的声音，向你举了举杯子。,HSI_TC2_1:朝他回礼,
-HSI_TC2_2,DialogOptionSelected,$option == HSI_TC2_1,,你扬了扬杯子，算是回礼。两人自顾自喝着酒，你决定说点什么打破这种尴尬的氛围——并满足你的好奇心。,"HSI_TC2_2_1:""什么事让你这样愁眉苦脸，兄弟。""
-HSI_TC2_2_2:""最近生活不顺利吗，哥们。""",
-HSI_TC2_3_1,DialogOptionSelected,$option == HSI_TC2_2_1,,"男人看了你一眼，继续喝着酒。你感觉自讨没趣，没打算再继续问下去。
-
-过了一会，男人喝完了他那杯酒，拿起你刚请的那杯，""如果有一天你一醒来，发现自己在一个完全陌生的世界，离你熟悉的一切有几万光年，你会怎么样？""","HSI_TC2_3_1:""嗯……愁眉苦脸？""
-HSI_TC2_3_2:""那不是刚好从头开始？""",
-HSI_TC2_3_2,DialogOptionSelected,$option == HSI_TC2_2_2,,"男人看了你一眼，继续喝着酒。你感觉自讨没趣，没打算再继续问下去。
-
-过了一会，男人喝完了他那杯酒，拿起你刚请的那杯，""如果有一天你一觉醒来，发现自己在一个完全陌生的世界，离你熟悉的一切有几万光年，你会怎么样？""","HSI_TC2_3_1:""嗯……愁眉苦脸？""
-HSI_TC2_3_2:""那不是刚好从头开始？""",
-HSI_TC2_4_1,DialogOptionSelected,$option == HSI_TC2_3_1,,"""这就是我为什么这么愁眉苦脸。""",HSI_TC2_4:邀请他换个地方谈谈,
-HSI_TC2_4_2,DialogOptionSelected,$option == HSI_TC2_3_2,,"男人明显愣了一下，然后摇摇头，""这可不在我的计划之内，$PlayerSirOrMadam 。""",HSI_TC2_4:邀请他换个地方谈谈,
-HSI_TC2_5,DialogOptionSelected,$option == HSI_TC2_4,,男人看来不是很想在酒吧里讨论他的遭遇。你邀请他去附近一处僻静的餐馆谈谈。他接受了。,"HSI_TC2_5:""难道你真的一觉醒来就远离家乡了？""",
-HSI_TC2_6,DialogOptionSelected,$option == HSI_TC2_5,,"男人苦涩地笑了笑，给出了他的故事。
-
-他参加一个穿越时空的实验，实验者保证即使传错了也能给他拉回去。结果现在他已经在这个世界流浪了整整三个月，而且没人信他。
-
-为了防止你也不信他，他给你展示了两个怀表样子的东西。他表示这叫时间-空间-现实三相稳定锚，和把他送到这里的实验一样，是从一条不知从何而来的未知舰船上发现的技术。
-
-你感觉他可能疯了，但也不一定。","HSI_TC2_6:""不如再说说别的事？""",
-HSI_TC2_7,DialogOptionSelected,$option == HSI_TC2_6,,"""我到了这里还以为到了什么蛮荒之地。哪怕是新开发的星区也比这里好的多。我刚来的时候到处打听人之领的事，结果老板和我说人之领已经没了两百年啦。""
-
-""我再想尽办法去查日期，才发现现在是一万年前。一万年前！这不知道怎么发生的大崩塌更是闻所未闻。""
-
-""更可气的是，我发现现在离所长经常说的，那位消失在实验事故里的传奇前所长还活着的时候也只差两百多年。为什么不能再定早一点呢，早一点也好啊。""",HSI_TC2_7:他是不是有点醉了？,
-HSI_TC2_8,DialogOptionSelected,$option == HSI_TC2_7,,"""如果能见到那位传说中的Tamamo所长，困在这里也不算坏事了。""这是他的最后一句话。你依稀记得一位在大崩塌前担任所长的……联络人，似乎无论真假但是公开的名字就是Tamamo。",HSI_TC2_8:还得再打听一下,
-HSI_TC2_9,DialogOptionSelected,$option == HSI_TC2_8,,过了一会，男人的酒好像醒了。你不动声色地套话，确定他口中的传奇前所长就是理事长。但是他口中的那位因实验事故失踪在大崩塌前27年。,"HSI_TC2_9:不如成全他见偶像一面的梦想
-cutCommLink:总之看起来活蹦乱跳的，大概是没什么事辽。",
-,,,,,,
-,,,,,,
-,,,,,,
-#HSI_PickSkye,,,,,,
-HSI_Skye_Planet,OpenInteractionDialog,"$market.isPlanetConditionMarketOnly
-$tag:HSI_Perureino
-$global.HSITC0Finished
-!$global.HSI_Scythe_Saved",ShowDefaultVisual,"你的 $shipOrFleet 接近了 $entityName。
-
-似乎有什么人在尝试和轨道上取得联系，但轨道上空无一物。",HSI_Skye_TryContact:询问通讯技师能否定位来源,
-HSI_Skye_1,DialogOptionSelected,$option == HSI_Skye_TryContact,,"""这种通讯模式……""通讯技师鼓捣着面板，""就快……成了！""
-
-""喂喂————今天有人吗……""你和军官们面面相觑，镜头里只有一条鱼尾巴。","HSI_Skye_1:""你确定视频没错吗？""",
-HSI_Skye_2,DialogOptionSelected,$option == HSI_Skye_1,"HSISetPerson Skye
-ShowPersonVisual","通讯技师使劲示意你通讯还开着。对方显然是听到了你刚刚说的话，镜头开始剧烈抖动起来。
-
-不一会，一位少女出现在镜头里。""乃好啊。这个盒子果然会说话诶。""","HSI_Skye_2:""你好？""",
-HSI_Skye_3,DialogOptionSelected,$option == HSI_Skye_2,,"""乃好————给咱这个盒子的人类说有一天会有天上的人用它说话的辽。""对方认真地盯着镜头，""咱问了好久终于说话辽。""
-
-你看到通讯技师在查阅刚刚的记录确认自己是不是真看到了鱼尾巴，行动长官在考虑是不是最近幻觉有点多。看得出来你也没机会得到什么建议了。","HSI_Skye_3:""你是失事的船员吗？下面还有其他人吗？""",
-HSI_Skye_4,DialogOptionSelected,$option == HSI_Skye_3,,"""失事的船员？在问那些人类吗？他们早就回去辽。""对方似乎找了个地方把'盒子'放下了，""咱只是听说辽盒子的故事才每天拿着问一问辽。""
-
-你感觉对方并不是很能沟通，行动长官朝你挑了挑眉毛，你心领神会。不一会，一支小型队伍搭着穿梭机前往行星地表。通讯技师指引你们前往信号源，同时勉为其难地和对方保持着通讯。
-
-这颗行星上的落脚处很少，你们降落在一串岛屿附近。很快，你就看到了石头上的通讯器，和正在使用通讯器的'人'。","HSI_Skye_4:""我觉得你不用查记录了。是真的。""",
-HSI_Skye_5,DialogOptionSelected,$option == HSI_Skye_4,,"""啊，是天空中的人类。""对方甩着背后的尾巴，""乃们下来辽。""
-
-对方逮着你们问了许多""天空""上的事情。等到你终于有空从暴风骤雨般的问题里收拢思绪的时候，你终于问出了那个你一开始就想问的问题：""你是谁？""
-
-""辽？对辽，还有……""
-
-为了避免你们继续遭受无穷的问题轰炸，""我有个提议。""你几乎把'闭嘴'用一切可表达的肢体语言表达了一遍。
-
-","HSI_Skye_5:""你跟我们一起走怎么样。或许亲眼看到会比较容易理解。""",
-HSI_Skye_6,DialogOptionSelected,$option == HSI_Skye_5,,"""但是姐姐们说外面的世界很可怕的辽，会有人类打来打去的辽，还有人类会来抓辽的辽。""
-
-这倒是实话。""但还是想出去看看辽。""对方小心翼翼地收起了通讯器，""人类什么时候可以出发辽。""
-
-你觉得今天你和行动长官面面相觑的次数有些多了。你们缩到一边开始讨论要没要必要把这家伙带回去，她看起来对外面的世界毫无认识，稍不注意恐怕就是灭顶之灾。
-
-行动长官突然灵感爆发：""她看起来不是人类，你不是刚好认识那位……""你立时福临心至，摸出了理事长给的通讯器。
-
-""……你的意思是你在外面捡到了人鱼娘，对方还想看看外面的世界要跟你走，你觉得外面太危险了要交给我。""理事长的语气仿佛带着一丝无奈的裂痕，""好吧，好吧。 $playername 阁下，你真的很适合接触这行。""","HSI_Skye_6:""我给你找了张饭票。""",
-HSI_Skye_7,DialogOptionSelected,$option == HSI_Skye_6,"ShowDefaultVisual
-$global.HSI_Scythe_Saved = true
-HSITC1Orders ClearImportant HSI_Skye","""什么叫饭票辽？""
-
-你感觉自己自讨苦吃。就这样有一搭没一搭地聊到理事长派来的舰队抵达，你目送她乘上穿梭机，感恩于再也不用被问题轰炸辽。",defaultLeave:该继续辽,
-,,,,,,
-HSI_Skye_Random1_Start,PopulateOptions,"$global.HSI_Scythe_Saved
-$faction.id == HSI
+# 期望现实,,,,,,
+HSI_TC2_Start,PopulateOptions,"$faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
-HSIPersonIdentityCheck SkyeRandom1
-!$isPerson
-!$global.HSI_ScytheRandomHappened
-!$global.HSI_ScytheNotInSpaceBridge",,,HSI_Skye_Random1:窗外是不是有什么东西在游……,
-HSI_Skye_Random1,DialogOptionSelected,$option == HSI_Skye_Random1,"HSISetPerson Skye
-ShowPersonVisual
-$global.HSI_ScytheRandomHappened = true 3",那个蓝色的身影越来越近然后一头撞在了窗户上，你这才发现这是在太空中漂流的Skye。也许不是漂流，更像是游泳……游泳？,cutCommLink:总之看起来活蹦乱跳的，大概是没什么事辽。,
+$global.HSITC1AFinished
+!$global.HSITC2Accepted
+!$global.HSI_TC1A_JustFinished
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner",,,HSI_TC2_1:理事长看起来格外悠闲。,
+HSI_TC2_1_1,DialogOptionSelected,$option == HSI_TC2_1,HSIAddDelayedFire HSI_TC2_1_2 3,"作为""助手""，或者说""助手阁下""，你的一项特权就是可以去理事长办公室逛逛。你时常能听到一些有意思的见闻，但这并不是免费的——有些时候它们会变成一次加班的引子，比如当刚刚理事长谈到她早年间以青年学者的身份出席一场学术会议时和英仙座的几位知名学者为了一桩历史事件争执了一小时的时候，她突然想起了一个名字。随即她从一叠文件中抽出了一份报告，并把它推到了你面前。",,
+HSI_TC2_1_2,DialogOptionSelected,$option == HSI_TC2_1_2,HSIAddDelayedFire HSI_TC2_1_3 1,"""[无法定性的异常传送事件调查报告]？""你拿起这份大约二十几页的报告，没有翻开，理事长示意你看下去。",,
+HSI_TC2_1_3,DialogOptionSelected,$option == HSI_TC2_1_3,HSIAddDelayedFire HSI_TC2_1_4 3,"……目标人物因不明原因无法离开星系。
+……
+#3
+基于前两次测试，已确认事件真实性。目标在进入超空间时会立即消失并返回特定地点。
+对特定地点进行搜查，未发现任何相关物品。
+为目标配备多种传感器，按实验#2的流程复现目标消失前的操作，传感器并未和目标被一起被移动到特定地点，舰上和特定地点部署的传感器未发现异常。
+……",,
+HSI_TC2_1_4,DialogOptionSelected,$option == HSI_TC2_1_4,HSIAddDelayedFire HSI_TC2_1_5 1.5,"这份报告的最终结论似乎标志着某人的科学信仰正在崩塌，你翻过最后一页，把报告翻回正面，推回给理事长，""看起来像什么灵异事件。你不会想让我去吧？""",,
+HSI_TC2_1_5,DialogOptionSelected,$option == HSI_TC2_1_5,HSIAddDelayedFire HSI_TC2_1_6 2,"理事长搅拌着咖啡，有些出神，并没有立刻回应你。过了几秒，她的目光才从浅褐色的漩涡上移开，""我不知道，$playerName阁下。我见过好几种类似的情况，但逐一比对下又都有各种不同，全部排除了。""她把报告又推了回来，又在桌面上空划了几下，你的Tripad响了一声。""我打算亲自去一趟，顺带见见老朋友。为了减少不必要的外交问题，我会以某位高级雇员的身份前往英仙座联盟进行一次私人访问。那么，'雇佣'一位声名鹊起的船长来护送自己也还算在情理之中。""",,
+HSI_TC2_1_6,DialogOptionSelected,$option == HSI_TC2_1_6,FireAll HSITC2StartChoice,"她点了点你的Tripad，""看看吧，$playerName 阁下。""你打开那份显然加密了的文件，等待保密程序解码，翻开看了几页，发现这其实是一份合同，涵盖了工作内容、薪酬、几十页员工守则和几十页保密条款等等。",,
+HSI_TC2_2_AskJobContent,HSITC2StartChoice,!$AskedJobContent,,,HSI_TC2_2_AskJobContent:仔细阅读工作内容,
+HSI_TC2_2_AskPayment,HSITC2StartChoice,!$AskedJobPayment,,,HSI_TC2_2_AskPayment:仔细阅读薪酬,
+HSI_TC2_2_AskContract,HSITC2StartChoice,!$AskedContract,,,HSI_TC2_2_Contract:仔细阅读员工守则和保密条款,
+HSI_TC2_NoWayEscape,HSITC2StartChoice,!$AskedEscape,,,"HSI_TC2_NoWayEscape:""我能拒绝吗？""",
+HSI_TC2_Accept,HSITC2StartChoice,,,,"HSI_TC2_Accept:""好吧，我接受。""",
+HSI_TC2_2_AskedJobContent,DialogOptionSelected,$option == HSI_TC2_2_AskJobContent,"$AskedJobContent = true 0
+FireAll HSITC2StartChoice","护送Cecilia前往英仙座联盟Kazeron行星。
+在超空间、星系及星球范围内保护Cecilia的人身安全。
+协助光环动力人员调查相关事件。",,
+HSI_TC2_2_AskedPayment,DialogOptionSelected,$option == HSI_TC2_2_AskPayment,"$AskedJobPayment = true 0
+FireAll HSITC2StartChoice","护送及安保任务：400,000星币。",,
+HSI_TC2_2_AskedContract,DialogOptionSelected,$option == HSI_TC2_2_Contract,"$AskedContract = true 0
+FireAll HSITC2StartChoice",你不由得怀疑这部分是某种格式合同。和其他部分相比，员工守则看起来和此次行动毫无关系，保密条款复杂而全面，显然不是临时起草的。,,
+HSI_TC2_NoWayEscapeAsked,DialogOptionSelected,$option == HSI_TC2_NoWayEscape,"$AskedEscape = true 0
+FireAll HSITC2StartChoice",理事长 没有说话，只是静静地看着你。,,
+HSI_TC2_Accepted,DialogOptionSelected,$option == HSI_TC2_Accept,"$global.HSITC2Accepted = true
+$global.HSITC2PersonName = Cecilia","""等您准备好了再来找我。""","cutCommLink:也许还有别的事要做
+HSI_TC2_Journey_Start:""现在就可以出发。""",
+HSI_TC2_BeforeJourney_Revisit,PopulateOptions,"$faction.id == HSI
+$market.id == HSI_SpaceBridge_Market
+$global.HSITC1AFinished
+$global.HSITC2Accepted
+!$global.HSITC2Failed
+!$global.HSITC2Finished
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner",,,"HSI_TC2_Journey_Start:""我准备好了，现在可以出发了。""",
+HSI_TC2_Journey_Start,DialogOptionSelected,$option == HSI_TC2_Journey_Start,"HSIStoryCMD beginChap2Travel
+HSIStoryCMD removeDirectorFrom HSI_SpaceBridge_Market","理事长点了点头，""走吧，$playerName 阁下。""","cutCommLink:该出发了
+HSI_TC2_Journey_Start_Extra_Scene:""我还需要做些准备工作。""",
+HSI_TC2_Journey_Start_InPLBlockade,DialogOptionSelected,"$option == HSI_TC2_Journey_Start
+HSIStoryCMD isPLBlockadeOnGoing
+",HSIStoryCMD beginChap2Travel,"理事长点了点头。正当她准备和你一起离开时，秘书不动声色地和她说了几句。声音很小，你什么都没听到。
+
+理事长打量了你一眼。等秘书说完，理事长示意秘书离开，""走吧，$playerName阁下。""","cutCommLink:该出发了
+HSI_TC2_Journey_Start_Extra_Scene:""我还需要做些准备工作。""",
+HSI_TC2_Journey_Start_Extra_1,DialogOptionSelected,$option == HSI_TC2_Journey_Start_Extra_Scene,,"""那么……""她把一本精巧的笔记本塞进外套口袋里，""是方便我跟着还是不方便我跟着的事情呢，助·手·阁·下。""
+
+""哪怕你准备把这里炸掉我也不会通知安保部门的，放心地回答吧。""","HSI_TC2_Journey_Start_Extra_With_Director:""采购一些东西，去酒吧打听消息，没什么见不得光的。""
+HSI_TC2_Journey_Start_Extra_Without_Director:""都是些小事情，没必要跟着我吧。""",
+HSI_TC2_Journey_Start_Extra_2_WD,DialogOptionSelected,$option == HSI_TC2_Journey_Start_Extra_With_Director,HSIAddDelayedFire HSI_TC2_JS_WD_1 3,"""那我还是跟着吧。船长大人不领着我登船的话，和你的船员们解释起来太麻烦了。""
+
+你的第三个称呼听起来多少有点奇怪的感觉，不过前两个也没好到哪去。",,
+HSI_TC2_Journey_Start_Extra_2_WD_1,DialogOptionSelected,$option == HSI_TC2_JS_WD_1,HSIAddDelayedFire HSI_TC2_JS_WD_2 3,"采购了一些小东西，又去业务面板上确认了手续齐全，你带着理事长，或者说Cecilia回到船上。
+
+得益于泊位上在大部分太空佬看来都奢侈的自动维护设施，船员们对飞船外部的维护工作大大减少，能把精力集中到补充弹药，更换配件，维护设备等等内部工作上来，现在船上的整备工作业已完成。船员们大多在宿舍休息，或是在酒吧和娱乐区里消磨时间，以至于从你们进入气闸后就没见到几个人。",,
+HSI_TC2_Journey_Start_Extra_2_WD_2,DialogOptionSelected,$option == HSI_TC2_JS_WD_2,,"在那之后，Cecilia一直安分地跟在你身后，没有多说什么。
+
+随着你们越来越接近舰桥，你总觉得自己忘记了什么非常重要的事情...会是什么呢...
+
+等到舰桥的大门打开时，你终于想起，拜你身后这位所赐，你完全忘记了准备介绍她的说辞。
+
+不巧的是，此时此刻，你所有的高级船员们正好聚集在舰桥里。随着大门打开，他们的视线聚焦在你，然后移动到你背后的Cecilia身上。
+
+从他们的表情看得出来，你现在应该开始想解释了。","HSI_TC2_WD_EXP_1:""这是光环动力的高级专员Cecilia，我们这次的雇主...""
+HSI_TC2_WD_EXP_2:""这是光环动力的理事长...""
+HSI_TC2_WD_EXP_3:""这是我的...朋友，要和我们一起去英仙座联盟。""",
+HSI_TC2_Jouney_Start_WD_EXP_1,DialogOptionSelected,$option == HSI_TC2_WD_EXP_1,"$global.HSITC2PersonName = Cecilia
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 1","""贵安，各位。""Cecilia对着舰桥众人行礼。显然不太适应这种场合的高级船员们纷纷局促地回礼。
+
+你感觉Cecilia的目光从你背后扫过，不知道你是否成功过关。你清了清嗓子:""后勤官，带客人去她的舱室吧。""
+
+随着舰桥的大门在你的背后关上，你和舰桥上的所有人都松了口气。",cutCommLink:该出发了,
+HSI_TC2_Jouney_Start_WD_EXP_2,DialogOptionSelected,$option == HSI_TC2_WD_EXP_2,"$global.HSITC2PersonName = 理事长
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 2","你的船员们从没亲眼见过这样的大人物，大家立刻收起了之前聊天的气氛，试图摆出一副严肃的表情来。舰桥的空气变得沉重起来，直到被你的悲鸣打破。
+
+一只手准确地掐住了你的腰。""痛痛痛痛痛痛痛痛痛痛。""
+
+""贵安，各位。你们可能知道你们的舰长给我打工的事。""理事长面不改色地松开手，好像捂着腰一脸悲愤的你和她无关，""但我不希望这件事传出去，还请各位务必保密。""
+
+你的高级船员一般都是识相的人，他们立刻点头应和。之所以说是一般，是因为几乎所有人应和时都在偷瞄你。你感觉自己的一部分威严永远地烟消云散了。",cutCommLink:该出发了,
+HSI_TC2_Jouney_Start_WD_EXP_3,DialogOptionSelected,$option == HSI_TC2_WD_EXP_3,"$global.HSITC2PersonName = Cecilia
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 1","高级船员们的眼神更加频繁地在你们之间游移。
+
+理事长一直维持着温和的微笑，她的沉默显然进一步加剧了舰桥上的好奇情绪。你只能用眼神警告其中最积极的几位。
+
+正当你绞尽脑汁思考如何弥补刚刚那句话时，理事长终于开口了。""贵安，各位。我是Cecilia，舰长的朋友，也是你们此行的雇主。""她停顿了一下，""我听说各位是星区里的精英，还请多多关照。""
+
+舰桥上诡异的气氛稍稍散去，你点名后勤官，让他把你们尊贵的客人带去舱室。",cutCommLink:该出发了,
+,,,,,,
+HSI_TC2_Journey_Start_Extra_2_WOD,DialogOptionSelected,$option == HSI_TC2_Journey_Start_Extra_Without_Director,HSIAddDelayedFire HSI_TC2_WOD_1 3,"""好吧。那我只能孑然一身溜到你的船上了。希望你的船员们不要为难我。""
+
+她和你在走廊里挥手告别，一位秘书带你回到了大厅。",,
+HSI_TC2_Journey_Start_Extra_2_WOD_1,DialogOptionSelected,$option == HSI_TC2_WOD_1,HSIAddDelayedFire HSI_TC2_WOD_2 4,"采购了一些小东西，又去业务面板上确认了手续齐全，你没过多久就回到了船上。
+
+得益于泊位上在大部分太空佬看来都奢侈的自动维护设施，船员们对飞船外部的维护工作大大减少，能把精力集中到补充弹药，更换配件，维护设备等等内部工作上来，现在船上的整备工作业已完成。船员们大多在宿舍休息，或是在酒吧和娱乐区里消磨时间，以至于从你进入气闸后就没见到几个人。",,
+HSI_TC2_Journey_Start_Extra_2_WOD_2,DialogOptionSelected,$option == HSI_TC2_WOD_2,HSIAddDelayedFire HSI_TC2_WOD_3 4,"当你回到舰桥时，你意外地发现舰桥上的高级船员们热烈地讨论着什么。你把手上的东西放在一边，""行动长，发生什么事了？""
+
+行动长用一种复杂的表情打量了你一圈，用眼神示意你注意舰长座位方向。
+
+你注意到舰长座位上坐着个人，身体被椅子挡住，看不清楚是谁，穿着一件黑色的风衣，手指修长，拿着一本精巧的笔记本————",,
+HSI_TC2_Journey_Start_Extra_2_WOD_3,DialogOptionSelected,$option == HSI_TC2_WOD_3,,"""啊，你回来了。""理事长，或者说Cecilia转过椅子，""我和你的船员们聊的很开心。""
+
+从高级船员们打量你的眼神来看，似乎不是对你非常有利的那种开心。""那就好。""这种时候最好不要打听具体的内容，但是架不住有人想说。
+
+Cecilia狡黠地笑了笑。""放心。我只说船长大人经常给我讲英仙座的冒险故事，你们怎么和各个势力斗智斗勇，你的英雄事迹，以及——打算带我去英仙座联盟看看。""","HSI_TC2_WOD_EXP_1:""我什么时候说过这些啊!""",
+HSI_TC2_Journey_Start_Extra_2_WOD_EXP_1,DialogOptionSelected,$option == HSI_TC2_WOD_EXP_1,$global.HSITC2PersonName = Cecilia,"""你确实没说过。""她把笔记本塞进你手里，以一种特定的手法敲了几下。
+
+你翻开笔记本，很多页被锁住了，能看到的部分是你的履历，包括上述那些内容的……原型。不用怀疑，这是情报部门的手笔，也是难为他们收集其中许多正式情报之外的八卦了。
+
+""不过嘛，我说的事情都是真的。""在你绝望地读完笔记本后，她笑吟吟地抽走了那本笔记本。""我说我们只是普通朋友，他们好像更不信了。""
+
+看起来舰桥上的误会进一步加深了。早就从后勤官那里问出舱室在哪的某人溜之大吉，把你留在舰桥接受高级船员们的目光洗礼。",cutCommLink:事已至此，该出发了,
 ,,,,,,
 ,,,,,,
-#HSI_Stalker,,,,,,
-HSI_Stalker_GreetingTraitor,PickGreeting,"HSIPersonIdentityCheck PersonIsStalkerContact
-$faction.HSIisTraitor
-$isPerson",,"""你还活着？看来那些旧刀子钝了。""",defaultLeave:离开,
-HSI_Stalker_GreetingTooLowLevel,PickGreeting,"HSIPersonIdentityCheck PersonIsStalkerContact
-HSIPersonIdentityCheck PlayerLevelBelow5
-!$global.HSISS_Start
-$isPerson",ShowDefaultVisual,对方似乎没有接起你通讯的兴趣。,,
-HSI_Stalker_Greeting_Not_Joined,PickGreeting,"HSIPersonIdentityCheck PersonIsStalkerContact
-HSIPersonIdentityCheck PlayerLevelAbove5
-!$global.HSISS_Start
-$isPerson","$contact_printedFirstReturnGreeting = true 0
-ShowPersonVisual
-","""你是来报名的？""","HSI_SS_Ask:""什么报名？""
-cutCommLink:离开",
-HSI_Stalker_Ask,DialogOptionSelected,$option == HSI_SS_Ask,,"对方沉默了一会。""追猎者军团。我们需要一些雇佣兵，我们出钱，你出力，除此之外还能卖给你一些外面搞不到的好东西，就这样。只要不背叛，其他事情随便你。""","HSI_SS_Join:""我加入。""
-defaultLeave:不感兴趣",
-HSI_Stalker_Join,DialogOptionSelected,$option == HSI_SS_Join,"$global.HSISS_Start = true
-$global.HSI_Traitor_Base = true","""欢迎加入，猎手。我会把你的信息录入系统，下次来的时候也许会有些新货。""",defaultLeave:离开,
-HSI_Stalker_Contact,PopulateOptions,"$isPerson
-HSIPersonIdentityCheck PersonIsStalkerContact
-$faction.id == HSI
-!$faction.HSIisTraitor",,"""你好，猎手。""","HSI_Stalker_OpenShop:""看看有什么新货。""",
-HSI_Stalker_Shop,DialogOptionSelected,$option == HSI_Stalker_OpenShop,HSIStalkerShop,,,
 ,,,,,,
-#TTMission,,,,,,
+HSI_TC2_OnArrival,MarketPostOpen,"$market.id == kazeron
+$faction.id == persean
+$hasMarket
+$player.transponderOn
+!$faction.isHostile
+!$global.HSITC2FailedArriveOnTime
+!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"Kazeron对你们的到来非常热情——绝非一般人想要的那种热情。你明显感到许多在暗处审视你的眼神，或许你的履历已经摆上了某个安全部门官员的案头。对于你船上这位声名不显的""高级专员""，英仙座联盟显然希望从任何他们能获取的情报中揣测她来访的目的。",,
+HSI_TC2_OnArrival_Hostile,MarketPostOpen,"$market.id == kazeron
+$faction.id == persean
+$hasMarket
+$player.transponderOn
+$faction.isHostile
+!$global.HSITC2FailedArriveOnTime
+!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"你和英仙座联盟结怨已久，原则上他们不会接受你的入港申请。
+
+但是这次例外。因为英仙座联盟的原则本人也不得不批准你船上这位""高级专员""的""私人拜访""。",,
+HSI_TC2_OnArrival_TransponderOff,MarketPostOpen,"$market.id == kazeron
+$faction.id == persean
+$hasMarket
+!$player.transponderOn
+!$global.HSITC2FailedArriveOnTime
+!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"港务局没有怀疑你那""应答器故障""的说辞。理事长对此不置可否。
+
+""英仙座是个自由的地方。""",,
+HSI_TC2_3_1,DialogOptionSelected,$option == HSI_TC2_3_1,"FireAll HSITC2OnArrivalChoice
+HSIStoryCMD addDirectorTo kazeron","本地的光环动力大使馆官员和英仙座联盟的外交官员在港口迎接你们。场面不大，但是官员级别不低，显然英仙座联盟对这位""高级专员""的接待工作还是上了点心的。
+
+$global.HSITC2PersonName 和他们一一寒暄。你则在一边扮演着随从的角色：眼观鼻鼻观心。简短的交谈过后，$global.HSITC2PersonName 和一部分官员先行离开，一位级别稍低的光环动力官员找上了你。
+
+""$playerName $SirOrMadam，我是光环动力驻Kazeron大使馆的秘书，您可以叫我瓦西里。""他确认了你的名牌，""按照规定，我们可以为您安排交通和住所。您是希望前往我们安排的住所，还是自行处理？""",,
+HSI_TC2_3_1_AskAboutCrew,HSITC2OnArrivalChoice,!$AskedCrew,,,"HSI_TC2_OnArrival_AskCrew:""我的船员们怎么办？""",
+HSI_TC2_3_1_AskAboutHotel,HSITC2OnArrivalChoice,,,,"HSI_TC2_OnArrival_GoToHotel:""带我去吧。""",
+HSI_TC2_3_1_AskAboutAlone,HSITC2OnArrivalChoice,,,,"HSI_TC2_OnArrival_Alone:""不用麻烦了，我自己找地方就行。""",
+HSI_TC2_3_1_AskedAboutCrew,DialogOptionSelected,$option == HSI_TC2_OnArrival_AskCrew,"$AskedCrew = true 0
+FireAll HSITC2OnArrivalChoice","瓦西里犹豫片刻，回答道:""专员女士的随员名单里不包括您的船员，我们无法为您的船员也提供住所。""",,
+HSI_TC2_3_1_GoToHotel_1,DialogOptionSelected,$option == HSI_TC2_OnArrival_GoToHotel,,"瓦西里带你办理入住的是Kazeron上的著名的豪华酒店，以奢华的服务和昂贵的价格闻名。光环动力为了这次访问，在此包下了几个楼层，你注意到进进出出的人群中许多明显不像本地人的面孔。
+
+很快，瓦西里办完了入住手续，递给你一张房卡。""专员女士让我转告您，明天早上0600出发。""
+
+你点点头，表示知道了。",HSI_TC2_DepartureHotel:一夜好梦,
+HSI_TC2_3_1_GoToHotel_2,DialogOptionSelectedNN,"$option == HSI_TC2_OnArrival_GoToHotel
+HSIStoryCMD isPLBlockadeOnGoing",,"瓦西里带你办理入住的是Kazeron上的著名的豪华酒店，以奢华的服务和昂贵的价格闻名。光环动力为了这次访问，在此包下了几个楼层，你注意到进进出出的人群中许多明显不像本地人的面孔。
+
+很快，瓦西里办完了入住手续，递给你一张房卡。""专员女士让我转告您，今晚在这里会有一场宴会。""他谨慎地挑选着字眼，""如果您希望拓展一些人脉，可以出席。""
+
+""以及，明天早上0600出发。""","HSI_TC2_ShowAtDinner:出席宴会
+HSI_TC2_DepartureHotel:一夜好梦",
+HSI_TC2_3_1_AskedAboutAlone,DialogOptionSelected,$option == HSI_TC2_OnArrival_Alone,,"瓦西里没有强求，他点了点头，然后说道：""专员女士让我转告您，她明天早上0600出发。请您安顿好了告知她住址。""","HSI_TC2_DepartureAlone:""我会的，明天见。""",
+,,,,,,
+,,,,,,
+,,,,,,
+HSI_TC2_3_2_DepartureHotel,DialogOptionSelected,$option == HSI_TC2_DepartureHotel,"$option = HSI_TC2_Visit_Begin
+FireBest DialogOptionSelected
+",第二天一早，理事长和你一起出发，目的地是富人区的一幢洋房——足以说明房子主人的地位。离目的地还有几分钟路程的时候，你们检查了仪容，下车往目的地走去。,,
+HSI_TC2_3_2_DepartureAlone,DialogOptionSelected,$option == HSI_TC2_DepartureAlone,"$option = HSI_TC2_Visit_Begin
+FireBest DialogOptionSelected
+",第二天一早，瓦西里来到你的住处接你。你和理事长在目的地———富人区的一幢洋房附近会合。重新检查了仪容之后，理事长带着你往目的地走去。,,
+HSI_TC2_3_2_VisitBegin,DialogOptionSelected,$option == HSI_TC2_Visit_Begin,HSIAddDelayedFire HSI_TC2_Visit_1 3,"Kazeron的清晨带着未散的凉意。透过围墙的铁栅栏，洋房里灯火通明，似乎暗示着这座房子已经醒来。
+
+理事长在大门前停下脚步，她平视着门禁，突然开口说:",,
+HSI_TC2_3_2_Visit_1,DialogOptionSelected,$option == HSI_TC2_Visit_1,HSIAddDelayedFire HSI_TC2_Visit_2 3,"""我上次拜访这里还是十几年前。Tarada，""她停顿了一下，""我好像从来没提过他的名字。Tarada教授那时候已经是位很有名望的学者了，我们那时候对着一个历史问题在会上大吵一架————好在会后我说服了他。很快我们成了朋友，我们讨论历史和未来，经常在书房里一谈就是一个下午。英仙座以前是边缘星区，许多遗迹连可靠的记录都没有，他热衷于去现场考察，毫不顾忌这片星区里的各种危险。""
+
+""那里曾经是书房，楼梯离的很近，就在门边上。下来是厨房、餐厅，客厅在另一边。""
+
+然后是一声细不可闻的叹息，她按响了门铃，然后退了一步。
+
+她用只有你能听到的声音说：""相信我。""",,
+HSI_TC2_3_2_Visit_2,DialogOptionSelected,$option == HSI_TC2_Visit_2,HSIAddDelayedFire HSI_TC2_Visit_3 3,"很快，一位头发有些灰白的老人打开了门，看起来是这里的管家。得知你们的来意后，管家打开通讯，简单地说了几句，随即热情地说：""教授请你们去书房。""他侧身将你们迎进房门，理事长走在前面，没有回头。
+
+你跟着她身后，打量着这间发生了所谓异常情况的屋子。",,
+HSI_TC2_3_2_Visit_3,DialogOptionSelected,$option == HSI_TC2_Visit_3,FireAll HSITC2VisitDirectorRole,"从右手边的楼梯上楼，转过一个弯就到了书房。Tarada教授坐在椅子上，正等待着你们的到来。
+
+理事长简单地介绍了你们此行的目的。Tarada教授似乎对此接受良好，欣然接受了你们的帮助，""之前那些小朋友已经试了好几次啦，你们要再试试也没关系。""
+
+他转而问起理事长关于Cecilia的事。不是此次拜访英仙座联盟的专员Cecilia，而是二十年前的访问学者Cecilia。
+
+理事长……
+
+",,
+HSITC2VisitDirectorRoleDescendant,HSITC2VisitDirectorRole,,,,HSI_TC2_Visit_DirectorPlayAs‌Descendant‌:以晚辈的身份回答他。,
+HSITC2VisitDirectorRoleCollegue,HSITC2VisitDirectorRole,,,,HSI_TC2_Visit_DirectorPlayAs‌Collegue‌:以同事的身份回答他。,
+HSITC2VisitDirectorRoleTrue,HSITC2VisitDirectorRole,HSIStoryCMD checkRep HSI_TheCommissioner L 16,,,HSI_TC2_Visit_DirectorPlayAs‌True:以Cecilia本人的身份回答他。,
+HSITC2VisitDirectorRoleDescendantContinue,DialogOptionSelected,$option == HSI_TC2_Visit_DirectorPlayAs‌Descendant‌,,"""她老人家现在忙着呢。""理事长俏皮地说，""但仍然关心您这边的情况。听说事情解决的不顺利，就派我们来了。""
+
+眼见你似乎不好插入对话，理事长示意你自行调查。教授没有阻拦，你得以离开书房。",HSI_TC2_Visit_SearchTheHouse:搜索其他地方,
+HSITC2VisitDirectorRoleCollegueContinue,DialogOptionSelected,$option == HSI_TC2_Visit_DirectorPlayAs‌Collegue‌,,"""前辈忙得脱不开身，有好几项研究等着她主持。""理事长露出一个抱歉的笑容，""听说部里没能解决您的麻烦，专门让我来处理。""
+
+理事长打开Tripad，提起笔，好像突然想起你似的，""这是我的助手，我想让$HeOrShe在房子里调查一下，同时我再和您确认一下细节，不知道教授您是否方便？""
+
+教授点头同意，眼见理事长开始询问教授各种细节，你离开书房开始调查。",HSI_TC2_Visit_SearchTheHouse:搜索其他地方,
+HSITC2VisitDirectorRoleFakeTrueContinue,DialogOptionSelected,$option == HSI_TC2_Visit_DirectorPlayAsTrue,$awareness = true 0,"""究竟是怎么回事，Tarada。我看了报告，感觉事情比预想中的还要复杂。""理事长的表情有些凝重，""想想我们可能漏掉了什么。""
+
+教授耸了耸肩，""我也不知道。我不像你，记不住那么多事情。""
+
+""那我们只能一件件查过去了。""她环顾四周，视线落在你身上，""我来查书房和卧室，$playerName 阁下，你来查其他地方。有什么感觉不对劲的地方就立刻联系我，相信你的直觉。""
+
+教授点了点头，你礼貌地告辞，离开书房去房子里碰碰运气。",HSI_TC2_Visit_SearchTheHouse:搜索其他地方,
+HSITC2VisitSearchTheHouse,DialogOptionSelected,$option == HSI_TC2_Visit_SearchTheHouse,FireAll HSITC2VisitSTHLib,"你随意推开一扇门。这里似乎是一间藏书室，恒温恒湿的空气缺乏人气。
+
+这里看起来不像有秘密的样子，你决定……",HSI_TC2_Visit_STH_Lib_In:进去,
+HSITC2VisitSearchTheHouseInLib,DialogOptionSelected,$option == HSI_TC2_Visit_STH_Lib_In,"SetStoryOption HSI_TC2_STH_Lib_Call_SP 1 HSIStory25 ui_char_spent_story_point ""保持自我""","藏书室比你想象中要大。直达天花板的书架上摆满了纸质书籍，在如今这个时代更显得奢侈。
+
+随着你走过一排排书架，一种错觉占据了你的脑海：
+
+你是Tarada教授的学生。你时常来这里阅读文献，和老师在书房里激烈讨论史料的解读。
+
+它们呼唤着你。","HSI_TC2_STH_Lib_Call:坠入其中。
+HSI_TC2_STH_Lib_Call_SP:我是……?",
+HSITC2VisitSearchTheHouseInLibAwareness,HSITC2VisitSTHLib,$awareness,,,HSI_TC2_Visit_STH_Lib_Out:你的直觉告诉你不是这里。,
+HSITC2VisitSearchTheHouseInLibCallSP1,DialogOptionSelected,$option == HSI_TC2_STH_Lib_Call_SP,$awareness = true 0,"这种呼唤几乎控制了你的思想，有那么一瞬间，你几乎完全陷入其中。但在下一刻你还是清醒过来。
+
+你是 $playerName。你不是什么Tarada教授的学生。你是位知名或者无名的佣兵。你有自己的生活。
+
+艰难地，但是最终成功地，你挣脱了藏书室对你的控制。顾不上什么礼仪，在跌跌撞撞地走出藏书室后，你以最快的速度关上了门。毫无疑问，这间房子有什么问题，你必须时刻提醒自己。",HSI_TC2_Visit_STH_Lib_Out:这地方有点邪门。,
+HSITC2VisitSearchTheHouseInLibCall1,DialogOptionSelected,$option == HSI_TC2_STH_Lib_Call,$player.HSIHistorianBless--,"毫无疑问，你属于这里。
+
+在你快要陷入其中的时候，腰间的通讯器发出了尖锐的响声。巨大的刺激让你清醒过来，意识到刚刚发生了什么之后，你立刻退出了藏书室。
+
+你注意到通讯器下的一个吊坠化成了灰烬。是它保护了你吗?
+
+",HSI_TC2_Visit_STH_Lib_Out:必须更加小心。,
+HSITC2VisitSearchTheHouseOutLib,DialogOptionSelected,$option == HSI_TC2_Visit_STH_Lib_Out,HSIAddDelayedFire HSI_TC2_STH_Bedroom_In 5,"经过藏书室，回廊里的灯暗淡了几分，深邃的走廊显得房子似乎永无尽头，像一头沉默的怪物等待着你。
+
+你用力把这种念头甩出脑海，推开了下一扇门。",,
+HSITC2VisitSearchTheHouseInBedroom,DialogOptionSelected,$option == HSI_TC2_STH_Bedroom_In,FireAll HSITC2VisitSTHBedroom,"这是一间显然不属于Tarada教授的卧室。各种装饰透露着年轻的风格，中性的配色让你摸不清房间主人的性别。
+
+房子又一次向你发出了邀请：教授一生没有子嗣，你将成为他的继承人。
+
+房间————与其说是房间不如说是走廊————在你眼前融化。它为你提供了另一间卧室。",HSI_TC2_STH_Bedroom_Call:是的，你应该留在这里。,
+HSITC2VisitSearchTheHouseInBedroomAwareness,HSITC2VisitSTHBedroom,$awareness,,,HSI_TC2_STH_Bedroom_Call_SP:拒绝它。,
+HSITC2VisitSearchTheHouseInBedroomCall1,DialogOptionSelected,$option == HSI_TC2_STH_Bedroom_Call,$player.HSIHistorianBless--,"你顺从了。或许这正是你想要的生活，比起曾……什么？
+
+从被教授选为继承人以来你一直住在这……什么在响？
+
+你的记忆被什么东西一扫而空，房子为你创作的人生从你的脑海里被扫了出去。
+
+通讯器下的一颗吊坠化为灰烬。等你回过神来时，你发现自己并不在最开始的那间卧室门口。",HSI_TC2_STH_Bedroom_Out:思考。,
+HSITC2VisitSearchTheHouseInBedroomCallSP1,DialogOptionSelected,$option == HSI_TC2_STH_Bedroom_Call_SP,,"这很可疑，非常可疑。你清楚地知道自己是谁，也乐于过自己的生活。
+
+你退了一步，拒绝了房子的提议。随着你的心智愈发坚定，房子对你的呼唤似乎减弱了。
+
+但你知道它不会善罢甘休。",HSI_TC2_STH_Bedroom_Out:思考。,
+HSITC2VisitEndOfSearch,DialogOptionSelected,$option == HSI_TC2_STH_Bedroom_Out,FireAll HSITC2EndOfSearch,"你注意到它似乎很希望你留下，为你提供一段新的""人生""。
+
+与此同时，它似乎只准备了一种人生。",,
+HSITC2VisitEndOfSearchOptionWhosLife,HSITC2EndOfSearch,!$whosLife,,,HSITC2WhosLife:谁的人生？,
+HSITC2VisitEndOfSearchOptionWhosLifeSelected,DialogOptionSelected,$option == HSITC2WhosLife,"$whosLife = true 0
+FireAll HSITC2EndOfSearch","这似乎来自这间房子里一个特定的人，一个应该有人了解却至今从未出现过的人。
+
+它在隐藏什么？",,
+HSITC2VisitEndOfSearchOptionWhy,HSITC2EndOfSearch,!$why,,,HSITC2Why:为什么要这么做？,
+HSITC2VisitEndOfSearchOptionWhySelected,DialogOptionSelected,$option == HSITC2Why,"$why = true 0
+FireAll HSITC2EndOfSearch","这间房子很希望你留下。
+
+它在维护什么？",,
+HSITC2VisitBackToStudy,HSITC2EndOfSearch,"$whosLife
+$why",,"你需要一个人，一个知道房子里发生了什么的人。
+
+既然幕后主使完全没有现身的意思，恐怕你只能回到书房寻找答案了。
+
+好在书房的门是正常的。你猛地推开门，理事长和教授中断了谈话，他们似乎希望你解释一下为什么如此着急。","HSITC2AskDirector:""这间房子里还有什么人？""
+HSITC2AskProf:""教授，这间房子里还有什么人吗？""",
+HSITC2VisitAskDirector,DialogOptionSelected,$option == HSITC2AskDirector,,"理事长看起来有些惊讶。她眉头紧锁，""我怎么会知道呢，$playerName 。我已经很多年没有来过这里了。""
+
+随即她转向Tarada教授:""教授，这间房子里还有其他人吗？""",HSITC2RUN:(沉默),
+HSITC2VisitAskProf,DialogOptionSelected,$option == HSITC2AskProf,,"教授愣了一下，然后大笑起来。
+
+他转头对理事长说:""你带来这个助手挺有意思。""然后他看向你,""我这里哪有什么其他人。""
+
+那种呼唤感没有再出现。不知道是它放弃了，还是教授与它无关。
+
+理事长也笑了。你从未见过的大笑。她摇摇头，""$playerName $SirOrMadam，这里没有其他人。""",HSITC2Think:(沉默),
+HSITC2VisitRUN,DialogOptionSelected,$option == HSITC2RUN,,"你没有等到教授的答复。这一切都不重要了。你转过身，把背后仿佛答录机一样的对话丢在书房里。
+
+在你认识到自己所见的一切都是幻景之后，房子的蒙蔽失去了大部分效果。你终于听见一阵嗡鸣，它已经响了很久；房屋里温热的空气逐渐变得冷寂。
+
+你握住嗡鸣着的通讯器，决定把问题重新问一遍。","HSITC2AskDirectorTrue:""这间房子里还有什么人？""",
+HSITC2VisitThink,DialogOptionSelected,$option == HSITC2Think,,"你盯着他们。是什么时候呢？你终于意识到问题出在哪里。
+
+它顺应你的思想，试着让你沉浸在它构造的现实中。但有一个它不熟悉而你足够熟悉的素材，这点破绽足够让你产生违和感。
+
+当虚幻性受到质疑，醒来只是时间问题。你终于听见一阵嗡鸣，它已经响了很久；房屋里温热的空气逐渐变得冷寂。
+
+你握住嗡鸣着的通讯器，决定把问题重新问一遍。","HSITC2AskDirectorTrue:""这间房子里还有什么人？""",
+HSITC2End1,DialogOptionSelected,$option == HSITC2AskDirectorTrue,HSIAddDelayedFire HSI_TC2_End_2 2,"""是美梦吗，$playerName 阁下。""那头传来一声轻笑，""有的。看起来你已经知道了。""",,
+HSITC2End2,DialogOptionSelected,$option == HSI_TC2_End_2,HSIAddDelayedFire HSI_TC2_End_3 1,"""教授的学生。不只是学生吧？""",,
+HSITC2End3,DialogOptionSelected,$option == HSI_TC2_End_3,HSIAddDelayedFire HSI_TC2_End_4 2,"""教授的养女。捡来的孤儿，之前则是冉冉升起的学术新星。""
+
+""在继续聊下去之前，我有一件重要的事情想麻烦你。""",,
+HSITC2End4,DialogOptionSelected,$option == HSI_TC2_End_4,,"""闭上眼睛。""",HSI_TC2_End_5:闭上眼睛,
+HSITC2End5,DialogOptionSelected,$option == HSI_TC2_End_5,,"""走到大门。""",HSI_TC2_End_6:走到大门,
+HSITC2End6,DialogOptionSelected,$option == HSI_TC2_End_6,,"""开门。""",HSI_TC2_End_7:开门,
+HSITC2End7,DialogOptionSelected,$option == HSI_TC2_End_7,HSIAddDelayedFire HSI_TC2_End_8 3,"你闭着眼睛，摸索着门把手，终于打开了门。
+
+有些暖意的风吹在你脸上，你睁开眼睛，理事长正站在门外。
+
+她浅笑盈盈:""做的很好，$playerName 阁下。""",,
+HSITC2End8,DialogOptionSelected,$option == HSI_TC2_End_8,,"她似乎已经等了有一会了。当她迈进大门的那一刻，房子里温馨的氛围一扫而空。房子撤下了它的伪装。
+
+理事长无奈地笑笑，向楼上走去。你跟在她身后，打量着周围。这里看起来没什么人气，意识到自己刚刚其实处在这么一间像鬼屋的房子里，多少还是有点后怕的。
+
+""我不知道她是从什么时候开始陷入这种状态的。我追查到一点蛛丝马迹，Tarada教授和William管家可能两三个月前在外出考察时遇难。Siran当时应该和他们在一起，她活了下来。教授遇难的消息几乎完全没有漏出风声，我最初的怀疑也只是来自教授信件的一些小变化。现在看来，她幻想的一切溢出到这座房子里，蒙蔽了所有人。这终究不是长久之计。""","HSI_TC2_End_9:""她为什么希望我留下来呢？""",
+HSITC2End9,DialogOptionSelected,$option == HSI_TC2_End_9,,"""她知道我会叫醒她，于是把我拒之门外，算准了我不会强闯。""理事长没有回头，在楼梯上你们一前一后，走的很慢。
+
+""你是对此一无所知的陌生人，她无法阻止你，只能寄希望于你也和她一起沉沦。""
+
+","HSI_TC2_End_10:""那她的手法太拙劣了。""",
+HSITC2End10,DialogOptionSelected,$option == HSI_TC2_End_10,HSIAddDelayedFire HSI_TC2_End_11 3,"你们重新走上楼。路过书房和藏书室，最终在卧室前停下。理事长最后说了一句:""抱歉，好像又利用了你。""
+你没接话。
+
+理事长敲了敲门。过了很久，门打开了。
+
+开门的是一位削瘦而且头发乱糟糟的女子，她面有不虞地盯着你们。",,
+HSITC2End11,DialogOptionSelected,$option == HSI_TC2_End_11,HSIAddDelayedFire HSI_TC2_End_12 4,"理事长往你身后挪了两步，好像在用你挡住女子的视线。你瞥了她一眼，她很快放弃了。
+
+""Siran。""她用温和而无可奈何的语气说，""你知道我为什么来的，你总要面对现实。""",,
+HSITC2End12,DialogOptionSelected,$option == HSI_TC2_End_12,,"Siran脸上的表情并没有任何好转。她看了看理事长，又看了看你，冷冷地说:""我就这点念想了。为什么？我又没有妨碍任何人。你又有什么权力替我做决定？""
+
+理事长沉默了。","HSITC2EndSilence:(沉默)
+HSITC2EndProf:""教授不会愿意留在这里的。""
+HSITC2EndWalkAway:""那我们走吧。""",
+HSITC2EndSilence,DialogOptionSelected,$option == HSITC2EndSilence,HSIAddDelayedFire HSITC2EndSilence2 8,"你对这件事仍然一知半解。看起来这并不是你该掺和的话题。
+
+良久，理事长开口说：""Tarada之前给我写过一封信。他希望能给你在某个学院里找份教职。""
+
+""你也知道，他不太会求人。我还没来得及答复他，他大概就出事了。我猜的。""
+
+""我想我还是有资格替他做这一个决定的。至少他肯定不希望你这样沉沦下去，他希望你有自己的未来。""",,
+HSITC2EndSilence2,DialogOptionSelected,$option == HSITC2EndSilence2,HSIAddDelayedFire HSITC2EndSilence3 7,"""别用……他来压我。""Siran的声音低落下去。她撑在门框上的手落了下去，""你又怎么知道他怎么想的？""
+
+理事长温和地看着她。过了一会，理事长才继续说:""要不要换个地方讨论？""
+
+她向Siran伸出手。",,
+HSITC2EndSilence3,DialogOptionSelected,$option == HSITC2EndSilence3,$global.HSITC2Finished = true,"Siran没有搭理她，穿过你们向楼下走去。
+
+理事长摇了摇头，示意你一起出去。",cutCommLink:离开,
+HSITC2EndProf,DialogOptionSelected,$option == HSITC2EndProf,HSIAddDelayedFire HSITC2EndProf2 7,"Siran愤怒的眼神盯住了你。""你又知道些什么，就在这里说他会怎么想。""
+
+""那你就愿意把他变成一个束缚在这里的幽灵吗？他会愿意吗？""你盯着Siran，一字一句地说，""你不会觉得愧对他吗？""
+
+实际上你也不知道自己怎么了。按理说这事和你也没什么关系，或许只是气氛到了，又或者你的确不太满意自己刚刚差点被她困在这里。",,
+HSITC2EndProf2,DialogOptionSelected,$option == HSITC2EndProf2,$global.HSITC2Finished = true,"Siran仿佛受了重击。她握着门框的手无意识地用力，指节泛白。""不……不是这样的。""
+
+""不是……""她好像失去了力气，撑着门的手松开，整个人向前倒去。好在理事长接住了她。
+
+""看起来是晕过去了。""理事长快速检查了Siran的状态，舒了口气，""做的不错，$playerName 阁下。""
+
+你们带着暂时晕厥的Siran离开了房子。",cutCommLink:离开,
+HSITC2EndWalkAway,DialogOptionSelected,$option == HSITC2EndWalkAway,HSIAddDelayedFire HSITC2EndWalkAway2 7,"理事长稍稍侧头，好像在问你是什么意思。
+
+""反正她愿意待在这里发芽，说什么也没用。现在也不会再把别人拉进梦里。""你加重了一下""别人""，然后继续说，""你也算尽了责任，她是个成年人了，让她自己去吧。""
+
+Siran的眼神有些闪躲，看起来你还需要再加把火。",,
+HSITC2EndWalkAway2,DialogOptionSelected,$option == HSITC2EndWalkAway2,HSIAddDelayedFire HSITC2EndWalkAway3 7,"理事长点了点头，她转过身向楼梯走去。在楼梯口，她停下脚步，没有回头。
+
+""他们的事情……我会处理，你不用担心。""
+
+""抱歉。晚安。""
+
+她没再说什么，继续往楼下走去。你耸了耸肩，追了上去。楼梯上，你们不约而同地加重了脚步。在你们出门的时候，楼梯上响起了第三个人的脚步。",,
+HSITC2EndWalkAway3,DialogOptionSelected,$option == HSITC2EndWalkAway3,"$global.HSITC2Finished = true
+$global.HSITC2JustFinished = true 15","Siran追上了你们。她的表情仍然不太好看，""用不着你来。""
+
+然后小声地，听起来是对着你说的，""对不起。""",cutCommLink:离开,
+,,,,,,
+#期望现实 后日谈,,,,,,
+HSITC2AStart,PopulateOptions,"$global.HSITC2Finished
+!$global.HSITC2AFinished
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner",,,"HSITC2AStart:""你还好吗？""",
+HSITC2A1,DialogOptionSelected,$option == HSITC2AStart,HSIAddDelayedFire HSI_TC2_A_2 2,"她难得看起来有些疲倦，不过还是和你打了招呼:""贵安，$playerName 阁下。我还是不太擅长和小孩子打交道。""
+
+""她看起来可不像小孩子。""她示意你在沙发上坐下，你边走边说着，""怎么说，是恨上你了？""",,
+HSITC2A2,DialogOptionSelected,$option == HSI_TC2_A_2,,"""也不算。""她揉了揉太阳穴，""体检、现实分析、调查报告一样都不能少，大部分内容也不能丢给秘书处处理，即使是我也要忙上一两天。""
+
+""至于她的态度可能是对我影响最小的部分。""","HSI_TC2_A_3:""哦？""",
+HSITC2A3,DialogOptionSelected,$option == HSI_TC2_A_3,,"理事长瞥了你一眼。
+
+""我现在就让秘书计算一下怎么没收你这次行动的工资。""","HSI_TC2_A_4:""不——————————""",
+HSITC2A4,DialogOptionSelected,$option == HSI_TC2_A_4,"AddCommodity credits 400000
+$global.HSITC2AFinished = true","她挥了挥手:""不想写报告就赶紧走。""",cutCommLink:逃离这间低气压的办公室,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+#END 期望现实 后日谈,,,,,,
+#END 期望现实,,,,,,
+#END 主线,,,,,,
+,,,,,,
+# 支线,,,,,,
+,,,,,,
+# 和平使命,,,,,,
 HSI_TTMission_Start,DialogOptionSelected,"$option == marketVisitBar
 $faction.id == tritachyon
 $hasMarket
@@ -461,7 +968,7 @@ HSI_TTMission_Met0,DialogOptionSelected,$option == HSITTMissionMet,,"虽然身�
 你的视线和一位新闻上不该在这里的大人物交汇，随后很快移开。
 ",HSI_TTMission_Met1:走过去，在她对面坐下,
 HSI_TTMission_Met1,DialogOptionSelected,$option == HSI_TTMission_Met1,"HSISetPerson TheCommissioner
-HSISetPerson ShowCommissionerTTMissionBar","你正要开口，被 理事长 用眼神压了回去。她起身换到了你边上的座位，背对着那位不知道是忙碌还是在磨洋工的酒保，装作帮你整理头发的样子，为你戴上一个体积极小的耳机。
+HSISetPerson ShowCommissionerTTMissionBar","你正要开口，被理事长用眼神压了回去。她起身换到了你边上的座位，背对着那位不知道是忙碌还是在磨洋工的酒保，装作帮你整理头发的样子，为你戴上一个体积极小的耳机。
 
 你感觉她和你的距离陡然接近，她附在你耳边，用极小的声音向你解释：""这里到处都是眼睛，务必要小心。干扰器能让他们听不到我们小声说话，记得控制音量。""
 
@@ -483,23 +990,23 @@ HSI_TTMission_Met4,DialogOptionSelected,$option == HSI_TTMission_Met4,,"你打�
 
 ""别走神， $playerName 阁下。""理事长 用一根硬物戳了你一下，你感觉那东西看起来像把折扇，""看看怎么样了。""
 
-你刚探出头，其中一人立刻瞄准你开火。你缩回卡座后面，发现 理事长 不见了。
+你刚探出头，其中一人立刻瞄准你开火。你缩回卡座后面，发现理事长不见了。
 
 ",HSI_TTMission_Met5:原来我是靶子吗？,
-HSI_TTMission_Met5,DialogOptionSelected,$option == HSI_TTMission_Met5,,"一声痛苦的呻吟响起。你再次探出头，刚好看到 理事长 用手里的折扇重重砸在酒保的喉咙上，酒保——或者说其中一位特工倒了下去。另一位已经躺在地上了，恐怕就是刚刚发出呻吟的人。
+HSI_TTMission_Met5,DialogOptionSelected,$option == HSI_TTMission_Met5,,"一声痛苦的呻吟响起。你再次探出头，刚好看到理事长用手里的折扇重重砸在酒保的喉咙上，酒保——或者说其中一位特工倒了下去。另一位已经躺在地上了，恐怕就是刚刚发出呻吟的人。
 
 其他顾客早就逃干净了。你决定……
-","HSI_TTMission_Met6_1:拉上 理事长 往外跑
+","HSI_TTMission_Met6_1:拉上理事长往外跑
 HSI_TTMission_Met6_1_pickWeapon:捡起速子特工的武器",
-HSI_TTMission_Met6,DialogOptionSelected,$option == HSI_TTMission_Met6_1,,"你带着 理事长 冲出酒吧，发现信号屏蔽还没接触，附近的陆战队员和速子特工已经开始向你们包围过来。好在一些慌忙逃窜的民众干扰了他们的行动，你跟着 理事长 在建筑间穿梭。
+HSI_TTMission_Met6,DialogOptionSelected,$option == HSI_TTMission_Met6_1,,"你带着理事长冲出酒吧，发现信号屏蔽还没接触，附近的陆战队员和速子特工已经开始向你们包围过来。好在一些慌忙逃窜的民众干扰了他们的行动，你跟着理事长在建筑间穿梭。
 
 这些人就像你想的那样并不友好，有几发子弹从你们附近擦过。理事长 找准机会，拐进了一条小巷，并把你也拉了进去。追兵似乎不太清楚你们拐进了哪条巷子，这给了你们一些喘息时间。
 
 巷子里安静的和外面的骚乱仿佛处于两个世界。你抓紧时间调整状态，理事长的折扇突然在你眼前和一把近乎透明的单分子刀撞在一起。单分子刀没能切开不知什么材料的扇骨，那名特工立刻后退，激烈动作导致他的光学迷彩失效。","HSI_TTMission_Met7:""还有一个， $playerName 阁下，当心点。""",
 HSI_TTMission_Met6_pickWeapon,DialogOptionSelected,$option == HSI_TTMission_Met6_1_pickWeapon,,"速子特工看起来还活着，你发现枪里只有麻痹弹。看起来里面的速子特工多少清楚分寸——但是外面的陆战队员就说不好了。
 
-还是别带武器了吧。",HSI_TTMission_Met6_1:拉上 理事长 往外跑,
-HSI_TTMission_Met7,DialogOptionSelected,$option == HSI_TTMission_Met7,,"你回忆着陆战队指挥官之前告诉你的要领，靠着直觉和一点肌肉记忆躲开了另一名隐身特工的袭击。显形的那名特工还在招架 理事长 的进攻，显然已经落入下风。打斗的声音不大，但那些追兵还是很快就会找到这里，如果能快速解决这个特工的话，也许你们可以彻底甩掉那波追兵。
+还是别带武器了吧。",HSI_TTMission_Met6_1:拉上理事长往外跑,
+HSI_TTMission_Met7,DialogOptionSelected,$option == HSI_TTMission_Met7,,"你回忆着陆战队指挥官之前告诉你的要领，靠着直觉和一点肌肉记忆躲开了另一名隐身特工的袭击。显形的那名特工还在招架理事长的进攻，显然已经落入下风。打斗的声音不大，但那些追兵还是很快就会找到这里，如果能快速解决这个特工的话，也许你们可以彻底甩掉那波追兵。
 
 在你躲过三波攻击后，速子特工改变了战术，你感觉自己好像捕捉不到他的位置了。是走了吗，还是……
 
@@ -513,11 +1020,11 @@ HSI_TTMission_Met9_2:""你可以叫我 $playerName。""",
 HSI_TTMission_Met9_1,DialogOptionSelected,$option == HSI_TTMission_Met9_1,"HSISetPerson ShowCommissionerTTMissionDepartment
 FireAll HSITTMissionNewsBrief","你们成功摆脱了速子的追踪，最终抵达了一处安全屋。稍事休息，你们得知速子颁布了戒严令，并在到处搜捕""实施恐怖袭击，意图破坏和谈的左径分子""。
 
-你看向 理事长 手中的简报。",,
+你看向理事长手中的简报。",,
 HSI_TTMission_Met9_2,DialogOptionSelected,$option == HSI_TTMission_Met9_2,"HSISetPerson ShowCommissionerTTMissionDepartment
 FireAll HSITTMissionNewsBrief","你们成功摆脱了速子的追踪，最终抵达了一处安全屋。稍事休息，你们得知速子颁布了戒严令，并在到处搜捕""实施恐怖袭击，意图破坏和谈的左径分子""。
 
-你看向 理事长 手中的简报。",,
+你看向理事长手中的简报。",,
 HSI_TTMission_Ambassadar,HSITTMissionNewsBrief,!$AskedAmbassadar,,,HSI_TTMission_NewsBrief_Ambassadar:询问能否获得使团的帮助,
 HSI_TTMission_Fleet,HSITTMissionNewsBrief,!$AskedFleet,,,HSI_TTMission_NewsBrief_Fleet:询问能否获得访问舰队的帮助,
 HSI_TTMission_Plan,HSITTMissionNewsBrief,,,,HSI_TTMission_NewsBrief_Plan:询问下一步计划,
@@ -582,14 +1089,14 @@ HSITCEventFight TTMission",,,
 HSI_TTMission_AfterBattle_0,DialogOptionSelected,$option == HSI_TTMission_CombatEnd,"$global.HSI_TTMission_Combat_Finished = true
 $global.HSI_TTMission_JustFinished = true 20","速子追兵仍然死死咬着你。在你们冲出卡门线后，一些低轨道巡逻队也前来堵截你们。要在这种情况下突破封锁，抵达这台机甲能直接联络光环动力舰队距离的可能性和0也差不了多少。你按着机载电脑的规划路线，试着突破封锁。
 
-你听到 理事长 似乎在她的面板上操作着什么。HUD上的路线突然发生了变化，转而指向行星上空空旷的某处。没有友军，没有掩体，任何人都不会觉得那是一条逃离路线。","HSI_TTMission_AfterBattle_0:提出问题
+你听到理事长似乎在她的面板上操作着什么。HUD上的路线突然发生了变化，转而指向行星上空空旷的某处。没有友军，没有掩体，任何人都不会觉得那是一条逃离路线。","HSI_TTMission_AfterBattle_0:提出问题
 HSI_TTMission_AfterBattle_1:专心驾驶",
 HSI_TTMission_AfterBattle_0_1,DialogOptionSelected,$option == HSI_TTMission_AfterBattle_0,,"你在警报声中嘶吼着:""确定要走这条路吗！""
 
 ""专心驾驶，助手阁下。那是我刚刚算出来的逃脱路线。""",HSI_TTMission_AfterBattle_1:你其实没得选，不是吗？,
 HSI_TTMission_AfterBattle_1,DialogOptionSelected,$option == HSI_TTMission_AfterBattle_1,,"突然转向让一部分本想组成包围圈的巡逻队被甩到了后面，但如果得不到支援，你们终究还是会被追上。速子舰队先前曾经给武器充能，这是个很危险的信号。
 
-“好了，助手阁下，控制权转交给我。”
+""好了，助手阁下，控制权转交给我。""
 
 你感觉压力一松，精神连接带来的不适感很快散去。在后有追兵的情况下，你们不知为何开始减速。你紧盯着雷达上密密麻麻的标记，事已至此，只能相信你的这位临时武器官真的有算出什么逃脱路线。","HSI_TTMission_AfterBattle_2_1:祈祷
 HSI_TTMission_AfterBattle_2_2:我是无神论者",
@@ -604,14 +1111,16 @@ HSI_TTMission_AfterBattle_3,DialogOptionSelected,$option == HSI_TTMission_AfterB
 ""和英仙座一起享受今天的日出如何？""","HSI_TTMission_AfterBattle_4_1:""我可不像地上的人一样在乎日出。""
 
 HSI_TTMission_AfterBattle_4_2:""但确实值得纪念。""",
-HSI_TTMission_AfterBattle_4_1,DialogOptionSelected,$option == HSI_TTMission_AfterBattle_4_1,$global.HSI_TTMission_Finished = true,"你沉浸在劫后余生的虚脱中，没有再说什么。理事长 贴心地没有打扰你。
+HSI_TTMission_AfterBattle_4_1,DialogOptionSelected,$option == HSI_TTMission_AfterBattle_4_1,"$global.HSI_TTMission_Finished = true
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 5","你沉浸在劫后余生的虚脱中，没有再说什么。理事长 贴心地没有打扰你。
 
-在沉默中过了几分钟，你终于打开了机甲的舱门。几名军官看到你的时候愣了一下，旋即看到了后座的 理事长 ，表情立时恢复了严肃，其中一位级别稍低的军官上前帮你离开机甲，一旁的军医开始为你做基本的健康扫描。确认无碍后，那位军官礼貌地请你前往准备好的舱室。你跟着他在舰上绕了好一会才抵达。
+在沉默中过了几分钟，你终于打开了机甲的舱门。几名军官看到你的时候愣了一下，旋即看到了后座的理事长，表情立时恢复了严肃，其中一位级别稍低的军官上前帮你离开机甲，一旁的军医开始为你做基本的健康扫描。确认无碍后，那位军官礼貌地请你前往准备好的舱室。你跟着他在舰上绕了好一会才抵达。
 
 两小时后，还是那位军官按响了你的门铃，表示穿梭机已经准备好了，可以送你回到自己的舰队。",cutCommLink:登上穿梭机，给这一天画上句号,
-HSI_TTMission_AfterBattle_4_2,DialogOptionSelected,$option == HSI_TTMission_AfterBattle_4_2,$global.HSI_TTMission_Finished = true,"你沉浸在劫后余生的虚脱中，没有再说什么。理事长 贴心地没有打扰你。
+HSI_TTMission_AfterBattle_4_2,DialogOptionSelected,$option == HSI_TTMission_AfterBattle_4_2,"$global.HSI_TTMission_Finished = true
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 5","你沉浸在劫后余生的虚脱中，没有再说什么。理事长 贴心地没有打扰你。
 
-在沉默中过了几分钟，你终于打开了机甲的舱门。几名军官看到你的时候愣了一下，旋即看到了后座的 理事长 ，表情立时恢复了严肃，其中一位级别稍低的军官上前帮你离开机甲，一旁的军医开始为你做基本的健康扫描。确认无碍后，那位军官礼貌地请你前往准备好的舱室。你跟着他在舰上绕了好一会才抵达。
+在沉默中过了几分钟，你终于打开了机甲的舱门。几名军官看到你的时候愣了一下，旋即看到了后座的理事长，表情立时恢复了严肃，其中一位级别稍低的军官上前帮你离开机甲，一旁的军医开始为你做基本的健康扫描。确认无碍后，那位军官礼貌地请你前往准备好的舱室。你跟着他在舰上绕了好一会才抵达。
 
 两小时后，还是那位军官按响了你的门铃，表示穿梭机已经准备好了，可以送你回到自己的舰队。",cutCommLink:登上穿梭机，给这一天画上句号,
 ,,,,,,
@@ -627,16 +1136,24 @@ HSI_TTMission_After_2,DialogOptionSelected,$option == HSI_TTMission_After_1,,"""
 
 ""我本来还打算送给某位无名英雄呢。""","HSI_TTMission_After_2_1:""话又说回来，偶尔也需要一点冒险活动。""
 HSI_TTMission_After_2_2:""我还是觉得有点太刺激了。""",
-HSI_TTMission_After_3_1,DialogOptionSelected,$option == HSI_TTMission_After_2_1,,"""你应该读读那本书的，让我找找放在哪了。""
+HSI_TTMission_After_3_1,DialogOptionSelected,$option == HSI_TTMission_After_2_1,,"""您应该读读那本书的，让我找找放在哪了。""
 
 理事长 走到她办公室里那面巨大的书架前。你心不在焉地看着她的手指一本本划过那些书的书脊，好像这一列都是些历史书。你的历史知识不足以让你认识这上面写的任何一个实体，比如""地球联合理事会""或是""辛达里联邦""。不过很快她就走到了文学区，不知道从书架哪里抽出了一本印刷考究的书。","HSI_TTMission_After_3:""《变色龙》？""",
-HSI_TTMission_After_3_2,DialogOptionSelected,$option == HSI_TTMission_After_2_2,$global.HSI_TTMission_Apostle_Got = true,"""那好吧。""理事长 把目光放回了面前的Tripad上。""祝你健康，$playerName 阁下。""",cutCommLink:也许还有别的事要做,
+HSI_TTMission_After_3_2,DialogOptionSelected,$option == HSI_TTMission_After_2_2,"$global.HSI_TTMission_Apostle_Got = true
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 1","""那好吧。""理事长 把目光放回了面前的Tripad上。""祝你健康，$playerName 阁下。""",cutCommLink:也许还有别的事要做,
 HSI_TTMission_After_4,DialogOptionSelected,$option == HSI_TTMission_After_3,"HSITCEventFight AddShipTTMission
-$global.HSI_TTMission_Apostle_Got = true","""你会用得上的，$playerName 阁下。""理事长 的语气似乎有一些揶揄。""但不是什么坏事。""
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 1
+$global.HSI_TTMission_Apostle_Got = true","""您会用得上的，$playerName 阁下。""理事长 的语气似乎有一些揶揄。""但不是什么坏事。""
 
 她在Tripad上点了几下，然后开始打量桌上的摆件，似乎是在找没有什么可以顺手塞给你的。你并不是很想扩充自己的摆件库存，特别是这种来路和用途都不明但绝不是普通摆件的东西。
 
 好在她很快放弃了这个主意，""去船坞看看吧，$playerName 阁下。""",cutCommLink:去船坞看看,
+#END 和平使命,,,,,,
+#END 支线,,,,,,
+#END 剧情,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
 ,,,,,,
 ,,,,,,
 ,,,,,,

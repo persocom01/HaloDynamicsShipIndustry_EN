@@ -1,0 +1,72 @@
+{
+	"name":"HSI_Professional",
+	"personalities":["steady", "cautious", "aggressive"],
+	"gender":["m","f","n"],
+	"chance":0.5,
+	"talkativeness":0.5,
+	"categoryTags":["HSI"],
+
+	"lines":{
+		"start":[
+			{"id":"battlestart_crew_ready", "text":"所有人员 - 战斗位置."},
+			{"id":"battlestart_loaded", "text":"武器自检完成.动力系统自检完成.屏障已上线."},
+			{"id":"battlestart_AIS", "text":"AIS 和 IFF 已激活."},
+			{"id":"battlestart_officer_bridge", "text":"$officerLastName $officerRank 向您报告."},
+		],
+		"start_boss":[
+			{"id":"battlestart_boss", "text":"侦测到高威胁目标."},
+			{"id":"battlestart_boss", "text":"高优先级目标确认."}
+		],
+		"retreat":[
+			{"id":"retreat_caution", "text":"正在规划撤离路线."},
+		],
+		"engaged":[
+			{"id":"engaged_steady", "text":"正在交火."},
+			{"id":"engaged_ship_steady", "text":"$shipNameNoPrefix 进入战斗."},
+			{"id":"engaged_direct_report", "text":"已接触目标, $commanderHonorific."}
+		],
+		"need_help":[
+			{"id":"need_help_gunnery", "text":"请求火力支援."},
+			{"id":"need_help_reinforcements", "text":"我这里撑不住了. 需要支援."},
+		],
+		"out_of_missiles":[
+			{"id":"oom_empty", "text":"导弹储备已耗尽."},
+		],
+		"pursuing":[
+			{"id":"pursue_pressure", "text":"保持压制."},
+			{"id":"pursue_focus", "text":"集中火力,我们要优先造成敌方减员."},
+		],
+		"running":[
+			{"id":"running", "text":"后撤至安全区域."},
+			{"id":"running_steady", "text":"正在离开战斗区域."},
+		],
+		"hull_90":[
+			{"id":"hull90_light", "text":"船体轻微受损."},
+			{"id":"hull90_light", "text":"工程部 - 前往受损甲板."},
+		],
+		"hull_50":[
+			{"id":"hull50", "text":"所有人员 - 注意受损通告."},
+			{"id":"hull50_engineer", "text":"工程部 - 船体中度受损.立即前往受损甲板."},
+		],
+		"hull_30":[
+			{"id":"hull30_wanna_run", "text":"$commanderHonorific, 我们需要立刻撤退."},
+			{"id":"hull30_casualties", "text":"伤亡报告 - 严重伤亡."},
+			{"id":"hull30_high", "text":"我们正在承受严重的损失."},
+		],
+		"overload":[
+			{"id":"overload_evade", "text":"幅能网过载. "},
+			{"id":"overload", "text":"检测到幅能网过载."}
+		],
+		"death":[
+			{"id":"death_abandon", "text":"弃船!"},
+			{"id":"death_pods", "text":"所有人员 - 前往最近的救生舱, 弃船."},
+			{"id":"death_bulkhead", "text":"$commanderHonorific, $shipNameNoPrefix 已无法继续战斗."},
+		],
+		"victory":[
+			{"id":"victory", "text":"值得分析的战斗."},
+		],
+		"victory_boss":[
+			{"id":"victory_boss", "text":"高优先级目标确认清除."},
+		],
+	}
+}

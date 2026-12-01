@@ -1,13 +1,4 @@
 {
-	"HSI_YamatoCannon_Charge":
-    [
-        {"file":"sounds/sfx_wpn/SCC_YamatoCannon_Charge.ogg","pitch":1.0,"volume":0.8},
-    ],
-    "HSI_YamatoCannon_Launch":
-    [
-        {"file":"sounds/sfx_wpn/SCC_YamatoCannon_Launch.ogg","pitch":1.0,"volume":0.8},
-    ],
-
     "HSI_Blaster":
     [
         {"file":"sounds/sfx_wpn/HWI_Blaster.ogg","pitch":1.1,"volume":0.8},

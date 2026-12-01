@@ -4,7 +4,7 @@
 	"spawnType":"BALLISTIC_AS_BEAM",
 	"collisionClass":"RAY",
 	"collisionClassByFighter":"RAY_FIGHTER",
-	"onFireEffect":"data.weapons.scripts.HWIThreatAnalysisPDEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.HWIThreatAnalysisPDEffect",
 	"length":40.0,
 	"width":13,
 	"fadeTime":0.3,

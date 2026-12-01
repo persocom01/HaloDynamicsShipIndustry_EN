@@ -1,6 +1,6 @@
 {
     "displayName": "Special",
-    "fluxCapacitors": 50,
+    "fluxCapacitors": 40,
     "fluxVents": 10,
     "goalVariant": true,
     "hullId": "HSI_ShanYu",

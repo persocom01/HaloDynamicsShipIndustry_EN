@@ -1,8 +1,8 @@
 {
 	"id":"HWI_StellaShard_Shot",
 	"specClass":"projectile",
-	"onHitEffect":"data.weapons.scripts.proj.HWIStellarShardOnHitEffect",
-	"onFireEffect":"data.weapons.scripts.proj.HWIStellarShardOnHitEffect",
+	"onHitEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIStellarShardOnHitEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIStellarShardOnHitEffect",
 	"spawnType":"BALLISTIC_AS_BEAM",
 	"collisionClass":"RAY_FIGHTER",
 	"collisionClassByFighter":"RAY_FIGHTER",

@@ -14,7 +14,8 @@
   "builtInMods": [
     "HSI_Halo",
     "HSI_HiddenHardpoint",
-    "HSI_TorpedoDesign"
+    "HSI_TorpedoDesign",
+    "HSI_CanBeModernized"
   ],
   "builtInWeapons": {
     "WS00A": "HSI_LED"

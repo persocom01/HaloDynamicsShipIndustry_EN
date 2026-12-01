@@ -1,0 +1,79 @@
+{
+	"name":"HSI_Elite",
+	"personalities":["steady", "cautious", "aggressive"],
+	"gender":["m","f","n"],
+	"chance":0.5,
+	"talkativeness":1,
+	"categoryTags":["HSI"],
+
+	"lines":{
+		"start":[
+			{"id":"battlestart_crew_ready", "text":"所有人员 - 战斗位置."},
+			{"id":"battlestart_loaded", "text":"武器自检完成.动力系统自检完成.屏障已上线."},
+			{"id":"battlestart_officer_bridge", "text":"$officerLastName $officerRank 向您报告."},
+		],
+		"start_boss":[
+			{"id":"battlestart_boss", "text":"侦测到高威胁目标."},
+			{"id":"battlestart_boss_surprise", "text":"群星在上."},
+			{"id":"battlestart_boss_curious", "text":"这会是我们载入史册的机会."}
+		],
+		"retreat":[
+			{"id":"retreat_caution", "text":"走为上计."},
+			{"id":"retreat_frustrated", "text":"战略转移恐怕是唯一的方法."}
+		],
+		"engaged":[
+			{"id":"engaged_steady", "text":"正在交火."},
+			{"id":"engaged_ship_steady", "text":"$shipNameNoPrefix 进入战斗."},
+			{"id":"engaged_direct_report", "text":"已接触目标, $commanderHonorific."}
+		],
+		"need_help":[
+			{"id":"need_help_gunnery", "text":"请求火力支援."},
+			{"id":"need_help_reinforcements", "text":"我这里撑不住了. 需要支援."},
+		],
+		"out_of_missiles":[
+			{"id":"oom_empty", "text":"导弹储备已耗尽."},
+		],
+		"pursuing":[
+			{"id":"pursue_pressure", "text":"保持压制."},
+			{"id":"pursue_focus", "text":"集中火力,我们要优先造成敌方减员."},
+		],
+		"running":[
+			{"id":"running", "text":"正在撤退!"},
+			{"id":"running_steady", "text":"正在离开战斗区域."},
+		],
+		"hull_90":[
+			{"id":"hull90_light", "text":"开始有损坏报告交过来了."},
+			{"id":"hull90_light", "text":"工程部 - 前往受损甲板."},
+			{"id":"hull90_confident", "text":"你得花更大劲才能击溃一个来自 $officerFaction 的军官."},
+		],
+		"hull_50":[
+			{"id":"hull50", "text":"所有人员 - 注意受损通告."},
+			{"id":"hull50_plan", "text":"受损越来越严重了. $commanderHonorific, 有什么计划吗?"},
+			{"id":"hull50_engineer", "text":"工程部忙不过来了. 船体值还剩 50%"},
+			{"id":"hull50_damcon", "text":"把损管组派去最后一次受损的位置 - 然后给我接通引擎室!"},
+		],
+		"hull_30":[
+			{"id":"hull30_wanna_run", "text":"$commanderHonorific, 我们需要立刻撤退."},
+			{"id":"hull30_casualties", "text":"船体开始断裂. 我们正在承受严重伤亡!"},
+			{"id":"hull30_high", "text":"我们承受太多损伤了!"},
+		],
+		"overload":[
+			{"id":"overload_evade", "text":"幅能网过载了. 赶快规避."},
+			{"id":"overload_vent", "text":"释放积聚的幅能! 不能让他们撕碎我们!"},
+			{"id":"overload", "text":"似乎有什么不对劲."}
+		],
+		"death":[
+			{"id":"death_abandon", "text":"弃船!"},
+			{"id":"death_pods", "text":"所有人员 - 前往最近的救生舱, 弃船."},
+			{"id":"death_bulkhead", "text":"$commanderHonorific, $shipNameNoPrefix 已无法继续战斗."},
+		],
+		"victory":[
+			{"id":"victory", "text":"这次也干得漂亮."},
+			{"id":"victory_relief", "text":"就是这样."},
+		],
+		"victory_boss":[
+			{"id":"victory_boss_prize", "text":"这会是枚不错的奖章."},
+			{"id":"victory_boss", "text":"我会把这场仗写在回忆录里的."},
+		],
+	}
+}

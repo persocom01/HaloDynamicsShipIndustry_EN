@@ -4,7 +4,7 @@
 	"missileType":"MISSILE",
 	#"missileType":"HEATSEEKER",
 	#"missileType":"CIRCLE_TARGET",
-	"onFireEffect":"data.weapons.scripts.proj.HSIThorWeaponProjEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HSIThorWeaponProjEffect",
 	"sprite":"graphics/fx/shields64ring.png",
 	"size":[20,20],	
 	"center":[10, 10],

@@ -1,0 +1,113 @@
+{
+  "id": "HSINewDestiny",
+  "color": [80, 20, 60, 255],
+  "displayName": "$HSINewDestiny_name",
+  "displayNameWithArticle": "$HSINewDestiny_name",
+  "logo": "graphics/factions/HSINewDestiny.png",
+  "crest": "graphics/factions/crest_HSINewDestiny.png",
+  "shipNamePrefix": "ND",
+  "shipNameSources": {
+    "ROMAN":1,
+    "SPACE":1,
+  },
+  "names": {
+    "fringe": 1,
+    "modern": 1,
+  },
+  "knownShips": {
+    "tags": ["HSI_bp"],
+    "hulls": [
+    ],
+  },
+  "knownFighters": {
+    "tags": ["HSI_bp"],
+    "fighters": [
+    ],
+  },
+  "knownWeapons": {
+    "tags": ["HSI_bp"],
+    "weapons": [
+    ],
+  },
+  "knownHullMods": {
+    "tags": ["HSI_bp"],
+    "hullMods": [
+    ],
+  },
+  "factionDoctrine": {
+    "warships": 3,
+    "carriers": 1,
+    "phaseShips": 0,
+    "officerQuality": 3,
+    "shipQuality": 0.5,
+    "numShips": 2,
+    "shipSize": 3,
+    "aggression": 2,
+  },
+  "music": {
+    "theme":"music_tritach_encounter_neutral",
+  },
+  "portraits":{
+    "standard_male":[
+      "graphics/portraits/portrait13.png",
+    ],
+    "standard_female":[
+      "graphics/portraits/portrait_corporate04.png",
+    ],
+  },
+  "ranks": {
+    "ranks":{	
+      "factionLeader":{"name":"Sovereign"},
+      "spaceSailor":{"name":"Recruit"},
+      "spaceChief":{"name":"Chief"},
+      "spaceCommander":{"name":"Commander"},
+      "spaceEnsign":{"name":"Ensign"},
+      "spaceLieutenant":{"name":"Lieutenant"},
+      "spaceCaptain":{"name":"Captain"},
+      "spaceAdmiral":{"name":"Admiral"},
+      "spaceMarshal":{"name":"Space Marshal"},
+      "groundPrivate":{"name":"Private"},
+      "groundSergeant":{"name":"Sergeant"},
+      "groundLieutenant":{"name":"Lieutenant"},
+      "groundCaptain":{"name":"Captain"},
+      "groundMajor":{"name":"Major General"},
+      "groundColonel":{"name":"Lieutenant General"},
+      "groundGeneral":{"name":"General"},
+      "citizen":{"name":"Citizen"},
+      "agent":{"name":"Agent"},
+    },
+    "posts":{
+      "factionLeader":{"name":"Sovereign"},
+      "patrolCommander":{"name":"Patrol Commander"},
+      "fleetCommander":{"name":"Fleet Commander"},
+      "baseCommander":{"name":"Base Commander"},
+      "stationCommander":{"name":"Station Commander"},
+      "portmaster":{"name":"Port Administrator"},
+      "supplyOfficer":{"name":"Quartermaster"},
+      "administrator":{"name":"Governor"},
+    },
+  },
+  "custom": {
+    "offersCommissions": false,
+    "engagesInHostilities": true,
+    "buysAICores": false,
+    "buysSurveyData": false,
+    "hostilityImpactOnGrowth": true,
+    "caresAboutAtrocities": false,
+    "fightToTheLast":true,
+    "punitiveExpeditionData": {
+      "vsCompetitors": true,
+      "vsFreePort": true,
+      "canBombard": true,
+      "territorial": true,
+    },
+  },
+  "fleetTypeNames": {
+    "trade": "Mercantile Fleet",
+    "smallTrader": "Small Mercantile Fleet",
+    "patrolSmall": "Search Team",
+    "patrolMedium": "Interception Team",
+    "patrolLarge": "Main Fleet",
+    "taskForce": "SpecOps Fleet",
+  },
+}

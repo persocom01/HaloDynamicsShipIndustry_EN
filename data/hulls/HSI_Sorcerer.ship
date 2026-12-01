@@ -1,0 +1,94 @@
+{
+  "hullName": "Sorcerer",
+  "hullId": "HSI_Sorcerer",
+  "hullSize": "FIGHTER",
+  "spriteName": "graphics/ships/Sorcerer/HSI_Sorcerer_Body.png",
+  "style": "HSI_TECH",
+  "height": 54,
+  "width": 28,
+  "center": [14, 27],
+  "collisionRadius": 30,
+  "shieldCenter": [0, 0],
+  "shieldRadius": 28,
+  "viewOffset": 0,
+  "builtInMods": [
+    "HSI_Halo",
+    "HSI_GhostHand"
+  ],
+  "builtInWeapons": {
+    "WS0001": "HSI_Sorcerer_Head",
+    "WS0002": "HSI_Sorcerer_LA",
+    "WS0003": "HSI_Sorcerer_RA"
+  },
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 0,
+      "angle": 0,
+      "locations": [-1.5, -0.5]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 45,
+      "angle": 15,
+      "locations": [-1, 11.5]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 47,
+      "angle": -8.5,
+      "locations": [-1, -10.5]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-26, 4.5],
+      "length": 12,
+      "width": 5,
+      "angle": 180,
+      "contrailSize": 5,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-26, -4.5],
+      "length": 12,
+      "width": 5,
+      "angle": -180,
+      "contrailSize": 5,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-12.5, 9],
+      "length": 5.787937,
+      "width": 1.413906,
+      "angle": 148,
+      "contrailSize": 1.413906,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-12.5, -9],
+      "length": 5.787937,
+      "width": 1.413906,
+      "angle": -148,
+      "contrailSize": 1.413906,
+      "style": "HSI_TECH_PARTICLE"
+    }
+  ],
+  "bounds": [
+    -26, -6.5,
+    -1, -14,
+    11, -4.5,
+    11, 4.5,
+    -1, 14,
+    -26, 6.5
+  ]
+}

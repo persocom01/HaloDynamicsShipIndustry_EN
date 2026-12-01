@@ -1,0 +1,22 @@
+{
+  "variantId": "HSI_Sorcerer_Misery",
+  "hullId": "HSI_Sorcerer",
+  "displayName": "智库无人作战单元",
+  "goalVariant": false,
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "quality": 1,
+  "permaMods": [],
+  "hullMods": [],
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS0003": "HSI_Sorcerer_RA"
+      }
+    }
+  ],
+  "modules": [],
+  "wings": []
+}

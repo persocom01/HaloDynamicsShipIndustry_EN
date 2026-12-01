@@ -1,0 +1,51 @@
+{
+    "displayName": "Assault",
+    "fluxCapacitors": "18",
+    "fluxVents": "6",
+    "goalVariant": "false",
+    "hullId": "HSI_Lianyi",
+    "tags": [],
+    "hullMods": [
+        "HSI_EchoMod",
+        "HSI_HardenShield",
+        "HSI_ProtocalAssault",
+        "autorepair",
+        "hardened_subsystems",
+        "targetingunit"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "suppressedMods": [],
+    "wings": [],
+    "variantId": "HSI_Lianyi_Assault",
+    "weaponGroups": [
+        {
+    "autofire": "false",
+    "mode": "LINKED",
+        "weapons": {
+        "WS0001": "HWI_BeamRifle_Continous"
+        }
+        },
+        {
+    "autofire": "false",
+    "mode": "LINKED",
+        "weapons": {
+        "WS0002": "HWI_BeamRifle_Focus"
+        }
+        },
+        {
+    "autofire": "false",
+    "mode": "LINKED",
+        "weapons": {
+        "WS0004": "HWI_TurbocannonM"
+        }
+        },
+        {
+    "autofire": "false",
+    "mode": "LINKED",
+        "weapons": {
+        "WS0003": "HWI_TurbocannonM"
+        }
+        }
+    ],
+    "modules": []}

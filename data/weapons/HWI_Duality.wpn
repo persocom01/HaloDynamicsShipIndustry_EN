@@ -5,7 +5,7 @@
   "type": "BALLISTIC",
   "mountTypeOverride": "HYBRID",
   "size": "MEDIUM",
-  "everyFrameEffect": "data.weapons.scripts.HWIMGSystemWeapon",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HWIMGSystemWeapon",
   "displayArcRadius": 500,
   "turretSprite": "graphics/weapons/HWI_Duality_turret.png",
   "turretGunSprite": "graphics/weapons/HWI_Duality_turret_recoil.png",

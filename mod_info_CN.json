@@ -1,10 +1,10 @@
 {
-	"id":"HaloDynamicsShipIndustry", # internal id
-	"name":"光环动力舰船工业", # displayed to the player
+	"id":"HaloDynamicsShipIndustry",
+	"name":"光环动力舰船工业",
 	"author":"Ajimu,\n 知足, 提供了海量精美的贴图和特效\nScythe,提供了li解和部分建议\n",
-	"version":"1.7.0",
+	"version":"1.8.0-fix4",
 	"description":"跨越星区抵达英仙座的巨型企业,尽管声称其目的是追查速子科技的技术下落和重启星门,不少行为仍令人起疑。",
-	"gameVersion":"0.98a-RC5",
+	"gameVersion":"0.98a",
 	"jars": [
 		"jars/HaloDynamicsShipIndustry.jar"
 	  ],	
@@ -12,7 +12,8 @@
 		{"id": "lw_lazylib", "name": "LazyLib"},
 		{"id": "MagicLib", "name": "MagicLib"},
 		{"id": "shaderLib", "name": "GraphicsLib"},
-		{"id":"lunalib","name":"LunaLib"}
+		{"id":"lunalib","name":"LunaLib"},
+		 {"id":"BoxUtil","name":"zz BoxUtil"}
 	  ],
-	  "modPlugin": "data.scripts.HSIModPlugin"
+	  "modPlugin": "org.ajimu.HaloDynamics.scripts.HSIModPlugin"
 }

@@ -4,7 +4,7 @@
   "projectileSpecId": "HWI_TurboCannonS_Shot",
   "type": "ENERGY",
   "size": "SMALL",
-  "everyFrameEffect": "data.weapons.scripts.HWITurboChargerWeapon",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HWITurboChargerWeapon",
   "turretSprite": "graphics/weapons/HWI_TurboCannonS_turret.png",
   "turretGlowSprite": "graphics/weapons/HWI_TurboCannonS_turret_glow.png",
   "turretGunSprite": "graphics/weapons/HWI_TurboCannonS_turret_recoil.png",

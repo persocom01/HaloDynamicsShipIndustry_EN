@@ -1,7 +1,7 @@
 {
   "variantId": "HSI_Dancer_Scout",
   "hullId": "HSI_Dancer",
-  "displayName": "Scout",
+  "displayName": "快速无人作战单元",
   "goalVariant": false,
   "fluxCapacitors": 0,
   "fluxVents": 0,

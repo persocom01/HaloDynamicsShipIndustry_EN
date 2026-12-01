@@ -1,0 +1,79 @@
+{
+	"name":"HSI_Elite",
+	"personalities":["steady", "cautious", "aggressive"],
+	"gender":["m","f","n"],
+	"chance":0.5,
+	"talkativeness":1,
+	"categoryTags":["HSI"],
+
+	"lines":{
+		"start":[
+			{"id":"battlestart_crew_ready", "text":"All hands - to battle stations."},
+			{"id":"battlestart_loaded", "text":"Weapons checked. Power systems checked. Shields online."},
+			{"id":"battlestart_officer_bridge", "text":"$officerLastName $officerRank reporting."},
+		],
+		"start_boss":[
+			{"id":"battlestart_boss", "text":"High-threat target detected."},
+			{"id":"battlestart_boss_surprise", "text":"Oh stars above."},
+			{"id":"battlestart_boss_curious", "text":"This could be our chance to make history."}
+		],
+		"retreat":[
+			{"id":"retreat_caution", "text":"Discretion is the better part of valor."},
+			{"id":"retreat_frustrated", "text":"A strategic retreat may be our only option."}
+		],
+		"engaged":[
+			{"id":"engaged_steady", "text":"Exchanging fire."},
+			{"id":"engaged_ship_steady", "text":"$shipNameNoPrefix entering combat."},
+			{"id":"engaged_direct_report", "text":"Target contacted, $commanderHonorific."}
+		],
+		"need_help":[
+			{"id":"need_help_gunnery", "text":"Requesting fire support."},
+			{"id":"need_help_reinforcements", "text":"I can't hold them off much longer. I need reinforcements."},
+		],
+		"out_of_missiles":[
+			{"id":"oom_empty", "text":"Missile stores depleted."},
+		],
+		"pursuing":[
+			{"id":"pursue_pressure", "text":"Maintain suppression."},
+			{"id":"pursue_focus", "text":"Focus fire - our priority is thinning their numbers."},
+		],
+		"running":[
+			{"id":"running", "text":"Retreating!"},
+			{"id":"running_steady", "text":"Leaving the combat zone."},
+		],
+		"hull_90":[
+			{"id":"hull90_light", "text":"Damage reports coming in."},
+			{"id":"hull90_light", "text":"Engineering - proceed to the damaged decks."},
+			{"id":"hull90_confident", "text":"It'll take more than that to break an officer of $officerFaction."},
+		],
+		"hull_50":[
+			{"id":"hull50", "text":"All hands - note the damage reports."},
+			{"id":"hull50_plan", "text":"Damage is getting worse. Any plan, $commanderHonorific?"},
+			{"id":"hull50_engineer", "text":"Engineering is overwhelmed. Hull integrity at 50%."},
+			{"id":"hull50_damcon", "text":"Send damage control to the last damaged location - and get me the engine room!"},
+		],
+		"hull_30":[
+			{"id":"hull30_wanna_run", "text":"$commanderHonorific, we need to retreat immediately."},
+			{"id":"hull30_casualties", "text":"The hull is starting to break apart. We're taking heavy casualties!"},
+			{"id":"hull30_high", "text":"We've taken too much damage!"},
+		],
+		"overload":[
+			{"id":"overload_evade", "text":"Flux grid overloaded. Take evasive action."},
+			{"id":"overload_vent", "text":"Vent the built-up flux! We can't let them tear us apart!"},
+			{"id":"overload", "text":"Something doesn't seem right."}
+		],
+		"death":[
+			{"id":"death_abandon", "text":"Abandon ship!"},
+			{"id":"death_pods", "text":"All hands - head to the nearest escape pod and abandon ship."},
+			{"id":"death_bulkhead", "text":"$commanderHonorific, $shipNameNoPrefix can no longer continue the fight."},
+		],
+		"victory":[
+			{"id":"victory", "text":"Another fine job."},
+			{"id":"victory_relief", "text":"That's how it's done."},
+		],
+		"victory_boss":[
+			{"id":"victory_boss_prize", "text":"That'll make a fine medal."},
+			{"id":"victory_boss", "text":"I'll put this battle in my memoirs."},
+		],
+	}
+}

@@ -1,0 +1,79 @@
+{
+	"name":"HSI_Steady2",
+	"personalities":["steady", "cautious"],
+	"gender":["m","f","n"],
+	"chance":0.5,
+	"talkativeness":1,
+	"categoryTags":["HSI"],
+
+	"lines":{
+		"start":[
+			{"id":"battlestart_crew_ready", "text":"My ship is in good shape, and my crew well equipped."},
+			{"id":"battlestart_officer_bridge", "text":"$officerName $officerRank awaiting orders!"},
+			{"id":"battlestart_loaded", "text":"All systems operational! $shipName is ready for battle!"},
+		],
+		"start_boss":[
+			{"id":"battlestart_boss_surprise", "text":"I wasn't trained for this!"},
+			{"id":"battlestart_boss_hesitant", "text":"$commanderLastName, are you sure about this?"},
+			{"id":"battlestart_boss_curious", "text":"I don't think this thing was covered in any enemy identification course."}
+		],
+		"retreat":[
+			{"id":"retreat_willing", "text":"It's come to this. Time to retreat."},
+			{"id":"retreat_another_day", "text":"You win some, you lose some. We'll win next time!"},
+		],
+		"engaged":[
+			{"id":"engaged_fire_control", "text":"Fire control, prioritize targets!"},
+			{"id":"engaged_weapons", "text":"All gun crews, watch your fire distribution!"},
+			{"id":"engaged_steady", "text":"This is an excellent range for engagement."}
+		],
+		"need_help":[
+			{"id":"need_help_reinforcements", "text":"Requesting reinforcements! Requesting reinforcements!"},
+			{"id":"need_help_commander", "text":"$commanderRank, save us!"},
+			{"id":"need_help", "text":"We need help!"}
+		],
+		"out_of_missiles":[
+			{"id":"oom_empty", "text":"The ship's out of missiles!"},
+			{"id":"oom_empty", "text":"All missiles expended!"}
+		],
+		"pursuing":[
+			{"id":"pursue_pressure", "text":"Keep up the pressure! We can win this!"},
+			{"id":"pursue_ahab", "text":"Maintain pursuit!"},
+		],
+		"running":[
+			{"id":"running_shame", "text":"Cover us! We've held out long enough!"},
+			{"id":"running", "text":"We need to fall back to safety!"},
+		],
+		"hull_90":[
+			{"id":"hull90_confident", "text":"Remember your training, stay calm!"},
+			{"id":"hull90_panic", "text":"Don't panic, the ship's still under control!"},
+		],
+		"hull_50":[
+			{"id":"hull50_damcon", "text":"Damage control!!!!!"},
+			{"id":"hull50_confident", "text":"Prepare the auxiliary bridge. $officerName will not give up command."},
+		],
+		"hull_30":[
+			{"id":"hull30_scared", "text":"$commanderHonorific, my ship- hull is down to 30%."},
+			{"id":"hull30_high", "text":"We're taking too much damage!"},
+			{"id":"hull30_panic", "text":"It's too much! There's damage everywhere!"},
+		],
+		"overload":[
+			{"id":"overload_vent", "text":"Make sure no flux conduits have ruptured! Get our shields back online!"},
+			{"id":"overload_armor", "text":"Thank goodness for heavy armor..."},
+			{"id":"overload_clueless", "text":"What happened? - Why are we overloading?"}
+		],
+		"death":[
+			{"id":"death_abandon", "text":"All hands - to the escape pods!"},
+			{"id":"death_reactor", "text":"Reactor breach imminent!"},
+			{"id":"death_abandon", "text":"Abandon ship! Abandon ship!"},
+		],
+		"victory":[
+			{"id":"victory", "text":"Just as planned."},
+			{"id":"victory", "text":"I like it when a plan comes together."},
+			{"id":"victory_relief", "text":"That's more like it."},
+		],
+		"victory_boss":[
+			{"id":"victory_boss_class", "text":"They *need* to teach us how to deal with things like this!"},
+			{"id":"victory_boss", "text":"*Sighs in relief*"},
+		]
+	}
+}

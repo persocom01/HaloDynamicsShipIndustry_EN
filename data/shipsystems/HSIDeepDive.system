@@ -2,9 +2,9 @@
 	"id":"HSI_DeepDive",
 	"type":"PHASE_CLOAK",
 	"aiType":"CUSTOM",
-    "aiScript":"data.ai.HSISystemAI.HSIDeepDiveAI",
+    "aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSIDeepDiveAIV2",
 	
-	"statsScript":"data.shipsystems.scripts.HSIDeepDive",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIDeepDive",
 	"runScriptWhilePaused":false, # only for the player's ship
 	"runScriptWhileIdle":true,  # this means unapply() never gets called
 	"blockActionsWhileChargingDown":false,

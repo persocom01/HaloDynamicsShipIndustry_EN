@@ -1,0 +1,185 @@
+{
+  "hullName": "Lianyi",
+  "hullId": "HSI_Lianyi",
+  "hullSize": "DESTROYER",
+  "spriteName": "graphics/ships/HSI_Lianyi.png",
+  "style": "HSI_TECH",
+  "height": 206,
+  "width": 150,
+  "center": [75, 103],
+  "collisionRadius": 120,
+  "shieldCenter": [0, 0],
+  "shieldRadius": 106.5,
+  "viewOffset": 0,
+  "builtInMods": [
+    "HSI_Halo",
+    "HSI_EntropyFeedbackCapacitor"
+  ],
+  "builtInWeapons": {
+      "WS0001": "HWI_BeamRifle_Continous",
+      "WS0002": "HWI_BeamRifle_Focus",
+    },
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "LARGE",
+      "type": "BUILT_IN",
+      "mount": "HARDPOINT",
+      "arc": 0,
+      "angle": -0,
+      "locations": [44.5, 0]
+    },
+    {
+      "id": "WS0002",
+      "size": "LARGE",
+      "type": "BUILT_IN",
+      "mount": "HARDPOINT",
+      "arc": 0,
+      "angle": 0,
+      "locations": [40, -0]
+    },
+    {
+      "id": "WS0003",
+      "size": "MEDIUM",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 151,
+      "angle": 46,
+      "locations": [-25.5, 24]
+    },
+    {
+      "id": "WS0004",
+      "size": "MEDIUM",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 151,
+      "angle": -46,
+      "locations": [-25.5, -24]
+    },
+    {
+      "id": "WS0005",
+      "size": "SMALL",
+      "type": "UNIVERSAL",
+      "mount": "TURRET",
+      "arc": 151,
+      "angle": 180,
+      "locations": [-52.5, -0]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-86, 31],
+      "length": 55.5,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 12,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-86, -31],
+      "length": 55.5,
+      "width": 12,
+      "angle": -180,
+      "contrailSize": 12,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-85.5, 27.5],
+      "length": 19,
+      "width": 5,
+      "angle": 180,
+      "contrailSize": 5,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-85.5, -27.5],
+      "length": 19,
+      "width": 5,
+      "angle": -180,
+      "contrailSize": 5,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-85.5, 34.5],
+      "length": 19,
+      "width": 5,
+      "angle": -176,
+      "contrailSize": 5,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-85.5, -34.5],
+      "length": 19,
+      "width": 5,
+      "angle": 176,
+      "contrailSize": 5,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-103, 3.5],
+      "length": 15,
+      "width": 2,
+      "angle": 171.5,
+      "contrailSize": 2,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-103, -3.5],
+      "length": 15,
+      "width": 2,
+      "angle": -171.5,
+      "contrailSize": 2,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-103, 2],
+      "length": 55.5,
+      "width": 12,
+      "angle": -180,
+      "contrailSize": 12,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-103, -2],
+      "length": 55.5,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 12,
+      "style": "HSI_TECH_PARTICLE"
+    }
+  ],
+  "bounds": [
+    -101, -6,
+    -85.5, -9,
+    -86, -17.5,
+    -71, -20.5,
+    -84, -28,
+    -84, -35,
+    -61, -48.5,
+    -60.5, -71,
+    -52.5, -71,
+    -34, -52.5,
+    -32, -61.5,
+    -2, -60.5,
+    3.5, -43.5,
+    99.5, -18,
+    99.5, -9,
+    56.5, -7.5,
+    56.5, 7.5,
+    99.5, 9,
+    99.5, 18,
+    3.5, 43.5,
+    -2, 60.5,
+    -32, 61.5,
+    -34, 52.5,
+    -52.5, 71,
+    -60.5, 71,
+    -61, 48.5,
+    -84, 35,
+    -84, 28,
+    -71, 20.5,
+    -86, 17.5,
+    -85.5, 9,
+    -101, 6
+  ]
+}

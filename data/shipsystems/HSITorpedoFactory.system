@@ -1,9 +1,9 @@
 {
 	"id":"HSI_TorpedoFactory",
 	"type":"STAT_MOD",
-	"statsScript":"data.shipsystems.scripts.HSITorpedoFactory",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSITorpedoFactory",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSITorpedoFactoryAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSITorpedoFactoryAI",
 	"runScriptWhileIdle":true,  # this means unapply() never gets called
 	
 	

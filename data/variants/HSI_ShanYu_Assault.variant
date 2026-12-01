@@ -1,6 +1,6 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 50,
+    "fluxCapacitors": 40,
     "fluxVents": 21,
     "goalVariant": true,
     "hullId": "HSI_ShanYu",

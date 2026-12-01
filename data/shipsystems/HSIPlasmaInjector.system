@@ -1,0 +1,28 @@
+{
+	"id":"HSI_PlasmaInjector",
+	"type":"ENGINE_MOD",
+	"aiType":"MANEUVERING_JETS",
+	
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIPlasmaInjector",
+	
+	"engineGlowLengthMult":1,
+	"engineGlowWidthMult":1,
+	"engineGlowGlowMult":2,
+
+	"runScriptWhileIdle":true,
+	
+	"flameoutOnImpactChance":0,
+
+	"clampTurnRateAfter":true,
+	"clampMaxSpeedAfter":false,
+
+	"useSound":"system_plasma_jets",
+	"loopSound":"system_plasma_jets_loop",
+	"outOfUsesSound":"engine_disabled",
+	
+	"aiHints":{
+		"activeSpeedIncrease":300,
+		"burstMovementPotential":0,
+		"averageSpeedIncrease":300,
+	}
+}

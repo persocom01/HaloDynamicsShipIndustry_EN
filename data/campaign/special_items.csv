@@ -1,7 +1,11 @@
 name,id,tags,tech/manufacturer,rarity,base price,stack size,cargo space,baseRaidDanger,icon,sound id,sound id drop,plugin,plugin params,desc,order
+#蓝图包,,,,,,,,,,,,,,,
+HSI Blueprint Package,HSI_BP,package_bp,Halo Dynamics Council,,180000,1,1,,graphics/items/blueprint_hsi.png,ui_chip_pickup,ui_bp_package_drop,com.fs.starfarer.api.campaign.impl.items.MultiBlueprintItemPlugin,HSI_bp,"Contains the blueprints for most Halo Dynamics designs, authorized by the Council for use by designated entities.",142
+#竞技场物品,,,,,,,,,,,,,,,
+Simulacrum,HSISA_ShipProvider,,Arena of Stars,0,100000,1,1,,graphics/icons/cargo/blueprint_shiphull.png,ui_chip_pickup,ui_ship_bp_drop,org.ajimu.HaloDynamics.campaign.HSIStellaArena.HSISAShipProvider,,A tiny ship model — she promises it can transform into a real one whenever you need it.,152
+Imitation Star(fake),HSI_FakeStar,,Unknown,10,100000,1,1,,graphics/icons/cargo/HSI_FakeStar.png,ui_cargo_special_ultratech_pickup,ui_cargo_special_ultratech_drop,com.fs.starfarer.api.campaign.impl.items.ShroudedHullmodItemPlugin,HSI_BurstFire,"A necklace with a glass bead set in a metal pendant.
+
+It seems to be flowing.",555
 ,,,,,,,,,,,,,,,
-HSI Blueprint Package,HSI_BP,package_bp,Halo Dynamics Council,,180000,1,1,,graphics/items/blueprint_hsi.png,ui_chip_pickup,ui_bp_package_drop,com.fs.starfarer.api.campaign.impl.items.MultiBlueprintItemPlugin,HSI_bp,Contains the blueprints for most Halo Dynamics designs.,142
 ,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,
- Simulacrum,HSISA_ShipProvider,,Arena of Stars,0,100000,1,1,,graphics/icons/cargo/blueprint_shiphull.png,ui_chip_pickup,ui_ship_bp_drop,data.campaign.HSIStellaArena.HSISAShipProvider,,A tiny ship model — she promises it can transform into a real one whenever you need it.,152
 ,,,,,,,,,,,,,,,

@@ -5,7 +5,7 @@
   "size": "SMALL",
   "turretSprite": "",
   "hardpointSprite": "",
-  "everyFrameEffect": "data.weapons.scripts.HSIThorWeaponEffect",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HSIThorWeaponEffect",
   "turretOffsets": [
     0,
     0

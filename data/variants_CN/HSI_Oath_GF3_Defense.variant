@@ -1,6 +1,6 @@
 {
     "displayName": "Defense",
-    "fluxCapacitors": 50,
+    "fluxCapacitors": 45,
     "fluxVents": 46,
     "goalVariant": true,
     "hullId": "HSI_Oath_GF3",

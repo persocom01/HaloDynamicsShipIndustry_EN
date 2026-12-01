@@ -3,6 +3,7 @@
     "fluxCapacitors": 50,
     "fluxVents": 32,
     "hullId": "HSI_FengYue_GF3",
+    "goalVariant": true,
     "hullMods": [
         "HSI_WeaponIndAdaption",
         "HSI_HardenShield",

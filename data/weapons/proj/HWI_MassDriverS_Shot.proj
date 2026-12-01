@@ -4,7 +4,7 @@
 	"spawnType":"BALLISTIC_AS_BEAM",
 	"collisionClass":"RAY",
 	"collisionClassByFighter":"RAY_FIGHTER",
-	"onFireEffect":"data.weapons.scripts.proj.HWIMassDriverProjectile",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIMassDriverProjectile",
 	"length":35.0,
 	"width":10,
 	"fadeTime":0.3,

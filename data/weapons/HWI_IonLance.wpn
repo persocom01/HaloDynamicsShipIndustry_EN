@@ -9,7 +9,7 @@
   "turretGlowSprite": "graphics/weapons/HWI_FocusBeamM_turret_glow.png",
   "hardpointSprite": "graphics/weapons/HWI_FocusBeamM_hardpoint_base.png",
   "hardpointGlowSprite": "graphics/weapons/HWI_FocusBeamM_hardpoint_glow.png",
-  "beamEffect": "data.weapons.scripts.beam.HWIIonLanceEffect",
+  "beamEffect": "org.ajimu.HaloDynamics.weapons.scripts.beam.HWIIonLanceEffect",
   "glowColor": [
     100,
     100,

@@ -1,9 +1,9 @@
 {
 	"id":"HSI_FortifiedShield",
 	"type":"STAT_MOD",
-	"statsScript":"data.shipsystems.scripts.HSIFortifiedShield",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIFortifiedShield",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSISystemAI.HSIFortressShieldAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSIFortressShieldAI",
 	
 	"outOfUsesSound":"gun_out_of_ammo",
 }

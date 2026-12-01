@@ -2,7 +2,7 @@
 	"id":"HWI_Counter_Shot",
 	"specClass":"missile",
 	"missileType":"BOMB",
-	"onFireEffect":"data.weapons.scripts.proj.HWITimeFuseProjectile",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWITimeFuseProjectile",
 	"sprite":"graphics/missiles/rift_torpedo.png",
 	"size":[14,14],	
 	"center":[7,7],

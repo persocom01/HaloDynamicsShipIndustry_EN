@@ -4,7 +4,7 @@
 	"type":"ENERGY",
 	"size":"SMALL",
 	#"showDamageWhenDecorative":true,
-	"everyFrameEffect": "data.weapons.scripts.HWITestWeaponEffect",
+	"everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HWITestWeaponEffect",
 	"renderBelowAllWeapons":false,
 	"collisionClass":"RAY_FIGHTER",
 	"collisionClassByFighter":"RAY_FIGHTER",

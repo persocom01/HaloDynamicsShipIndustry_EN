@@ -3,7 +3,7 @@
   "specClass": "beam",
   "type": "ENERGY",
   "size": "MEDIUM",
-  "beamEffect": "data.weapons.scripts.beam.HWIIonLanceEffect",
+  "beamEffect": "org.ajimu.HaloDynamics.weapons.scripts.beam.HWIIonLanceEffect",
   "collisionClass": "RAY",
   "collisionClassByFighter": "RAY_FIGHTER",
   "turretSprite": "graphics/weapons/HWI_FocusLance_turret_base_M.png",

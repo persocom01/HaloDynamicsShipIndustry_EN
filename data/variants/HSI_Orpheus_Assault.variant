@@ -1,0 +1,37 @@
+{
+  "variantId": "HSI_Orpheus_Assault",
+  "hullId": "HSI_Orpheus",
+  "displayName": "Interceptor",
+  "goalVariant": false,
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "quality": 1,
+  "permaMods": [],
+  "hullMods": [],
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS0001": "HWI_ionpulser"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS0002": "HWI_amblaster_Fighter"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS0003": "HWI_HuoShu_Fighter",
+        "WS0004": "HWI_HuoShu_Fighter"
+      }
+    }
+  ],
+  "modules": [],
+  "wings": []
+}

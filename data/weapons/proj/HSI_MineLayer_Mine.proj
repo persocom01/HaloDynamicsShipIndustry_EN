@@ -4,7 +4,7 @@
 	"missileType":"PHASE_MINE",
 	"sprite":"graphics/missiles/heavy_mine3.png",
 	"glowSprite":"graphics/missiles/heavy_mine3_glow.png",
-	"onFireEffect":"data.weapons.scripts.HWIMineStrikeWeaponEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.HWIMineStrikeWeaponEffect",
 	"glowColor":[190,60,255,255],
 	"size":[96,96],	
 	"center":[48,48],	

@@ -1,0 +1,113 @@
+{
+  "id": "HSINewDestiny",
+  "color": [80, 20, 60, 255],
+  "displayName": "$HSINewDestiny_name",
+  "displayNameWithArticle": "$HSINewDestiny_name",
+  "logo": "graphics/factions/HSINewDestiny.png",
+  "crest": "graphics/factions/crest_HSINewDestiny.png",
+  "shipNamePrefix": "ND",
+  "shipNameSources": {
+    "ROMAN":1,
+    "SPACE":1,
+  },
+  "names": {
+    "fringe": 1,
+    "modern": 1,
+  },
+  "knownShips": {
+    "tags": ["HSI_bp"],
+    "hulls": [
+    ],
+  },
+  "knownFighters": {
+    "tags": ["HSI_bp"],
+    "fighters": [
+    ],
+  },
+  "knownWeapons": {
+    "tags": ["HSI_bp"],
+    "weapons": [
+    ],
+  },
+  "knownHullMods": {
+    "tags": ["HSI_bp"],
+    "hullMods": [
+    ],
+  },
+  "factionDoctrine": {
+    "warships": 3,
+    "carriers": 1,
+    "phaseShips": 0,
+    "officerQuality": 3,
+    "shipQuality": 0.5,
+    "numShips": 2,
+    "shipSize": 3,
+    "aggression": 2,
+  },
+  "music": {
+    "theme":"music_tritach_encounter_neutral",
+  },
+  "portraits":{
+    "standard_male":[
+      "graphics/portraits/portrait13.png",
+    ],
+    "standard_female":[
+      "graphics/portraits/portrait_corporate04.png",
+    ],
+  },
+  "ranks": {
+    "ranks":{	
+      "factionLeader":{"name":"主宰"},
+      "spaceSailor":{"name":"新兵"},
+      "spaceChief":{"name":"士官"},
+      "spaceCommander":{"name":"指挥官"},
+      "spaceEnsign":{"name":"尉官"},
+      "spaceLieutenant":{"name":"中尉"},
+      "spaceCaptain":{"name":"上尉"},
+      "spaceAdmiral":{"name":"将军"},
+      "spaceMarshal":{"name":"元帅"},
+      "groundPrivate":{"name":"步兵"},
+      "groundSergeant":{"name":"军士"},
+      "groundLieutenant":{"name":"陆军中尉"},
+      "groundCaptain":{"name":"陆军上尉"},
+      "groundMajor":{"name":"陆军少将"},
+      "groundColonel":{"name":"陆军中将"},
+      "groundGeneral":{"name":"陆军大将"},
+      "citizen":{"name":"平民"},
+      "agent":{"name":"特工"},
+    },
+    "posts":{
+      "factionLeader":{"name":"主宰"},
+      "patrolCommander":{"name":"巡逻指挥官"},
+      "fleetCommander":{"name":"舰队指挥官"},
+      "baseCommander":{"name":"基地指挥官"},
+      "stationCommander":{"name":"轨道站指挥官"},
+      "portmaster":{"name":"港口管理员"},
+      "supplyOfficer":{"name":"后勤官员"},
+      "administrator":{"name":"总督"},
+    },
+  },
+  "custom": {
+    "offersCommissions": false,
+    "engagesInHostilities": true,
+    "buysAICores": false,
+    "buysSurveyData": false,
+    "hostilityImpactOnGrowth": true,
+    "caresAboutAtrocities": false,
+    "fightToTheLast":true,
+    "punitiveExpeditionData": {
+      "vsCompetitors": true,
+      "vsFreePort": true,
+      "canBombard": true,
+      "territorial": true,
+    },
+  },
+  "fleetTypeNames": {
+    "trade": "贸易舰队",
+    "smallTrader": "小型贸易队",
+    "patrolSmall": "搜查队",
+    "patrolMedium": "拦截队",
+    "patrolLarge": "主力舰队",
+    "taskForce": "特勤舰队",
+  },
+}

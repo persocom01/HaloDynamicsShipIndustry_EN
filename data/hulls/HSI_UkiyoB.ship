@@ -20,7 +20,8 @@
         "HSI_Halo",
         "advancedcore",
         "HSI_ModularDreadnought",
-        "HSI_PowerProjection"
+        "HSI_PowerProjection",
+        "HSI_EliteForge"
     ],
     "builtInWings": [],
     "builtInModules": null,

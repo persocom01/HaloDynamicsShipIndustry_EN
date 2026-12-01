@@ -2,7 +2,7 @@
 	"id":"HWI_MassDriverL_Shrouded_Shot",
 	"specClass":"projectile",
 	"spawnType":"BALLISTIC_AS_BEAM",
-	"onHitEffect":"data.weapons.scripts.proj.HWIMassDriverProjectile",
+	"onHitEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIMassDriverProjectile",
 	"collisionClass":"RAY",
 	"collisionClassByFighter":"RAY_FIGHTER",
 	"length":100.0,

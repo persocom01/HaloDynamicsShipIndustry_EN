@@ -4,7 +4,7 @@
   "projectileSpecId": "HWI_ConquerorCannon_Shot",
   "type": "BALLISTIC",
   "size": "MEDIUM",
-  "everyFrameEffect": "data.weapons.scripts.HWITurboChargerWeapon",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HWITurboChargerWeapon",
   "turretSprite": "",
   "hardpointSprite": "graphics/weapons/HWI_ConquerorTurboCannon_hardpoint_base1.png",
   "hardpointGunSprite": "graphics/weapons/HWI_ConquerorTurboCannon_hardpoint_recoil1.png",

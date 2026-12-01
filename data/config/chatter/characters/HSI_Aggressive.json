@@ -1,0 +1,78 @@
+{
+	"name":"HSI_Aggressive",
+	"personalities":[ "aggressive","reckless"],
+	"gender":["m","f","n"],
+	"chance":0.5,
+	"talkativeness":1,
+	"categoryTags":["HSI"],
+
+	"lines":{
+		"start":[
+			{"id":"battlestart_battlespace", "text":"Entering the combat zone."},
+			{"id":"battlestart", "text":"Battle stations!"},
+			{"id":"battlestart", "text":"For the Domain!"},
+			{"id":"heg_big_guns", "text":"♪♪Today's a good day~♪"}
+		],
+		"start_boss":[
+			{"id":"battlestart_boss", "text":"Oho, that's prey I've never seen."},
+			{"id":"battlestart_boss", "text":"High-priority target confirmed. Commencing the hunt!"},
+		],
+		"retreat":[
+			{"id":"retreat", "text":"Someone lend me a hand!"},
+			{"id":"retreat", "text":"Breaking formation and falling back."},
+		],
+		"engaged":[
+			{"id":"engaged", "text":"Contact with enemy formation. All hands - let's make this a good fight!"},
+			{"id":"engaged", "text":"Ha! Time to take out these fools."}
+		],
+		"need_help":[
+			{"id":"need_help_reinforcements", "text":"Damn it, where are the reinforcements?!"},
+			{"id":"need_help", "text":"Keep fighting! If we're going down, we're taking them with us!"},
+		],
+		"out_of_missiles":[
+			{"id":"oom_empty", "text":"All missiles expended."},
+			{"id":"oom_empty", "text":"Out of missiles - ram them!"}
+		],
+		"pursuing":[
+			{"id":"pursue", "text":"Pursuing these poor wretches."},
+			{"id":"pursue", "text":"The target's on its last legs."},
+		],
+		"running":[
+			{"id":"running_aggressive", "text":"Catching my breath."},
+			{"id":"running", "text":"Disengaging from the combat zone."},
+		],
+		"hull_90":[
+			{"id":"hull90_light", "text":"Minor hull damage sustained."},
+			{"id":"hull90_damcon", "text":"Damage control is handling minor damage."},
+			{"id":"hull90", "text":"We're starting to take hull damage."}
+		],
+		"hull_50":[
+			{"id":"hull50", "text":"Hull integrity at 50%. Now my blood's really pumping."},
+			{"id":"hull50", "text":"Engineering reports moderate to severe damage."},
+			{"id":"hull50_retreat", "text":"Considering retreat. Damage is mounting."},
+		],
+		"hull_30":[
+			{"id":"hull30", "text":"Ha... even if I die, I won't back down!"},
+			{"id":"hull30", "text":"Hull integrity at 30%."},
+			{"id":"hull30_help", "text":"Need cover now. The ship can't hold on much longer."},
+		],
+		"overload":[
+			{"id":"overload", "text":"Flux overload!"},
+			{"id":"overload_vent", "text":"Shields down! Flux grid unstable!"},
+			{"id":"overload", "text":"My ship's overloaded."}
+		],
+		"death":[
+			{"id":"death_abandon", "text":"Abandon ship!"},
+			{"id":"death_reactor", "text":"The reactor's gonna blow!"},
+			{"id":"death", "text":"We're done for!"},
+		],
+		"victory":[
+			{"id":"victory", "text":"Hard fought, but we won."},
+			{"id":"victory", "text":"Another victory for $commanderFaction."},
+			{"id":"victory", "text":"Yellow alert, primary threat neutralized."},
+		],
+		"victory_boss":[
+			{"id":"victory_boss", "text":"*Phew*. What a battle."},
+		],
+	}
+}

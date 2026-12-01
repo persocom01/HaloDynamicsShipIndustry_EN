@@ -1,0 +1,72 @@
+{
+    "displayName": "Strike",
+    "fluxCapacitors": "27",
+    "fluxVents": "0",
+    "goalVariant": "true",
+    "hullId": "HSI_Vision_M",
+    "tags": [],
+    "hullMods": [
+        "HSI_EnhancedShield",
+        "HSI_Vision_Modernization",
+        "eccm",
+        "heavyarmor",
+        "missleracks"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "suppressedMods": [],
+    "wings": [],
+    "variantId": "HSI_Vision_M_Strike",
+    "weaponGroups": [
+        {
+    "autofire": "false",
+    "mode": "LINKED",
+        "weapons": {
+        "WS0016": "HWI_Pray",
+        "WS0017": "HWI_Pray",
+        "WS0020": "HWI_Pray",
+        "WS0021": "HWI_Pray"
+        }
+        },
+        {
+    "autofire": "false",
+    "mode": "ALTERNATING",
+        "weapons": {
+        "WS0014": "harpoon",
+        "WS0019": "harpoonpod",
+        "WS0015": "harpoon",
+        "WS0018": "harpoonpod"
+        }
+        },
+        {
+    "autofire": "false",
+    "mode": "ALTERNATING",
+        "weapons": {
+        "WS0012": "harpoon",
+        "WS0013": "harpoon"
+        }
+        },
+        {
+    "autofire": "true",
+    "mode": "LINKED",
+        "weapons": {
+        "WS0001": "HWI_irautolance",
+        "WS0002": "HWI_irautolance"
+        }
+        },
+        {
+    "autofire": "false",
+    "mode": "LINKED",
+        "weapons": {
+        "WS0003": "HWI_irautolance"
+        }
+        },
+        {
+    "autofire": "false",
+    "mode": "LINKED",
+        "weapons": {
+        "WS0004": "HWI_irautolance"
+        }
+        }
+    ],
+    "modules": []}

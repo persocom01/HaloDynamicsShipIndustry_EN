@@ -4,7 +4,7 @@
 	"spawnType":"BALLISTIC",
 	"collisionClass":"PROJECTILE_FF",
 	"collisionClassByFighter":"PROJECTILE_FIGHTER",
-	"onFireEffect":"data.weapons.scripts.proj.HWIHOHOnFireEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIHOHOnFireEffect",
 	"length":135.0,
 	#"length":0,
 	"hitGlowRadius":60,

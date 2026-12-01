@@ -6,7 +6,7 @@
 	"showDamageWhenDecorative":false,
 	"renderBelowAllWeapons":true,
 	"renderHints":["RENDER_ADDITIVE"],
-	"everyFrameEffect":"data.weapons.scripts.HSIDecorationAlwaysAnimate",
+	"everyFrameEffect":"org.ajimu.HaloDynamics.weapons.scripts.HSIDecorationAlwaysAnimate",
 	"turretSprite":"graphics/weapons/LED_HSI_FengYue/LED_HSI_FengYue00.png",
 
 	"hardpointSprite":"graphics/weapons/LED_HSI_FengYue/LED_HSI_FengYue00.png",	

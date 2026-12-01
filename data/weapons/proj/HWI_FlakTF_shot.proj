@@ -2,7 +2,7 @@
 	"id":"HWI_FlakTF_shot",
 	"specClass":"missile",
 	"missileType":"BOMB",
-	"onFireEffect":"data.weapons.scripts.proj.HWITimeFuseProjectile",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWITimeFuseProjectile",
 	"sprite":"graphics/missiles/canister_flak.png",
 	"size":[6,10],	
 	"center":[3,5],

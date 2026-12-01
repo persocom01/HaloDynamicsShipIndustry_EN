@@ -3,7 +3,6 @@ package data.missions.HSI_TheFinale;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
-import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.fleet.FleetGoal;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
@@ -13,8 +12,8 @@ import com.fs.starfarer.api.mission.FleetSide;
 import com.fs.starfarer.api.mission.MissionDefinitionAPI;
 import com.fs.starfarer.api.mission.MissionDefinitionPlugin;
 import com.fs.starfarer.api.util.IntervalUtil;
-import data.kit.HSII18nUtil;
-import data.scripts.HSIGenerator.HSIDreadnought;
+import org.ajimu.HaloDynamics.kit.HSII18nUtil;
+import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIDreadnought;
 import org.lwjgl.util.vector.Vector2f;
 
 import java.awt.*;

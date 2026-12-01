@@ -1,6 +1,6 @@
 {
     "displayName": "Strike",
-    "fluxCapacitors": 20,
+    "fluxCapacitors": 16,
     "fluxVents": 12,
     "goalVariant": true,
     "hullId": "HSI_Weaver",

@@ -2,7 +2,7 @@
   "id": "HSI_DayTimeMG",
   "specClass": "projectile",
   "projectileSpecId": "irpulse_shot",
-  "everyFrameEffect": "data.weapons.scripts.HSIAnimatedFighterControlScript",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HSIAnimatedFighterControlScript",
   "type": "ENERGY",
   "size": "SMALL",
   "turretSprite": "graphics/weapons/HSI_DayTime/HSI_DayTime_Weapon00.png",

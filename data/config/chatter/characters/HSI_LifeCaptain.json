@@ -1,0 +1,62 @@
+{
+	"name":"HSI_LifeCaptain",
+	"personalities":["timid","cautious","steady","aggressive","reckless"],
+	"gender":["f","m","n"],
+	"chance":1,
+	"talkativeness":1,
+	"categoryTags":["HSI"],
+	
+	"lines":{
+		"start":[
+			{"text":"Systems check complete. Spacetime anchor activated."},
+		],
+		"start_boss":[
+			{"text":"An opponent of equal caliber. Interesting."},
+		],	
+		"retreat":[
+			{"text":"Withdrawing."},
+			{"text":"Everyone, cover the flagship!"}
+		],
+		"out_of_missiles":[
+			{"text":"Fire control, switch to conventional weapons."},
+		],
+		"engaged":[
+			{"text":"We fight every enemy we meet!"},
+			{"text":"Exchanging fire. Repeat, exchanging fire."},
+		],
+		"need_help":[
+			{"text":"Cover me!"},
+		],
+		"pursuing":[
+			{"text":"Pursuing target."},
+			{"text":"I will pay you back for your injustice."},
+		],
+		"running":[
+			{"text":"Making a brief adjustment."},
+		],
+		"hull_90":[
+			{"text":"Armor breached."},
+			{"text":"Engineering, repair the damaged sections."}
+		],
+		"hull_50":[
+			{"text":"To think you could push me this far."},
+			{"text":"Hull integrity below 50%."}
+		],
+		"hull_30":[
+			{"text":"Severe hull damage. Preparing to withdraw."},
+		],
+		"overload":[
+			{"text":"Ha, we won't be overloaded this easily."},
+		],
+		"death":[
+			{"text":"Unbelievable..."},
+			{"text":"Abandon ship!"},
+		],
+		"victory":[
+			{"text":"Easy pickings."},
+		],
+		"victory_boss":[
+			{"text":"Haa. That was a hard-fought battle."}
+		]
+	}
+}

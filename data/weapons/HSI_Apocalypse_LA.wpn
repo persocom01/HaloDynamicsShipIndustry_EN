@@ -4,7 +4,7 @@
   "projectileSpecId": "canister_flak_proj",
   "type": "MISSILE",
   "size": "SMALL",
-  "everyFrameEffect": "data.weapons.scripts.HSIApocalypseLA",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HSIApocalypseLA",
   "turretSprite": "graphics/weapons/Apocalypse/HSI_Apocalypse_LA.png",
   "hardpointSprite": "graphics/weapons/Apocalypse/HSI_Apocalypse_LA.png",
   "turretOffsets": [

@@ -4,7 +4,7 @@
   "type":"DECORATIVE",
   "size": "SMALL",
   "showDamageWhenDecorative":true,
-  "everyFrameEffect": "data.weapons.scripts.Mech.HSIApostleControlEffect",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.Mech.HSIApostleControlEffect",
   "turretSprite": "graphics/ships/Apostle/HSI_Apostle_Body.png",
   "hardpointSprite": "",
   "turretOffsets": [

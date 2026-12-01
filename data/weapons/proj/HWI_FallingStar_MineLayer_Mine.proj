@@ -25,7 +25,7 @@
 				  "acc":500,
 				  "dec":500},
 	"behaviorSpec":{"behavior":"PROXIMITY_FUSE",
-					"onExplosionEffect":"data.weapons.scripts.beam.HWIFallingStarExplosionEffect",
+					"onExplosionEffect":"org.ajimu.HaloDynamics.weapons.scripts.beam.HWIFallingStarExplosionEffect",
 					"range":0,
 					"slowToMaxSpeed":true,
 					"delay":0.3,

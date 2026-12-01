@@ -5,6 +5,7 @@ import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.CommoditySpecAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI.ShipTypeHints;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.CoreReputationPlugin.CustomRepImpact;
@@ -20,12 +21,12 @@ import com.fs.starfarer.api.impl.campaign.rulecmd.FireBest;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Misc.Token;
-import data.campaign.HPSID.HSIHPSIDLevelIntel;
-import data.campaign.HPSID.HSIHPSIDTurnedInFactor;
-import data.campaign.HPSID.HSIHPSIDTurnedInFactor.Type;
-import data.kit.AjimusUtils;
-import data.kit.HSII18nUtil;
-import data.kit.HSIIds;
+import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDLevelIntel;
+import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDTurnedInFactor;
+import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDTurnedInFactor.Type;
+import org.ajimu.HaloDynamics.kit.AjimusUtils;
+import org.ajimu.HaloDynamics.kit.HSII18nUtil;
+import org.ajimu.HaloDynamics.kit.HSIIds;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -263,7 +264,7 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 		return rep;
 	}
 
-	protected int getBaseSDRepValue(String id) {
+	public static int getBaseSDRepValue(String id) {
 		switch (id) {
 			case Commodities.SURVEY_DATA_1:
 				return 2;
@@ -272,9 +273,9 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 			case Commodities.SURVEY_DATA_3:
 				return 6;
 			case Commodities.SURVEY_DATA_4:
-				return 8;
+				return 9;
 			case Commodities.SURVEY_DATA_5:
-				return 10;
+				return 12;
 			default:
 				break;
 		}
@@ -430,20 +431,21 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 		return rep;
 	}
 
-	public static float getBaseCoreRepValue(String coreType) {
+	public static int getBaseCoreRepValue(String coreType) {
 		if (Commodities.OMEGA_CORE.equals(coreType)) {
-			return 30f;
+			return 60;
 		}
 		if (Commodities.ALPHA_CORE.equals(coreType)) {
-			return 12f;
+			return 32;
 		}
 		if (Commodities.BETA_CORE.equals(coreType)) {
-			return 7f;
+			return 20;
 		}
-		if (Commodities.GAMMA_CORE.equals(coreType)) {
-			return 2f;
-		}
-		return 1f;
+        return 8;
+	}
+
+	public static String getBaseCoreRepValueString(){
+		return getBaseCoreRepValue(Commodities.GAMMA_CORE)+"/"+getBaseCoreRepValue(Commodities.BETA_CORE)+"/"+getBaseCoreRepValue(Commodities.ALPHA_CORE)+"/"+getBaseCoreRepValue(Commodities.OMEGA_CORE);
 	}
 
 	protected void selectRareShip() {
@@ -528,6 +530,21 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 			}
 		}
 
+	}
+
+	public static int getShipPoints(ShipAPI.HullSize size){
+		return 40+size.ordinal()*10;
+	}
+
+	public static String getShipPointsString(){
+		return getShipPoints(ShipAPI.HullSize.FRIGATE)+"/"+getShipPoints(ShipAPI.HullSize.DESTROYER)+"/"+getShipPoints(ShipAPI.HullSize.CRUISER)+"/"+getShipPoints(ShipAPI.HullSize.CAPITAL_SHIP);
+	}
+
+	public static String getSDPointsString(){
+		return getBaseSDRepValue(Commodities.SURVEY_DATA_1)+"/"+getBaseSDRepValue(Commodities.SURVEY_DATA_2)
+				+"/"+getBaseSDRepValue(Commodities.SURVEY_DATA_3)
+				+"/"+getBaseSDRepValue(Commodities.SURVEY_DATA_4)
+				+"/"+getBaseSDRepValue(Commodities.SURVEY_DATA_5);
 	}
 
 }

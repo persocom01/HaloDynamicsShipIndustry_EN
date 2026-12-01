@@ -13,6 +13,6 @@
 		"sprite": "graphics/warroom/taskicons/icon_recon.png",
 		"requiredMod": [],
 		"tags": [],
-		"plugin": "data.campaign.HSIStellaArena.Buff.HSISASunShine"
+		"plugin": "org.ajimu.HaloDynamics.campaign.HSIStellaArena.Buff.HSISASunShine"
 	}
 }

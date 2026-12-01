@@ -3,6 +3,7 @@
     "fluxCapacitors": 50,
     "fluxVents": 21,
     "hullId": "HSI_FengYue",
+    "goalVariant": true,
     "hullMods": [
         "HSI_HardenShield",
         "HSI_ProtocalSuppression"

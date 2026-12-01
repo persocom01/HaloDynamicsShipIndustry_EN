@@ -1,6 +1,6 @@
 {
     "displayName": "Strike",
-    "fluxCapacitors": 15,
+    "fluxCapacitors": 9,
     "fluxVents": 0,
     "goalVariant": true,
     "hullId": "HSI_Xianfeng_GF3",

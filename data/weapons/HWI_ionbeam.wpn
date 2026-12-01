@@ -1,7 +1,7 @@
 {
 	"specClass":"beam",
 	"id":"HWI_ionbeam",
-	"beamEffect":"data.weapons.scripts.beam.HWIIonBeamEffect",
+	"beamEffect":"org.ajimu.HaloDynamics.weapons.scripts.beam.HWIIonBeamEffect",
 	"type":"ENERGY",
 	"size":"MEDIUM",
 	"turretSprite":"graphics/weapons/HSI_ionbeam_t_base.png",

@@ -4,7 +4,7 @@
 	#"missileType":"MISSILE",
 	#"missileType":"HEATSEEKER",
 	"missileType":"CIRCLE_TARGET",
-	"onFireEffect":"data.weapons.scripts.proj.HWIDEMEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIDEMEffect",
 	"behaviorSpec":{"behavior":"CUSTOM",
 		"circleRadius":[500,600],
 		"angledApproachDist":[300,450],

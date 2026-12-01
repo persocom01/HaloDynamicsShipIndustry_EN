@@ -1,0 +1,21 @@
+{
+	"id":"HSI_SoulCatcher",
+	"type":"STAT_MOD",
+	"aiType":"CUSTOM",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSISoulCatcherAI",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSISoulCatcher",
+
+	"canUseWhileRightClickSystemOn":true,
+
+	"fadeActivationSoundOnChargedown":true,
+	"useSound":"system_interdictor",
+	"outOfUsesSound":"gun_out_of_ammo",
+	
+	"aiHints":{
+
+	}
+}
+
+
+
+

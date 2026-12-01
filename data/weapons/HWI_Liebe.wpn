@@ -7,7 +7,7 @@
   "size": "LARGE",
   "turretSprite": "graphics/weapons/HWI_HyperRailGun/HWI_HyperRailGun_turret00.png",
   "hardpointSprite": "graphics/weapons/HWI_HyperRailGun/HWI_HyperRailGun_hardpoint00.png",
-  "everyFrameEffect": "data.weapons.scripts.HWILiebeEffect",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HWILiebeEffect",
   "turretOffsets": [
     16,
     0

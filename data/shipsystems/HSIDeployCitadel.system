@@ -2,9 +2,9 @@
 	"id":"HSI_DeployCitadel",
 	"type":"STAT_MOD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSICitadelDeployAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSICitadelDeployAI",
 	
-	"statsScript":"data.shipsystems.scripts.HSICitadelDeploy",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSICitadelDeploy",
 	"runScriptWhilePaused":false, # only for the player's ship
 	"runScriptWhileIdle":true,  # this means unapply() never gets called
 	"blockActionsWhileChargingDown":false,

@@ -8,7 +8,7 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.util.Misc.Token;
 
-import data.campaign.HPSID.HSIHPSIDLevelIntel;
+import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDLevelIntel;
 
 public class HPSIDInit extends BaseCommandPlugin {
     public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Token> params,

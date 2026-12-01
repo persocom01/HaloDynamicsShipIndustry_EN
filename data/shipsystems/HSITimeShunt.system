@@ -2,9 +2,9 @@
 	"id":"HSI_TimeShunt",
 	"type":"STAT_MOD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSITimeShuntAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSITimeShuntAI",
 	
-	"statsScript":"data.shipsystems.scripts.HSITimeShunt",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSITimeShunt",
 	
 	"runScriptWhilePaused":true, # only for the player's ship
 	"runScriptWhileIdle":true,  # this means unapply() never gets called

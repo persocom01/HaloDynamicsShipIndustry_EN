@@ -1,0 +1,79 @@
+{
+	"name":"HSI_Steady2",
+	"personalities":["steady", "cautious"],
+	"gender":["m","f","n"],
+	"chance":0.5,
+	"talkativeness":1,
+	"categoryTags":["HSI"],
+
+	"lines":{
+		"start":[
+			{"id":"battlestart_crew_ready", "text":"我的战舰状况良好, 我的船员装备精良."},
+			{"id":"battlestart_officer_bridge", "text":"$officerName $officerRank 等待命令!"},
+			{"id":"battlestart_loaded", "text":"所有系统运行良好! $shipName 准备好战斗了!"},
+		],
+		"start_boss":[
+			{"id":"battlestart_boss_surprise", "text":"我受过的训练里可不包括这个!"},
+			{"id":"battlestart_boss_hesitant", "text":"$commanderLastName, 你确定要这样?"},
+			{"id":"battlestart_boss_curious", "text":"这东西好像不在任何敌人识别课程里."}
+		],
+		"retreat":[
+			{"id":"retreat_willing", "text":"事已至此,该撤退了."},
+			{"id":"retreat_another_day", "text":"胜败乃兵家常事,但是下一次我们会赢回来!"},
+		],
+		"engaged":[
+			{"id":"engaged_fire_control", "text":"火控中心, 优先处理目标!"},
+			{"id":"engaged_weapons", "text":"全体炮组,注意火力分配!"},
+			{"id":"engaged_steady", "text":"这是一个很好的对峙距离."}
+		],
+		"need_help":[
+			{"id":"need_help_reinforcements", "text":"请求支援!请求支援!"},
+			{"id":"need_help_commander", "text":"$commanderRank, 救救我们!"},
+			{"id":"need_help", "text":"我们需要帮助!"}
+		],
+		"out_of_missiles":[
+			{"id":"oom_empty", "text":"船上没有导弹了!"},
+			{"id":"oom_empty", "text":"所有导弹已发射!"}
+		],
+		"pursuing":[
+			{"id":"pursue_pressure", "text":"保持压制! 我们能赢!"},
+			{"id":"pursue_ahab", "text":"继续追击!"},
+		],
+		"running":[
+			{"id":"running_shame", "text":"掩护我们!我们已经坚持很久了!"},
+			{"id":"running", "text":"我们需要退到安全区!"},
+		],
+		"hull_90":[
+			{"id":"hull90_confident", "text":"记住我们受过的训练, 保持冷静!"},
+			{"id":"hull90_panic", "text":"别慌, 船还没失控!"},
+		],
+		"hull_50":[
+			{"id":"hull50_damcon", "text":"损管组!!!!!"},
+			{"id":"hull50_confident", "text":"准备好备用舰桥. $officerName 不会放弃指挥."},
+		],
+		"hull_30":[
+			{"id":"hull30_scared", "text":"$commanderHonorific, 我的船-船体只剩 30%."},
+			{"id":"hull30_high", "text":"受损太严重了!"},
+			{"id":"hull30_panic", "text":"太严重了! 到处的损伤都太严重了!"},
+		],
+		"overload":[
+			{"id":"overload_vent", "text":"确保没有幅能管道破裂! 快让我们的护盾上线!"},
+			{"id":"overload_armor", "text":"重甲是福..."},
+			{"id":"overload_clueless", "text":"这要怎么应对?- 为什么我们会过载?"}
+		],
+		"death":[
+			{"id":"death_abandon", "text":"全体人员 - 前往逃生舱!"},
+			{"id":"death_reactor", "text":"反应堆要爆了!"},
+			{"id":"death_abandon", "text":"弃船! 弃船!"},
+		],
+		"victory":[
+			{"id":"victory", "text":"和计划中一样."},
+			{"id":"victory", "text":"我喜欢计划顺利的时刻."},
+			{"id":"victory_relief", "text":"就该这样."},
+		],
+		"victory_boss":[
+			{"id":"victory_boss_class", "text":"他们 *必须* 教教该怎么应对这个!"},
+			{"id":"victory_boss", "text":"*松了一口气*"},
+		]
+	}
+}

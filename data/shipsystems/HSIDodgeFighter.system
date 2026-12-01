@@ -1,10 +1,10 @@
 {
 	"id":"HSI_DodgeFighter",
 	"type":"STAT_MOD",
-	"statsScript":"data.shipsystems.scripts.HSIDodgeFighter",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIDodgeFighter",
 	#"aiType":"DAMPER_FIELD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSISystemAI.HSIDodgeFighterAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSIDodgeFighterAI",
 
 	"fadeActivationSoundOnChargedown":true,
 	"useSound":"system_damper",

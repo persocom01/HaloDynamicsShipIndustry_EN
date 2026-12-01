@@ -19,7 +19,7 @@
 	"behaviorSpec":{"behavior":"PROXIMITY_FUSE",
 					"range":25,
 					"vsMissileRange":13,
-					"onExplosionEffect":"data.weapons.scripts.proj.HWIMassDriverProjectile",
+					"onExplosionEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIMassDriverProjectile",
 					"explosionSpec":{"duration":0.15f,
 									 "radius":35,
 									 "coreRadius":30, # full damage within core radius - also equal to proximity fuse range

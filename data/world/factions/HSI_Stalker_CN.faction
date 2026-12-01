@@ -5,7 +5,7 @@
 	"displayNameWithArticle":"追猎者",
 	"logo": "graphics/factions/HSI.png",
     "crest": "graphics/factions/crest_HSI.png",
-	"shipNamePrefix":"HPSS",
+	"shipNamePrefix":"HCSS",
 	"shipNameSources":{
 		"HEGEMONY":1,
 		"BRITISH_NAVY":1,

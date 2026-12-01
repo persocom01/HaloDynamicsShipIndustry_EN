@@ -66,7 +66,7 @@
 					"splitSound":"",
 					"numShots":1,
 					"damage":300,
-					"emp":800, # needs to match highlight in weapon_data.csv
+					"emp":800, # needs to match highlight in weapon_org.ajimu.HaloDynamics.csv
 					"damageType":ENERGY,
 					"hitpoints":300,
 					"evenSpread":false,

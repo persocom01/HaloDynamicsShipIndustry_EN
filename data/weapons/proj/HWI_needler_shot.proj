@@ -4,7 +4,7 @@
 	"spawnType":"BALLISTIC",
 	"collisionClass":"PROJECTILE_FF",
 	"collisionClassByFighter":"PROJECTILE_FIGHTER",
-	"onHitEffect":"data.weapons.scripts.buff.HWINeedlerUpdEffect",
+	"onHitEffect":"org.ajimu.HaloDynamics.weapons.scripts.buff.HWINeedlerUpdEffect",
 	"length":150.0,
 	"width":3.5,
 	"hitGlowRadius":25,

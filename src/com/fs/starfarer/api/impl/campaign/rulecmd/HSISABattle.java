@@ -1,21 +1,14 @@
 package com.fs.starfarer.api.impl.campaign.rulecmd;
 
-import java.util.*;
-
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.campaign.CampaignFleetAPI;
-import com.fs.starfarer.api.campaign.CargoAPI;
-import com.fs.starfarer.api.campaign.FactionAPI;
+import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.FleetEncounterContextPlugin.DataForEncounterSide;
 import com.fs.starfarer.api.campaign.FleetEncounterContextPlugin.FleetMemberData;
-import com.fs.starfarer.api.campaign.InteractionDialogAPI;
-import com.fs.starfarer.api.campaign.InteractionDialogPlugin;
-import com.fs.starfarer.api.campaign.SectorEntityToken;
-import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.campaign.listeners.ListenerUtil;
 import com.fs.starfarer.api.campaign.rules.MemKeys;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
+import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.BattleCreationContext;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
@@ -31,9 +24,11 @@ import com.fs.starfarer.api.loading.VariantSource;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Misc.Token;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
-import data.kit.HSII18nUtil;
-import data.kit.HSIIds;
+import org.ajimu.HaloDynamics.kit.HSII18nUtil;
+import org.ajimu.HaloDynamics.kit.HSIIds;
 import org.apache.log4j.Logger;
+
+import java.util.*;
 
 public class HSISABattle extends BaseCommandPlugin {
 
@@ -116,6 +111,7 @@ public class HSISABattle extends BaseCommandPlugin {
                 defenders.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY, true);
                 defenders.setName("T-" + level); // 切换名字
                 defenders.setNoFactionInName(false); // 不显示势力
+                defenders.getMemoryWithoutUpdate().set("$HSI_HostileActivityException",true);
 
                 if (defenders.getInflater() instanceof DefaultFleetInflater) { // 不知道干啥 但是原版舰队有
                     DefaultFleetInflater dfi = (DefaultFleetInflater) defenders.getInflater();
@@ -188,13 +184,18 @@ public class HSISABattle extends BaseCommandPlugin {
                                 }
                                 HSISAFEContext.recoverShips(lossM, context, player, defenders);
                                 ListenerUtil.reportShipsRecovered(lossM, dialog);
-                                for (FleetMemberAPI member : player
-                                        .getMembersWithFightersCopy()) {
-                                    member.getStatus().repairFully();
-                                    member.getStats().getCrewLossMult().unmodify("HSISA");
-                                    member.getStats().getDynamic().getMod(
-                                            Stats.DMOD_AVOID_PROB_MOD).unmodify("HSISA");
-                                    member.updateStats();
+                                // 恢复AI核心军官
+                                for (FleetMemberAPI member : lossM) {
+                                    if (member.getCaptain() != null && 
+                                            member.getCaptain().getMemoryWithoutUpdate().contains("$aiCoreIdForRecovery")) {
+                                        String aiCoreId = member.getCaptain().getMemoryWithoutUpdate()
+                                                .getString("$aiCoreIdForRecovery");
+                                        AICoreOfficerPlugin plugin = Misc.getAICoreOfficerPlugin(aiCoreId);
+                                        if (plugin != null) {
+                                            PersonAPI aiCoreCaptain = plugin.createPerson(aiCoreId, "player", new Random());
+                                            member.setCaptain(aiCoreCaptain);
+                                        }
+                                    }
                                 }
 
                                 int level = Global.getSector().getMemoryWithoutUpdate().getInt("$HSISALevelTraining");
@@ -335,6 +336,7 @@ public class HSISABattle extends BaseCommandPlugin {
                 //if(faction!=null) source = faction.getDisplayName();
                 defenders.setName("TH-" + level); // 切换名字
                 defenders.setNoFactionInName(false); // 不显示势力
+                defenders.getMemoryWithoutUpdate().set("$HSI_HostileActivityException",true);
 
                 if (defenders.getInflater() instanceof DefaultFleetInflater) { // 不知道干啥 但是原版舰队有
                     DefaultFleetInflater dfi = (DefaultFleetInflater) defenders.getInflater();
@@ -451,13 +453,18 @@ public class HSISABattle extends BaseCommandPlugin {
                                 }
                                 HSISAFEContext.recoverShips(lossM, context, player, defenders);
                                 ListenerUtil.reportShipsRecovered(lossM, dialog);
-                                for (FleetMemberAPI member : player
-                                        .getMembersWithFightersCopy()) {
-                                    member.getStatus().repairFully();
-                                    member.getStats().getCrewLossMult().unmodify("HSISA");
-                                    member.getStats().getDynamic().getMod(
-                                            Stats.DMOD_AVOID_PROB_MOD).unmodify("HSISA");
-                                    member.updateStats();
+                                // 恢复AI核心军官
+                                for (FleetMemberAPI member : lossM) {
+                                    if (member.getCaptain() != null && 
+                                            member.getCaptain().getMemoryWithoutUpdate().contains("$aiCoreIdForRecovery")) {
+                                        String aiCoreId = member.getCaptain().getMemoryWithoutUpdate()
+                                                .getString("$aiCoreIdForRecovery");
+                                        AICoreOfficerPlugin plugin = Misc.getAICoreOfficerPlugin(aiCoreId);
+                                        if (plugin != null) {
+                                            PersonAPI aiCoreCaptain = plugin.createPerson(aiCoreId, "player", new Random());
+                                            member.setCaptain(aiCoreCaptain);
+                                        }
+                                    }
                                 }
 
                                 int level = Global.getSector().getMemoryWithoutUpdate().getInt("$HSISALevelHard");
@@ -550,6 +557,7 @@ public class HSISABattle extends BaseCommandPlugin {
                 defenders.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY, true);
                 defenders.setNoFactionInName(true);
                 defenders.addTag("HSISA_AdventureModeFleet");
+                defenders.getMemoryWithoutUpdate().set("$HSI_HostileActivityException",true);
 
                 if (defenders.getInflater() instanceof DefaultFleetInflater) { // 不知道干啥 但是原版舰队有
                     DefaultFleetInflater dfi = (DefaultFleetInflater) defenders.getInflater();
@@ -627,12 +635,18 @@ public class HSISABattle extends BaseCommandPlugin {
                                 }
                                 HSISAFEContext.recoverShips(lossM, context, player, defenders);
                                 ListenerUtil.reportShipsRecovered(lossM, dialog);
-                                for (FleetMemberAPI member : player
-                                        .getMembersWithFightersCopy()) {
-                                    member.getStatus().repairFully();
-                                    member.getStats().getCrewLossMult().unmodify("HSISA");
-                                    member.getStats().getDynamic().getMod(
-                                            Stats.DMOD_AVOID_PROB_MOD).unmodify("HSISA");
+                                // 恢复AI核心军官
+                                for (FleetMemberAPI member : lossM) {
+                                    if (member.getCaptain() != null && 
+                                            member.getCaptain().getMemoryWithoutUpdate().contains("$aiCoreIdForRecovery")) {
+                                        String aiCoreId = member.getCaptain().getMemoryWithoutUpdate()
+                                                .getString("$aiCoreIdForRecovery");
+                                        AICoreOfficerPlugin plugin = Misc.getAICoreOfficerPlugin(aiCoreId);
+                                        if (plugin != null) {
+                                            PersonAPI aiCoreCaptain = plugin.createPerson(aiCoreId, "player", new Random());
+                                            member.setCaptain(aiCoreCaptain);
+                                        }
+                                    }
                                 }
 
                                 int level = Global.getSector().getMemoryWithoutUpdate().getInt("$HSISA_LastAdventureReached");

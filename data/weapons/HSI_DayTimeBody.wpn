@@ -3,7 +3,7 @@
   "specClass": "beam",
   "type": "DECORATIVE",
   "size": "SMALL",
-  "everyFrameEffect": "data.weapons.scripts.HSIWeaponBindEngine",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HSIWeaponBindEngine",
   "collisionClass": "RAY",
   "collisionClassByFighter": "RAY_FIGHTER",
   "turretSprite": "graphics/ships/HSI_DayTime.png",

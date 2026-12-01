@@ -1,0 +1,66 @@
+{
+	"name":"HSI_Steady",
+	"personalities":["timid","cautious"],
+	"gender":["m","f","n"],
+	"chance":1,
+	"talkativeness":1,
+	"categoryTags":["HSI"],
+	
+	"lines":{
+		"start":[
+			{"text":"Preparing to engage."},
+			{"text":"Do we really have to fight?"},
+			{"text":"Is there no chance of negotiation?"}
+		],
+		"start_boss":[
+			{"text":"By the Domain..."},
+			{"text":"Perhaps we need not see this through to the bitter end!"},
+		],
+		"retreat":[
+			{"text":"Cover me!"}
+		],
+		"out_of_missiles":[
+			{"text":"I'm out of missiles!"},
+			{"text":"Oh no, out of missiles!"},
+		],
+		"engaged":[
+			{"text":"Stay back, scum!"},
+			{"text":"Requesting backup! Requesting backup!"}
+		],
+		"need_help":[
+			{"text":"Requesting backup!!!"},
+			{"text":"They've got me pinned down! I need assistance!"}
+		],
+		"pursuing":[
+		],
+		"running":[
+			{"text":"Cover me!"}
+		],
+		"hull_90":[
+			{"text":"Aaargh! The enemy has breached my armor!"},
+			{"text":"Taking hull damage! Emergency!"}
+		],
+		"hull_50":[
+			{"text":"Hull integrity down to 50%! Where are the reinforcements?!"},
+			{"text":"We've lost over half our structural integrity! Somebody, help us!"}
+		],
+		"hull_30":[
+			{"text":"No! I don't want to die!"},
+		],
+		"overload":[
+			{"text":"I need support! I'm overloaded!"},
+		],
+		"death":[
+			{"text":"NO!!!"},
+			{"text":"Stars nooooooo!!!!!"},
+			{"text":"Aaaah!"},
+		],
+		"victory":[
+			{"text":"Ugh... that scared me to death."},
+			{"text":"Is it over?"}
+		],
+		"victory_boss":[
+			{"text":"...Get us out of here!"},
+		],
+	}
+}

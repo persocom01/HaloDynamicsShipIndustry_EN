@@ -1,9 +1,9 @@
 {
 	"id":"HSI_TimeShift",
 	"type":"STAT_MOD",
-	"statsScript":"data.shipsystems.scripts.HSITimeShift",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSITimeShift",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSITimeShiftAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSITimeShiftAI",
 	
 	"outOfUsesSound":"gun_out_of_ammo",
 }

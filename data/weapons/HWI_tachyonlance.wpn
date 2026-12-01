@@ -4,7 +4,7 @@
 	"type":"ENERGY",
 	"size":"LARGE",
 	#"beamFireOnlyOnFullCharge":true,
-	"beamEffect":"data.weapons.scripts.beam.HWITachyonLanceEffect",
+	"beamEffect":"org.ajimu.HaloDynamics.weapons.scripts.beam.HWITachyonLanceEffect",
 	"turretSprite":"graphics/weapons/HSI_tachyon_lance_turret_base.png",
 	"turretGlowSprite":"graphics/weapons/HSI_tachyon_lance_turret_glow.png",
 	"hardpointSprite":"graphics/weapons/HSI_tachyon_lance_hardpoint_base.png",

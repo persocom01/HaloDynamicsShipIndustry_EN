@@ -3,7 +3,7 @@
 	"type":"ENGINE_MOD",
 	"aiType":"BURN_DRIVE",
 	
-	"statsScript":"data.shipsystems.scripts.HSIDreadnoughtCharge",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIDreadnoughtCharge",
 	
 	#"jitterColor":[255,255,255,35],
 	#"jitterCopies":4,

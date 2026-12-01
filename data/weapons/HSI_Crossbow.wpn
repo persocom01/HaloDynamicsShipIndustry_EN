@@ -6,7 +6,7 @@
   "size": "LARGE",
   "turretSprite": "graphics/weapons/Arbaletrier/HSI_Griffin00.png",
   "hardpointSprite": "graphics/weapons/Arbaletrier/HSI_Griffin00.png",
-  "everyFrameEffect":"data.weapons.scripts.HSICrossbow",
+  "everyFrameEffect":"org.ajimu.HaloDynamics.weapons.scripts.HSICrossbow",
   "turretOffsets": [
     31,
     -11

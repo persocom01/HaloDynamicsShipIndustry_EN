@@ -13,7 +13,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.loading.FighterWingSpecAPI;
 import com.fs.starfarer.api.loading.WeaponSpecAPI;
 import com.fs.starfarer.api.util.Misc;
-import data.campaign.HPSID.HSIHPSIDLevelIntel;
+import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDLevelIntel;
 
 import java.util.HashSet;
 import java.util.List;

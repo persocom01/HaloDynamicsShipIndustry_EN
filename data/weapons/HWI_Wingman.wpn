@@ -2,7 +2,7 @@
   "id": "HWI_Wingman",
   "specClass": "projectile",
   "projectileSpecId": "HWI_Wingman",
-  "type": "ENERGY",
+  "type": "UNIVERSAL",
   "size": "SMALL",
   "turretSprite": "graphics/weapons/HWI_Wingman_turret.png",
   "hardpointSprite": "graphics/weapons/HWI_Wingman_hardpoint.png",

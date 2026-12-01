@@ -1,7 +1,7 @@
 {
 	"id":"HWI_FlameThrower_Shot",
 	"specClass":"projectile",
-	"onFireEffect":"data.weapons.scripts.proj.HWIFlameThrowerEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIFlameThrowerEffect",
 	"spawnType":"BALLISTIC_AS_BEAM",
 	"collisionClass":"RAY",
 	"collisionClassByFighter":"RAY_FIGHTER",

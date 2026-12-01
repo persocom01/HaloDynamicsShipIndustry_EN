@@ -43,7 +43,7 @@
 					"splitSound":"mjolnir_fire",
 					"numShots":8,
 					"damage":400,
-					"emp":400, # needs to match highlight in weapon_data.csv
+					"emp":400, # needs to match highlight in weapon_org.ajimu.HaloDynamics.csv
 					"damageType":ENERGY,
 					"hitpoints":500,
 					"arc":20,

@@ -1,7 +1,7 @@
 {
   "variantId": "HSI_Maid_attack",
   "hullId": "HSI_Maid",
-  "displayName": "Attack",
+  "displayName": "Attack Drone",
   "goalVariant": false,
   "fluxCapacitors": 0,
   "fluxVents": 0,

@@ -24,20 +24,6 @@
             "Grey_Noise_256px":"graphics/fx/HSI_GreyNoise_256px.png"
         },
         "HSI_Decoration":{
-            "HSI_ZhiYuan_caper00":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper00.png",
-            "HSI_ZhiYuan_caper01":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper01.png",
-            "HSI_ZhiYuan_caper02":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper02.png",
-            "HSI_ZhiYuan_caper03":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper03.png",
-            "HSI_ZhiYuan_caper04":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper04.png",
-            "HSI_ZhiYuan_caper05":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper05.png",
-            "HSI_ZhiYuan_caper06":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper06.png",
-            "HSI_ZhiYuan_caper07":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper07.png",
-            "HSI_ZhiYuan_caper08":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper08.png",
-            "HSI_ZhiYuan_caper09":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper09.png",
-            "HSI_ZhiYuan_caper010":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper010.png",
-            "HSI_ZhiYuan_caper011":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper011.png",
-            "HSI_ZhiYuan_caper012":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper012.png",
-            "HSI_ZhiYuan_caper013":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper013.png",
 
             "ButterflyBullet0":"graphics/missiles/Butterfly/HSI_ButterFly00.png",
             "ButterflyBullet1":"graphics/missiles/Butterfly/HSI_ButterFly01.png",
@@ -79,7 +65,10 @@
             "Butterfly12":"graphics/ships/HSI_T_01_68/HSI_T_01_6812.png",
             "Butterfly13":"graphics/ships/HSI_T_01_68/HSI_T_01_6813.png",
             "Butterfly14":"graphics/ships/HSI_T_01_68/HSI_T_01_6814.png",
-            "Butterfly15":"graphics/ships/HSI_T_01_68/HSI_T_01_6815.png"
+            "Butterfly15":"graphics/ships/HSI_T_01_68/HSI_T_01_6815.png",
+
+            "ButterFlyGlow1": "graphics/ships/HSI_T_01_68_glow1.png",
+            "ButterFlyGlow2": "graphics/ships/HSI_T_01_68_glow2.png"
         },
         "HSI_Portraits":{
             "HSI_TheCommisioner_Cooperate":"graphics/portraits/IP/HSI_TheCommisioner_Cooperate.png",
@@ -108,20 +97,22 @@
             "HSI_ButterFly_Trail": "graphics/fx/HSI_ButterFly_Trail.png",
             #"HSI_Shield2":"graphics/fx/HSI_Shield2.png",
             #"HSI_Shield3":"graphics/fx/HSI_Shield3.png",
-            #"HSI_ShieldTexture":"graphics/fx/HSI_ShieldTexture.png",
+            #"HSI_ShieldTexture":"graphics/fx/HSI_ShieldTexture.png"
         },
         "ui":{
             "HSI_Icon":"graphics/hullsys/HSIHalo_icon.png",
             "HSI_HPSID":"graphics/factions/crest_HPSID.png",
             "HSI_Lock": "graphics/icons/hullsys/HSI_Lock.png",
-            "HSI_BladeDefense": "graphics/icons/hullsys/HSI_BladeDefense.png"
+            "HSI_BladeDefense": "graphics/icons/hullsys/HSI_BladeDefense.png",
+            "HSI_BurstFire": "graphics/icons/hullsys/HSI_BurstFire.png",
+            "HSI_DeadEye": "graphics/icons/hullsys/HSI_DeadEye.png",
         },
         "illustrations":{
             "HSI_GuradFleet3_Intro": "graphics/illustrations/HSI_GuradFleet3_Intro.png",
             "HSI_Minion":"graphics/illustrations/HSI_Minion.png",
             "HSI_Wanderer": "graphics/illustrations/HSI_Wanderer.png",
             "HSI_TTMission_Bar": "graphics/illustrations/story/HSI_TTMission_Bar.png",
-            "HSI_TTMission_Department": "graphics/illustrations/story/HSI_TTMission_Department.png",
+            "HSI_TTMission_Department": "graphics/illustrations/story/HSI_TTMission_Department.png"
         },
         "HSI_BG": {
             "cloud": "graphics/backgrounds/HSI_TTMission_Atom0.png",
@@ -132,8 +123,19 @@
         }
     },
     "plugins":{
-        "HSIInit":"data.scripts.HSIRenderer.HSIInitPlugin",
-		"HSICombat":"data.scripts.HSICombatPlugin"
+        "HSIInit":"org.ajimu.HaloDynamics.scripts.HSIRenderer.HSIInitPlugin",
+		"HSICombat":"org.ajimu.HaloDynamics.scripts.HSICombatPlugin"
 
     },
+    "AdvancedGunneryControl": {
+        "weaponBlacklist": [
+            "HWI_Liebe", "HWI_Wingman"
+        ]
+    },
+    "bonusXP":{
+        "HSIStory25":0.25,
+        "HSIStory50":0.5,
+        "HSIStory75":0.75,
+        "HSIStory100":1
+    }
 }

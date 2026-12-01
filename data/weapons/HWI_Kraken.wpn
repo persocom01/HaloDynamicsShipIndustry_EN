@@ -5,7 +5,7 @@
   "type": "MISSILE",
   "size": "MEDIUM",
   "mountTypeOverride": "UNIVERSAL",
-  "everyFrameEffect": "data.weapons.scripts.HWIUniversalLimit",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HWIUniversalLimit",
   "turretSprite": "graphics/weapons/HWI_Kraken_turret.png",
   "hardpointSprite": "graphics/weapons/HWI_Kraken_hardpoint.png",
   "turretOffsets": [

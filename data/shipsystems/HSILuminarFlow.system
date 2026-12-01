@@ -1,10 +1,10 @@
 {
 	"id":"HSI_LuminarFlow",
 	"type":"STAT_MOD",
-	"statsScript":"data.shipsystems.scripts.HSILuminarFlow",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSILuminarFlow",
 	#"aiType":"DAMPER_FIELD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSILuminarFlowAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSILuminarFlowAI",
 	
 	"soundFilterType":"LOWPASS",
 	"soundFilterGain":0.75,

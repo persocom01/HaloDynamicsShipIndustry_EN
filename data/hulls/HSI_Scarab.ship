@@ -1,5 +1,5 @@
 {
-    "hullName": "Scarab (HSI)",
+    "hullName": "Scarab(HSI)",
     "hullId": "HSI_Scarab",
     "hullSize": "FRIGATE",
     "style": "HSI_TECH",
@@ -18,6 +18,8 @@
     "viewOffset": 0,
     "builtInMods": [
         "HSI_Halo",
+        "HSI_Mirage",
+        "delicate",
         "HSI_TimeAnchor"
     ],
     "builtInWeapons": {

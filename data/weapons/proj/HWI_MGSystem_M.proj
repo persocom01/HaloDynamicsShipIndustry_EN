@@ -2,20 +2,20 @@
 	"id":"HWI_MGSystem_M",
 	"specClass":"missile",	
 	"missileType":"MISSILE",
-	"sprite":"graphics/missiles/missile_sabot.png",
-	"size":[9,18],	
-	"center":[4.5,9],
-	"collisionRadius":16,
+	"sprite":"graphics/missiles/HWI_Lotus.png",
+	"size":[5,11],
+	"center":[5,11],
+	"collisionRadius":20,
 	"collisionClass":"MISSILE_NO_FF",
-	"explosionColor":[0,255,255,255],  # purely visual, will get a white additively blended core on top of this color
+	"explosionColor":[55,155,255,255],  # purely visual, will get a white additively blended core on top of this color
 	"explosionRadius":1, # purely visual
-	"onFireEffect":"data.weapons.scripts.proj.HWIMGSystem",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIMGSystem",
 	"engineSpec":{"turnAcc":1280,
 				  "turnRate":360,
 				  "acc":500,
 				  "dec":440},
 	"engineSlots":[{"id":"ES1",
-					"loc":[-9, 0],
+					"loc":[-11, 0],
 				    #"style":"MISSILE_LOW_TECH",
 				    "style":"CUSTOM",
 					"styleSpec":{

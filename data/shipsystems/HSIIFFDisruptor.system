@@ -1,9 +1,9 @@
 {
 	"id":"HSI_IFFDisruptor",
 	"type":"STAT_MOD",
-	"statsScript":"data.shipsystems.scripts.HSIIFFDisruptor",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIIFFDisruptor",
 	#"aiType":"CUSTOM",
-	#"aiScript":"data.ai.HSIRapidReinforcementAI",
+	#"aiScript":"org.ajimu.HaloDynamics.ai.HSIRapidReinforcementAI",
 	"aiType":"TARGETING_FEED",
 	
 	"useSound":"system_targeting_feed",

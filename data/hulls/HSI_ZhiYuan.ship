@@ -14,7 +14,7 @@
   "builtInMods": [
     "HSI_Halo",
     "HSI_Drift",
-    "HSI_DisplacerExtendFx",
+    "HSI_SystemEdgeFx",
     "fluxshunt"
   ],
   "builtInWeapons": {

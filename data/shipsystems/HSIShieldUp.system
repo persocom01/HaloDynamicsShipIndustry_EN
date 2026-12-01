@@ -2,8 +2,8 @@
 	"id":"HSI_ShieldUp",
 	"type":"STAT_MOD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSISystemAI.HSIShieldUpAI",
-	"statsScript":"data.shipsystems.scripts.HSIShieldUp",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSIShieldUpAI",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIShieldUp",
 
 	#"useSound":"system_interdictor",
 	#"outOfUsesSound":"gun_out_of_ammo",

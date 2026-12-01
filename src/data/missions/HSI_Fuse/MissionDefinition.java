@@ -10,7 +10,7 @@ import com.fs.starfarer.api.mission.FleetSide;
 import com.fs.starfarer.api.mission.MissionDefinitionAPI;
 import com.fs.starfarer.api.mission.MissionDefinitionPlugin;
 
-import data.kit.HSII18nUtil;
+import org.ajimu.HaloDynamics.kit.HSII18nUtil;
 
 import java.util.List;
 

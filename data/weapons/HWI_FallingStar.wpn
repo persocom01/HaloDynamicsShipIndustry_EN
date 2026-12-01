@@ -1,7 +1,7 @@
 {
 	"specClass":"beam",
 	"id":"HWI_FallingStar",
-	"beamEffect":"data.weapons.scripts.beam.HWIFallingStarBeamEffect",
+	"beamEffect":"org.ajimu.HaloDynamics.weapons.scripts.beam.HWIFallingStarBeamEffect",
 	"type":"ENERGY",
 	"size":"LARGE",
 	#"collisionClass":"NONE",

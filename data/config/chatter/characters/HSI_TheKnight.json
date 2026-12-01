@@ -1,0 +1,60 @@
+{
+	"name":"HSI_TheKnight",
+	"personalities":["timid","cautious","steady","aggressive","reckless"],
+	"gender":["f"],
+	"chance":1,
+	"talkativeness":1,
+	"categoryTags":["HSI", "game", "libraryofruina"],
+	
+	"lines":{
+		"start":[
+			{"text":"I failed protect anything... But now, I will protect you."},
+		],
+		"start_boss":[
+			{"text":"I failed protect anything... But now, I will protect you. Even if it costs me everything..."},
+		],	
+		"retreat":[
+			{"text":"I thought I wouldn't have to lose anything again..."},
+		],
+		"out_of_missiles":[
+			{"text":"I trust my sword more."},
+		],
+		"engaged":[
+			{"text":"A blade tempered by tears and despair... Sharp and precise..."},
+			{"text":"Engaging... This is the only way I can protect you..."},
+		],
+		"need_help":[
+			{"text":"I will protect you all..."},
+		],
+		"pursuing":[
+			{"text":"Weathered by frost and snow, all that remains is worn-down pride..."},
+			{"text":"I'll end your suffering quickly."},
+		],
+		"running":[
+			{"text":"I need to recover... Can you hold on?"},
+			{"text":"No... I cannot retreat like this..."},
+		],
+		"hull_90":[
+			{"text":"Pain cannot stop me."},
+		],
+		"hull_50":[
+			{"text":"Are their lives... mine to protect as well?"},
+		],
+		"hull_30":[
+			{"text":"What meaning does this bottomless despair hold for me..."},
+		],
+		"overload":[
+			{"text":"The ship.. won't obey me.."},
+		],
+		"death":[
+			{"text":"Do not wake me. Let me sleep forever..."},
+			{"text":"If I cannot protect... I might as well fade away..."},
+		],
+		"victory":[
+			{"text":"I succeeded this time... but what about the next?"},
+		],
+		"victory_boss":[
+			{"text":"Did I... succeed?"}
+		]
+	}
+}

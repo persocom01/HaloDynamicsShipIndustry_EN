@@ -18,8 +18,8 @@ import com.fs.starfarer.api.impl.campaign.fleets.FleetFactoryV3;
 import com.fs.starfarer.api.impl.campaign.ids.*;
 import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.SalvageGenFromSeed.SDMParams;
 import com.fs.starfarer.api.util.Misc.Token;
-import data.campaign.HSIForceCombat;
-import data.campaign.HSITTMission.HSITTMissionCombat;
+import org.ajimu.HaloDynamics.campaign.HSIForceCombat;
+import org.ajimu.HaloDynamics.campaign.HSITTMission.HSITTMissionCombat;
 
 import java.util.List;
 import java.util.Map;
@@ -55,6 +55,7 @@ public class HSITCEventFight extends BaseCommandPlugin{
                 defenders.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY, true);
                 defenders.setName("Unknown"); // 切换名字
                 defenders.setNoFactionInName(true); // 不显示势力
+                defenders.getMemoryWithoutUpdate().set("$HSI_HostileActivityException",true);
                 if (defenders.getInflater() instanceof DefaultFleetInflater) { // 不知道干啥 但是原版舰队有
                     DefaultFleetInflater dfi = (DefaultFleetInflater) defenders.getInflater();
                     ((DefaultFleetInflaterParams) dfi.getParams()).allWeapons = true; //
@@ -249,6 +250,7 @@ public class HSITCEventFight extends BaseCommandPlugin{
                     defenders.clearAbilities();
                     defenders.getFleetData().sort();
                 }
+
                 defenders.getFleetData().clear(); // 清除舰队
                 defenders.getFleetData().addFleetMember("wolf_Assault");
                 defenders.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY, true);
@@ -270,9 +272,20 @@ public class HSITCEventFight extends BaseCommandPlugin{
                 ShipVariantAPI copy1 = extra1.getVariant().clone(); // 获取装配的复制寄存到copy
                 extra1.setVariant(copy1, false, false); // 设置装配（不更新的）
                 extra1.getRepairTracker().setCR(1f); // 为所有成员回满cr
-                extra1.getStats().getCRLossPerSecondPercent().modifyMult("Event_Use",0f);
+                //extra1.getStats().getCRLossPerSecondPercent().modifyMult("Event_Use",0f);
+                extra1.getRepairTracker().setCR(1f);
+                extra1.setCaptain(Global.getSector().getPlayerPerson());
+
+                temp.getFleetData().syncIfNeeded();
+
                 extra1.updateStats();
+                extra1.getRepairTracker().setCR(1f);
+                extra1.setStatUpdateNeeded(true);
+                extra1.getRepairTracker().setCRPriorToMothballing(1f);
                 extra1.setFlagship(true);
+
+                Global.getLogger(this.getClass()).info("TTM:"+extra1.getRepairTracker().getBaseCR()+"||"+
+                        extra1.getRepairTracker().getMaxCR()+"||"+extra1.getRepairTracker().getCR());
 
                 final CampaignFleetAPI playerFleet = Global.getSector().getPlayerFleet();
 

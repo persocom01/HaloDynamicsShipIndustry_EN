@@ -12,7 +12,8 @@
   "shieldRadius": 29.5,
   "viewOffset": 0,
   "builtInMods": [
-    "HSI_ReturnFighter"
+    "HSI_ReturnFighter",
+    "HSI_FlankerStrategy"
   ],
   "weaponSlots": [
     {

@@ -10,7 +10,7 @@ import com.fs.starfarer.api.fleet.FleetMemberType;
 import com.fs.starfarer.api.loading.WeaponSpecAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import data.kit.HSII18nUtil;
+import org.ajimu.HaloDynamics.kit.HSII18nUtil;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -87,7 +87,6 @@ public class HSIStalkerShop extends BaseCommandPlugin{
                             break;
                         default:
                             break;
-
                     }
                 }
             }

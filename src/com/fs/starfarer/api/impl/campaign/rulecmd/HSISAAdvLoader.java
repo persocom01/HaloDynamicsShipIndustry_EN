@@ -11,7 +11,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.Personalities;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
-import data.campaign.HSIStellaArena.Buff.HSISABuff;
+import org.ajimu.HaloDynamics.campaign.HSIStellaArena.Buff.HSISABuff;
 import org.apache.log4j.Logger;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONArray;

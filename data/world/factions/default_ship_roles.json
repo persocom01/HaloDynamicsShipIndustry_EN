@@ -36,6 +36,7 @@
     "HSI_Sunder_Assault":3,
     "HSI_Sunder_Support":2,
     "HSI_Medusa_Assault":5,
+    "HSI_Lianyi_Assault":3,
 
     "HSI_Medusa_Stalker_Assault":10,
 
@@ -51,6 +52,7 @@
     "HSI_Aurora_Assault":5,
     "HSI_Promise_GF3_Support":10,
     "HSI_Eagle_GF3_Support":6,
+    "HSI_Lianyi_Assault": 5,
 
     "HSI_Eagle_Stalker_Assault":10,
 
@@ -58,9 +60,8 @@
   "combatCapital": {
     "HSI_Oath_Assault":7,
     "HSI_Oath_Support":9,
-    "HSI_Citadel_Support":2,
     "HSI_Vision_Strike":2,
-    "HSI_Citadel_Elite":3,
+    "HSI_Vision_M_Strike":3,
     "HSI_ShanYu_Assault":5,
     "HSI_Conquest_Support":2,
     "HSI_Oath_GF3_Defense":11,

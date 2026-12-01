@@ -1,0 +1,87 @@
+{
+  "hullName": "Cellin",
+  "hullId": "HSI_Cellin",
+  "hullSize": "FIGHTER",
+  "spriteName": "graphics/ships/HSI_Cellin.png",
+  "style": "HSI_TECH",
+  "height": 30,
+  "width": 48,
+  "center": [24, 13],
+  "collisionRadius": 29.5,
+  "shieldCenter": [0, -0],
+  "shieldRadius": 27.5,
+  "viewOffset": 0,
+  "builtInMods": [
+    "HSI_Halo",
+    "HSI_CellinMod"
+  ],
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": 0,
+      "locations": [2, 12.5]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": -0,
+      "locations": [2, -12.5]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": 0,
+      "locations": [12.5, -0]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-13.5, 2.5],
+      "length": 38.5,
+      "width": 10,
+      "angle": 180,
+      "contrailSize": 10,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-13.5, -2.5],
+      "length": 38.5,
+      "width": 10,
+      "angle": -180,
+      "contrailSize": 10,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-12, 10],
+      "length": 26,
+      "width": 7,
+      "angle": 180,
+      "contrailSize": 7,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-12, -10],
+      "length": 26,
+      "width": 7,
+      "angle": -180,
+      "contrailSize": 7,
+      "style": "HSI_TECH_PARTICLE"
+    }
+  ],
+  "bounds": [
+    -8, -15.5,
+    34.5, 0.5,
+    34.5, 7.5,
+    -8, 23.5
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "hullName": "Calliope",
+  "hullId": "HSI_Calliope",
+  "hullSize": "FIGHTER",
+  "spriteName": "graphics/ships/HSI_Calliope.png",
+  "style": "HSI_TECH",
+  "height": 48,
+  "width": 38,
+  "center": [19, 24],
+  "collisionRadius": 30,
+  "shieldCenter": [0, 0],
+  "shieldRadius": 42,
+  "viewOffset": 0,
+  "builtInMods": [
+    "HSI_Halo",
+    "HSI_CellinMod"
+  ],
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": 0,
+      "locations": [-6.5, 12]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": -0,
+      "locations": [-6.5, -12]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": 0,
+      "locations": [19, -0]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-25.5, 2],
+      "length": 70,
+      "width": 20,
+      "angle": 180,
+      "contrailSize": 8,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-25.5, -2],
+      "length": 70,
+      "width": 20,
+      "angle": -180,
+      "contrailSize": 8,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-22.5, 8],
+      "length": 33,
+      "width": 7,
+      "angle": 175,
+      "contrailSize": 7,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-22.5, -8],
+      "length": 33,
+      "width": 7,
+      "angle": -175,
+      "contrailSize": 7,
+      "style": "HSI_TECH_PARTICLE"
+    }
+  ],
+  "bounds": [
+    -22, -19.5,
+    20.5, -3.5,
+    20.5, 3.5,
+    -22, 19.5
+  ]
+}

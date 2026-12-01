@@ -8,7 +8,7 @@
 	"sprite":"graphics/missiles/HWI_TingYu.png",
 	"size":[14,30],	
 	"center":[7,15],
-	"onFireEffect":"data.weapons.scripts.proj.HSIGravityGuidenceTorpedoEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HSIGravityGuidenceTorpedoEffect",
 	"collisionRadius":20,
 	"collisionClass":"MISSILE_FF",
 	"explosionColor":[100,100,255,255],  # purely visual, will get a white additively blended core on top of this color

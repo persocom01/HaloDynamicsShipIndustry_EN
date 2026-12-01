@@ -5,7 +5,7 @@
 			"name":"Stalker",
 			"difficulty":"Hard",
 			"desc":"Prove yourself in the Stalker Corps by completing a series of challenging bounties.",
-			"className":"data.campaign.customstart.HSIStalkerStart",
+			"className":"org.ajimu.HaloDynamics.campaign.customstart.HSIStalkerStart",
 			"randomSector":-1,
 		}
 	],

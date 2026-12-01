@@ -1,0 +1,37 @@
+{
+	"id":"HWI_Pray_shot",
+	"specClass":"missile",	
+	"missileType":"MISSILE",
+	#"missileType":"HEATSEEKER",
+
+	"sprite":"graphics/missiles/HWI_StellaDEM.png",
+	"size":[10,19],	
+	"center":[5, 9.5],
+	"collisionRadius":6,
+	"collisionClass":"MISSILE_NO_FF",
+	"explosionColor":[255,255,255,255],  # purely visual, will get a white additively blended core on top of this color
+	"explosionRadius":120, # purely visual	
+	"engineSpec":{"turnAcc":200,
+				  "turnRate":100,
+				  "acc":200,
+				  "dec":200},
+	"engineSlots":[{"id":"ES1",
+					"loc":[-6, 0],
+				    "style":"CUSTOM",
+					"styleSpec":{
+						"mode":"QUAD_STRIP", # PARTICLES or QUAD_STRIP, determines which params are used
+						"engineColor":[205,205,255,255],
+						"contrailDuration":1.5,
+						"contrailWidthMult":1.4,
+						"contrailWidthAddedFractionAtEnd":2.5,  # can be negative. makes trail spread out/narrow at the end
+						"contrailMinSeg":5, # min segment length, in pixels
+						"contrailMaxSpeedMult":0.5f,
+						"contrailAngularVelocityMult":0.5f,
+						"contrailColor":[205,205,255,55],
+						"type":"SMOKE" # GLOW or SMOKE; additive or regular blend mode
+					},
+				    "width":8.0,
+				    "length":50.0,
+				    "angle":180.0},
+				    ]
+}

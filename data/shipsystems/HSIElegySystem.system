@@ -2,13 +2,13 @@
 	"id":"HSI_ElegySystem",
 	"type":"STAT_MOD",
 	#"aiType":"CUSTOM",
-	#"aiScript":"data.ai.HSIPOZAI",
+	#"aiScript":"org.ajimu.HaloDynamics.ai.HSIPOZAI",
 	"aiType":"ENTROPY_AMPLIFIER",
 	
 	"runScriptWhileIdle":true,
 	"canUseWhileRightClickSystemOn":true,
 	
-	"statsScript":"data.shipsystems.scripts.HSIElegyShipSystem",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIElegyShipSystem",
 	
 	"fadeActivationSoundOnChargedown":true,
 	"useSound":"system_entropy",

@@ -7,7 +7,7 @@
 	"spawnType":"BALLISTIC",
 	"collisionClass":"PROJECTILE_FF",
 	"collisionClassByFighter":"PROJECTILE_FIGHTER",
-	#"onHitEffect":"data.weapons.scripts.buff.HWIMjolnirUpdEffect",
+	#"onHitEffect":"org.ajimu.HaloDynamics.weapons.scripts.buff.HWIMjolnirUpdEffect",
 	"length":95.0,
 	"hitGlowRadius":108,
 	"width":12.0,

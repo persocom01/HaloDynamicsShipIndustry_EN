@@ -8,7 +8,7 @@
   "displayNameWithArticle": "光环动力舰船工业",
   "logo": "graphics/factions/HSI.png",
   "crest": "graphics/factions/crest_HSI.png",
-  "shipNamePrefix": "HPS",
+  "shipNamePrefix": "HCS",
   "shipNameSources": {
     "BRITISH_NAVY":1,
 		"ROMAN":1,
@@ -28,7 +28,7 @@
   "hullFrequency": {
     "tags": {
       "rare_bp":0.25,
-      "lowtech_bp":0.25
+      "HSI_Elite_bp":"0.3"
     },
     "hulls": {
     },
@@ -43,7 +43,8 @@
     "tags": ["HSI_bp","HSI_Elite_bp"],
     "hulls": [
       "atlas",
-      "prometheus"
+      "prometheus",
+      "HSI_Vision_M"
     ],
   },
   # listing ships here will make the faction mostly use them even if other hulls become available
@@ -152,7 +153,7 @@
     "ai_cores",
   ],
   "music": {
-    "theme":"music_tritach_encounter_neutral",
+        "theme":"music_tritach_encounter_neutral",
 		"market_neutral":"music_tritach_market_neutral",
 		"market_hostile":"music_tritach_market_hostile",
 		"market_friendly":"music_tritach_market_friendly",

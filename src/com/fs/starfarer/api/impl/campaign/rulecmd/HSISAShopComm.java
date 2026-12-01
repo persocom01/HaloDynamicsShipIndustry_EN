@@ -2,7 +2,7 @@ package com.fs.starfarer.api.impl.campaign.rulecmd;
 
 public class HSISAShopComm{
     public enum Type{
-        SHIP,WEAPON,RESOURCE,FIGHTER
+        SHIP,WEAPON,RESOURCE,FIGHTER,SPECIAL
     }
     public String id;
     public String spec;

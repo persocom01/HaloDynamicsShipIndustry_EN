@@ -9,7 +9,7 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.util.Misc.Token;
 
-import data.kit.HSIIds;
+import org.ajimu.HaloDynamics.kit.HSIIds;
 
 public class HSIPersonIdentityCheck extends BaseCommandPlugin{
     protected PersonAPI person;

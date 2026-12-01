@@ -2,8 +2,8 @@
 	"id":"HSI_SpaceStorm",
 	"type":"STAT_MOD",
 	"aiType":"CUSTOM",
-    "aiScript":"data.ai.HSISystemAI.HSISpaceStormAI",
-	"statsScript":"data.shipsystems.scripts.HSISpaceStorm",
+    "aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSISpaceStormAI",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSISpaceStorm",
 	
 	"range":900,
 	

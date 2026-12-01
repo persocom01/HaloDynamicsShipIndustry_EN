@@ -1,0 +1,37 @@
+{
+	"id":"HWI_Lotus_shot",
+	"specClass":"missile",	
+	"missileType":"MISSILE",
+	"sprite":"graphics/missiles/HWI_Lotus.png",
+	"size":[10,22],	
+	"center":[5,11],
+	"collisionRadius":20,
+	"collisionClass":"MISSILE_NO_FF",
+	"explosionColor":[55,155,255,255],  # purely visual, will get a white additively blended core on top of this color
+	"explosionRadius":1, # purely visual
+	"engineSpec":{"turnAcc":360,
+				  "turnRate":300,
+				  "acc":700,
+				  "dec":440},
+	"engineSlots":[{"id":"ES1",
+					"loc":[-11, 0],
+				    #"style":"MISSILE_LOW_TECH",
+				    "style":"CUSTOM",
+					"styleSpec":{
+						"mode":"QUAD_STRIP", # PARTICLES or QUAD_STRIP, determines which params are used
+						"engineColor":[100,165,255,255],
+						"contrailDuration":0,
+						"contrailWidthMult":1,
+						"contrailWidthAddedFractionAtEnd":1,  # can be negative. makes trail spread out/narrow at the end
+						"contrailMinSeg":5, # min segment length, in pixels
+						"contrailMaxSpeedMult":0.5f,
+						"contrailAngularVelocityMult":0.5f,
+						"contrailColor":[100,165,255,75],
+						"type":"SMOKE" # GLOW or SMOKE; additive or regular blend mode
+					},
+				    "width":7.0,
+				    "length":40.0,
+				    "angle":180.0},
+				    ]
+					
+}

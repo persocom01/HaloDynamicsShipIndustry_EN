@@ -66,9 +66,7 @@
 		"HPSIDIntelGuidenceHL":"10/50/300",
 		"HPSIDStageJuniorCoop":"Grants a limited stipend.",
 		"HPSIDStageJuniorCoopHL":" stipend",
-		"HPSIDStageSeniorCoop":"Grants some technical equipment and additional stipends.",
-		"HPSIDStageSeniorCoopHL1":"Technical equipment",
-		"HPSIDStageSeniorCoopHL2":" stipend",
+		"HPSIDStageSeniorCoop":"Grants additional stipend.",
 		"HPSIDStageDSSS":"Unlocks access to the Deep Space Supply System.",
 		"HPSIDStageDSSSHL":"Deep Space Supply System",
 		"HPSIDStageSSP":"Unlocks access to elite ships.",
@@ -143,6 +141,13 @@
 		"HSIDreadnoughtArtilleryWarning": "Locked on by ground batteries",
 		"HSIDreadnoughtArtilleryWarningCountdown": "Time to next strike-",
 
+        "HSI_ExpectedRealityTravelMission_Name":"Persean League Visit",
+        "HSI_ExpectedRealityMission_Name": "Expected Reality",
+        "HSI_ExpectedRealityTravelMission_NextStep": "Travel to Kazeron.",
+        "HSI_ExpectedRealityTravelMission_NextStep2": "The matter on Kazeron appears to have been settled, but the Director still has other business to attend to there.",
+        "HSI_ExpectedRealityTravelMission_NextStep3": "Although the Director bears you no ill will, she nonetheless has her reasons for needing to go to Kazeron.",
+        "HSI_ExpectedReality_PerseanCrisis_End":"It seems the Director considered this a trivial matter——she didn't even thnk to ask what you wanted in return.",
+
 
 		"HSI_TTMission_Name": "Peace Mission",
 		"HSI_TTMission_Desc0": "Amid eased tensions and calls not to stereotype Tri-Tachyon based on actions taken by another branch, Halo Dynamics and Tri-Tachyon plan to hold peace talks on Culann.",
@@ -211,9 +216,20 @@
 		"HSIUplinkFireControlContent1": "Increase range and weapon damage",
 		"HSIUplinkFireControlContent2": "Greatly improve target leading accuracy for autofiring weapons",
 
+        "HSIHarmonyFocusTitle": "Resonance Focus",
+        "HSIHarmonyFocusContent0": "Enabling bonus effects",
+        "HSIHarmonyFocusContent1": "When active, Halo Dynamics beam weapons gain the bonus effects of other Halo Dynamics beam weapons without duplication, but their base damage is significantly reduced.",
+
+        "HSIEchoTitle": "Bonds of Destiny",
+        "HSIEchoContent0": "When active, gain additional barrier from the presence of friendly ships within %s su equal to %s of their current barriers.",
+
 		"HSIUTimeFlow": "Time flow change: ",
 
 		"HSITSControl": "Spacetime manipulation active",
+
+        "HSIDeadEye": "Penetration significantly increased, damage slightly increased",
+
+        "HSIAntiEntropy": "Automatic weapon mode switching. Increases the ship's flux capacity and flow of time, and dissipates a set amount of flux every second.",
 
 		"HSIFF0": "Reduce rate of fire",
 		"HSIFF1": "Reduce damage taken",
@@ -225,6 +241,16 @@
 		"HSIOverBurstDrive": "Engine Overcharged",
 
 		"HSITSControlAName": "SPACETIME MANIP",
+        "HSIDLSAName": "Full-Deck Assault",
+        "HSIUFCAName": "Uplink Fire Control",
+        "HSIFFAName": "Final Bulwark",
+
+        "HSIAntiEntropyName": "Anti-Entropy Drive",
+
+        "HSISentryDeployName": "Sentry Turret Deployment",
+
+        "HSISoulCatcherFloaty":"Soulbound!",
+
 
 		"HSIOutOfRange":"OUT OF RANGE",
 		"HSINoTarget":"NO TARGET",
@@ -237,13 +263,14 @@
 		"HSITurbulanceShieldDanger":"DNGR",
 		"HSIShieldControl":"Barrier Control",
 		"HSIShieldControlOn":"Active",
+        "HSIShieldControlOff":"Off",
 
 		"HSITurbulanceShieldV2Name":"Energy Barrier",
-		"HSITurbulanceShieldV2Desc1":"Creates an energy barrier on the surface of armor, taking damage in preference to armor and hull. The barrier has a capacity equal to %s of flux capacity, and it recovers at a rate equal to %s of flux dissipation. The barrier has an armor rating equivalent to %s of its capacity.",
-		"HSITurbulanceShieldV2Desc2":"Begins regenerating after a short cooldown when not taking hard flux damage, but generates flux while regenerating.\nThe barrier is immune to EMP effects until its integrity falls below %s. Regeneration cooldown is greatly reduced if few enemies are nearby.",
+		"HSITurbulanceShieldV2Desc1":"When active, creates an energy barrier on the surface of armor, taking damage in preference to armor and hull and generating soft flux equivalent to %s of the damage taken. The barrier has a capacity equal to %s of flux capacity, and it recovers at a rate equal to %s of flux dissipation. The barrier has an armor rating equivalent to %s of its capacity.",
+		"HSITurbulanceShieldV2Desc2":"Begins regenerating after a short cooldown when not taking hard flux damage, but generates flux while regenerating.\nThe barrier is immune to EMP effects until its integrity falls below %s. Barrier regeneration is significantly boosted when barrier integrity is low.",
 		"HSITurbulanceShieldV2Desc2Old":"Begins regenerating after a short cooldown when not taking hard flux damage, but generates flux while regenerating.\nDamage below a certain threshold does not immediately halt or restart the regeneration process. Instead, it depletes a buffer pool equivalent to %s of the barrier capacity. If the buffer is insufficient, even damage below threshold will halt regeneration.\nThe buffer only replenishes when the barrier regenerates, at a rate of %s of the barrier's regeneration speed.\nThis damage threshold scales with the barrier capacity but never exceeds 75.\nRegeneration cooldown is greatly reduced if few enemies are nearby.",
 		"HSITurbulanceShieldV2Desc3":"Regeneration is greatly reduced while the ship is overloaded or while actively venting flux.",
-		"HSITurbulanceShieldV2Desc4":"The barrier gains additional damage reduction equal to the average damage reduction of shield, armor, and hull.\nHard flux dissipation while shields are active is converted to barrier regeneration at a rate of 40%, and takes effect even while barrier regeneration is on cooldown.",
+		"HSITurbulanceShieldV2Desc4":"The barrier gains damage reduction equal to a standard shield.\nHard flux dissipation while shields are active is converted to barrier regeneration at a rate of 40%, and takes effect even while barrier regeneration is on cooldown.",
 		"HSITurbulanceShieldV2TableTitle":"Performance parameters",
 		"HSITurbulanceShieldV2TableRowHeadL":"Barrier",
 		"HSITurbulanceShieldV2TableRowHeadR":"Value",
@@ -269,6 +296,7 @@
 
 		"HSIShieldModIncompatible":"Barrier upgrade limit reached",
 		"HSIWeaponModIncompatible":"Weapon Industry upgrade limit reached",
+        "HSISystemModIncompatible":"System upgrade limit reached",
 
 		"HSIHardenedShieldName":"Steadfast Shield",
 		"HSIHardenedShield0":"When the shield takes damage exceeding %s, reduce damage to %s, reduction limited to at most %s。",
@@ -335,6 +363,7 @@
 		"HSIEGOCardsEffectAnger": "Increases hull damage taken by 10%, but increases damage dealt by 10%",
 		"HSIEGOCardsEffectMourning": "Increases damage dealt to targets with negative conditions",
 		"HSIEGOCardsEffectGrief": "Reduces damage taken while venting/overloaded, and increases damage dealt to venting/overloaded targets",
+		"HSIEGOCardsEffectPeaceful": "Repair 5000 hull. Excess repair is converted to bonus hull integrity.",
 
 
 		"HSITorpDesign1":"Opening torpedo salvo",
@@ -389,7 +418,7 @@
 		"HSIElegyHeading0":"Spirit Sight",
 		"HSIElegyDesc0":"The current target and another nearby hostile with the lowest hull take %s damage.",
 		"HSIElegyHeading1":"Spirit Song",
-		"HSIElegyDesc1":"Summons spirits around the ship. Deals %s damage to fighters and missiles, and %s energy damage to ships. When a target of Spirit Sight is destroyed, generates %s additional spirits.",
+		"HSIElegyDesc1":"Summons spirits around the ship. Deals %s damage to fighters and missiles, and %s energy damage to ships.",
 
 		"HSILogisticLimitedReached":"Fleet installation limit reached",
 
@@ -429,12 +458,12 @@
 
 
 
-		"HSIEntrophyFeedBackBuff":"[Entropy Feedback]",
-		"HSIEntrophyFeedBackBuffIntro":"%s: each stack increases the damage dealt by energy and ballistic weapons by %s, rate of fire by %s, and reduces the flux cost of weapons by %s.",
-		"HSIEntroplyFeedBackSystemIntro0": "%s increases as flux level increases, and when flux is at %s, a maximum of %s stacks is reached.",
-		"HSIEntroplyFeedBackSystemIntro1": "For every %s points of flux generated in excess of dissipation, gain 1 stack of %s, up to a maximum of %s stacks. These stacks persist until flux remains below threshold for %s seconds, then decay at a rate of %s stacks per second.",
-		"HSIEntroplyFeedBackSystemRegen": "Cryogenic Energy Network",
-		"HSIEntroplyFeedBackSystemRegenIntro0": "Increases the flux dissipation rate while venting by a factor of %s, dissipated flux charges a %s barrier.",
+		"HSIEntropyFeedBackBuff":"[Entropy Feedback]",
+		"HSIEntropyFeedBackBuffIntro":"%s: each stack increases the damage dealt by energy and ballistic weapons by %s, rate of fire by %s, and reduces the flux cost of weapons by %s.",
+		"HSIEntropyFeedBackSystemIntro0": "%s increases as flux level increases, and when flux is at %s, a maximum of %s stacks is reached.",
+		"HSIEntropyFeedBackSystemIntro1": "For every %s points of flux generated in excess of dissipation, gain 1 stack of %s, up to a maximum of %s stacks. These stacks persist until flux remains below threshold for %s seconds, then decay at a rate of %s stacks per second.",
+		"HSIEntropyFeedBackSystemRegen": "Cryogenic Energy Network",
+		"HSIEntropyFeedBackSystemRegenIntro0": "Increases the flux dissipation rate while venting by a factor of %s, dissipated flux charges a %s barrier.",
 
 		"HSIMatrixTargetingBuff":"Energy and Ballistic Weapon Range",
 		"HSIMatrixTargetingSelfBonus": "x2",
@@ -453,6 +482,48 @@
 		"HSITSControlName": "Spacetime Manipulation system",
 		"HSITSControlDesc": "During combat activate the Spacetime Manipulation System to increase the ship's flow of time. While active, it deflects nearby projectiles, missiles, and beams, and grants immunity to reductions in flow of time.",
 
+        "HSIAntiEntropyDesc": "Locks the current number of Entropy Feedback stacks, increases the ship's flux capacity and flow of time, and dissipates a set amount of flux every second.",
+        "HSIEntropyFeedBackCapacitorIntro0": "Gain %s as flux level increases, up to a maximum of %s stacks at %s flux.",
+        "HSIEntropyFeedBackCapacitorIntro1": "For every %s flux dissipated during combat, gain 1 stack of %s, up to %s stacks. Stacks gained this way remain at maximum.",
+        "HSIEntropyFeedBackCapacitorIntro2": "The Entropy Feedback Capacitor is subject to strict safety protocols to prevent damage to the ship.",
+        "HSIEntropyFeedBackCapacitorSOIntro": "Safety protocols have been disabled. Overclocking increases the maximum number of stacks by %s, but the extra stacks will cause damage to the ship.",
+
+        "HSIDLSDesc": "All Halo Dynamics carriers deploy duplicates of all their wings. Each ship has an internal cooldown of 120 seconds.",
+        "HSIUFCDesc": "Fully negates the weapon range reduction due to enemy ECM, and slightly increases the damage and range of energy and ballistic weapons for all friendly vessels. Does not stack.",
+        "HSIFFDesc": "Decreases the rate of fire for all weapons, but increases maximum armor damage reduction and minimum armor rating while reducing damage taken. Nearby hostile missiles are more likely to target this ship.",
+
+        "HSIBurstFireTitle": "Ember Charge",
+        "HSIBurstFireDesc1": "When flux levels exceed %s, absorb up to %s flux as charge, up to %s of the ship's flux capacity. Has a cooldown of %s seconds.",
+        "HSIBurstFireDesc2": "Up to %s charge can be safely stored, with the limit being double this amount. Charge decays at a rate of %s per second.",
+        "HSIBurstFireBuffTitle": "Charge Bonuses",
+        "HSIBurstFireBuffDesc1": "For every 100 charge, gain the following effects:",
+        "HSIBurstFireBuffDesc2": "Increases damage dealt by %s, and damage taken by %s.",
+        "HSIBurstFireBuffDesc3": "Increases top speed by %s, and maneuverability by %s.",
+        "HSIBurstFireBuffDesc4": "Increases damage taken by weapons by %s, but reduces weapon repair time by %s.",
+        "HSIBurstFireBuffDesc5": "When charge exceeds the safe limit, every 100 charge gains the following additional effects:",
+        "HSIBurstFireBuffDesc6": "Decreases current hull by %s per second, and ship systems have a significant chance of malfunction.",
+        "HSIBurstFireBuffDesc7": "Deal energy damage to enemies within %s su at a rate of %s per second.",
+
+        "HSIBurstFireCharge": "Current Charge:",
+        "HSIBurstFireState": "Current State:",
+        "HSIBurstFireCooldown": "On Cooldown",
+        "HSIBurstFireReady": "Ready",
+
+
+        "HSISentryTitle": "Sentry Turret:",
+        "HSISentryIntro0": "Armament: %s",
+        "HSISentryIntro1": "Deployment Cooldown: %s",
+        "HSISentryIntro2": "Charge Rate: %s",
+        "HSISentryIntro3": "Charges: %s",
+        "HSISentryIntro4": "Turret Size: %s",
+        "HSISentryIntro5": "#Cloaked Turret",
+        "HSISentryHeavy": "Heavy",
+        "HSISentryMedium": "Medium",
+        "HSISentryLight": "Light",
+
+        "HSIDeadEyeSystemName": "Deadeye",
+        "HSIDeadEyeSystemDesc": "Damage reduction penetration increased to %s. %s increased damage.",
+
 		"HSIOP":"The Department of War once strictly prohibited the bypassing of safety protocols by way of operational manuals. However, during the early phases of the Fifty-Year War, captains of old Domain era ships, finding themselves hampered by poor maneuverability and pinned down by Tri-Tachyon fleets, quickly began widely overriding safety protocols. /nThis practice ultimately led to a full revision of the manuals, and the development of new hulls compatible with safety overrides. And even though new generation ships now boast ample maneuverability, there are still many captains who remain stubbornly committed to overriding safety protocols.",
 		"HSIFreischutzWarning":"The Devil's Bargain is irrevocable...",
 		"HSINoTurbulanceWarning":"Can only be installed on ships with Energy Barriers",
@@ -461,6 +532,8 @@
 		"HSITypeArc":"50% arc" ,
 		"HSIClickToChange":"Hold [%s] to switch modes",
 		"HSIClickToChangeDetail":"Hold [%s] to view details",
+        "HSI_NoFrigate_Warning": "Can not be installed on a frigate.",
+        "HSI_Restricted_Warning": "Can only be installed Halo Dynamics ships.",
 		"HSIHullModSupplement":"Notes"
 	},
 	"econ":{

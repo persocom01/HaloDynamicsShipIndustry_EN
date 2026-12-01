@@ -1,10 +1,10 @@
 {
 	"id":"HSI_TSControl",
 	"type":"STAT_MOD",
-	"statsScript":"data.shipsystems.scripts.HSITSControl",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSITSControl",
 	#"aiType":"DAMPER_FIELD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSISystemAI.HSITSControlAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSITSControlAI",
 	
 	"soundFilterType":"LOWPASS",
 	"soundFilterGain":0.75,

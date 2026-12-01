@@ -1,0 +1,9 @@
+{
+	"id":"HSI_ShieldSuperCharge",
+	"type":"STAT_MOD",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSISuperShieldCharge",
+	"aiType":"CUSTOM",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSISuperShieldChargeAI",
+	
+	"outOfUsesSound":"gun_out_of_ammo",
+}

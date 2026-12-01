@@ -13,7 +13,8 @@
         "armoredweapons",
         "auxiliarythrusters",
         "HSI_ProtocalMeltDown",
-        "advancedoptics"
+        "advancedoptics",
+        "HSI_CinematicEntrance"
     ],
     "permaMods": [
         "heavyarmor",

@@ -18,10 +18,11 @@
     "viewOffset": 0,
     "builtInMods": [
         "HSI_Halo",
-        "HSI_EntrophyFeedbackSystem",
+        "HSI_EntropyFeedbackSystem",
         "HSI_MatrixTargeting",
         "advancedcore",
-        "vast_hangar"
+        "vast_hangar",
+        "HSI_EliteForge"
     ],
     "builtInWeapons": {
         "WS 022": "HSI_Life_LED"

@@ -2,9 +2,9 @@
 	"id":"HSI_UplinkFireControl",
 	"type":"STAT_MOD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSISystemAI.HSIFullEngageAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSIFullEngageAI",
 	
-	"statsScript":"data.shipsystems.scripts.HSIUplikeFireControl",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIUplikeFireControl",
 	
 
 	"useSound":"system_temporalshell",

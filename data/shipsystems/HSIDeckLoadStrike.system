@@ -2,9 +2,9 @@
 	"id":"HSI_DeckLoadStrike",
 	"type":"STAT_MOD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSISystemAI.HSIFullEngageCarrierAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSIFullEngageCarrierAI",
 	
-	"statsScript":"data.shipsystems.scripts.HSIDeckLoadStrike",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIDeckLoadStrike",
 	
 
 	"useSound":"system_temporalshell",

@@ -1,0 +1,78 @@
+{
+	"name":"HSI_Aggressive",
+	"personalities":[ "aggressive","reckless"],
+	"gender":["m","f","n"],
+	"chance":0.5,
+	"talkativeness":1,
+	"categoryTags":["HSI"],
+
+	"lines":{
+		"start":[
+			{"id":"battlestart_battlespace", "text":"正在进入交战区域."},
+			{"id":"battlestart", "text":"各就各位!"},
+			{"id":"battlestart", "text":"为了人之领!"},
+			{"id":"heg_big_guns", "text":"♪♪今天是个好日子~♪"}
+		],
+		"start_boss":[
+			{"id":"battlestart_boss", "text":"哈,没见过的猎物."},
+			{"id":"battlestart_boss", "text":"高优先级目标已确认.开始狩猎!"},
+		],
+		"retreat":[
+			{"id":"retreat", "text":"来搭把手"},
+			{"id":"retreat", "text":"正在脱队后撤."},
+		],
+		"engaged":[
+			{"id":"engaged", "text":"与敌军编队接触.全体人员 - 战个痛快!"},
+			{"id":"engaged", "text":"哈!干掉这群蠢货."}
+		],
+		"need_help":[
+			{"id":"need_help_reinforcements", "text":"该死的,怎么还没人来增援?!"},
+			{"id":"need_help", "text":"接着打!就算死也要咬下块肉!"},
+		],
+		"out_of_missiles":[
+			{"id":"oom_empty", "text":"所有的导弹都打光了."},
+			{"id":"oom_empty", "text":"导弹打光了,撞上去!"}
+		],
+		"pursuing":[
+			{"id":"pursue", "text":"正在追击这些可怜虫."},
+			{"id":"pursue", "text":"目标只差一口气了."},
+		],
+		"running":[
+			{"id":"running_aggressive", "text":"喘口气."},
+			{"id":"running", "text":"正在从交战区脱离."},
+		],
+		"hull_90":[
+			{"id":"hull90_light", "text":"出现轻微船体破损."},
+			{"id":"hull90_damcon", "text":"损管组正在处理轻微损伤."},
+			{"id":"hull90", "text":"船体开始承受伤害."}
+		],
+		"hull_50":[
+			{"id":"hull50", "text":"船体值剩下 50%.真让人热血沸腾啊."},
+			{"id":"hull50", "text":"工程部汇报说出现中度至重度损坏."},
+			{"id":"hull50_retreat", "text":"考虑撤退. 损伤正在加重."},
+		],
+		"hull_30":[
+			{"id":"hull30", "text":"哈...就算死在这里也不会退缩!"},
+			{"id":"hull30", "text":"船体值剩下 30%."},
+			{"id":"hull30_help", "text":"急需掩护. 船要撑不住了."},
+		],
+		"overload":[
+			{"id":"overload", "text":"幅能过载!"},
+			{"id":"overload_vent", "text":"护盾失效! 幅能网失控!"},
+			{"id":"overload", "text":"我的船被过载了."}
+		],
+		"death":[
+			{"id":"death_abandon", "text":"弃船!"},
+			{"id":"death_reactor", "text":"反应堆要爆了!"},
+			{"id":"death", "text":"我们要完了!"},
+		],
+		"victory":[
+			{"id":"victory", "text":"打得好. 但我们赢了."},
+			{"id":"victory", "text":"又一场献给 $commanderFaction 的胜利"},
+			{"id":"victory", "text":"黄色警报, 主要威胁已消除."},
+		],
+		"victory_boss":[
+			{"id":"victory_boss", "text":"*呼*. 这仗打的."},
+		],
+	}
+}

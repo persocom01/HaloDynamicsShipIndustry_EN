@@ -4,7 +4,7 @@
 	#"missileType":"MISSILE",
 	#"missileType":"HEATSEEKER",
 	"missileType":"CIRCLE_TARGET",
-	"onFireEffect":"data.weapons.scripts.proj.HSIDancingButterflyOnfire",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HSIDancingButterflyOnfire",
 	"behaviorSpec":{"behavior":"CUSTOM",
 		"circleRadius":[0,50],
 		"angledApproachDist":[900,1200],

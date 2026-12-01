@@ -3,7 +3,7 @@
 	"specClass":"missile",
 	"missileType":"ROCKET",
 	"sprite":"graphics/missiles/HWI_Kraken.png",
-	"onFireEffect":"data.weapons.scripts.proj.HWIHellStormEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIHellStormEffect",
 	"size":[4,22],	
 	"center":[2,11],
 	#"size":[10,21],	

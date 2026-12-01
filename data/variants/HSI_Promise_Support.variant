@@ -1,6 +1,6 @@
 {
     "displayName": "Support",
-    "fluxCapacitors": 30,
+    "fluxCapacitors": 24,
     "fluxVents": 19,
     "goalVariant": true,
     "hullId": "HSI_Promise",

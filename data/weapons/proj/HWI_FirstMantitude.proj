@@ -7,7 +7,7 @@
 	"center":[8,8],
 	"collisionRadius":8,
 	"collisionClass":"MISSILE_NO_FF",
-	"onFireEffect":"data.weapons.scripts.HWIFMOnFire",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.HWIFMOnFire",
 	"explosionColor":[255,255,255,255],  # purely visual, will get a white additively blended core on top of this color
 	"explosionRadius":250, # purely visual
 	"engineSpec":{"turnAcc":180,

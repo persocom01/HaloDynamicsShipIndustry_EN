@@ -1,7 +1,7 @@
 {
   "variantId": "HSI_Arbaletrier_Strike",
   "hullId": "HSI_Arbaletrier",
-  "displayName": "Strike",
+  "displayName": "打击无人作战单元",
   "goalVariant": false,
   "fluxCapacitors": 0,
   "fluxVents": 0,

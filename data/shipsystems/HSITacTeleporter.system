@@ -1,9 +1,9 @@
 {
 	"id":"HSI_TacTeleporter",
 	"type":"STAT_MOD",
-	"statsScript":"data.shipsystems.scripts.HSITacTeleport",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSITacTeleport",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSITacTeleportAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSITacTeleportAI",
 	
 	"outOfUsesSound":"gun_out_of_ammo",
 }

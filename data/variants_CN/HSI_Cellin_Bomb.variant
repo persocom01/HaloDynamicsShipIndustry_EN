@@ -1,0 +1,30 @@
+{
+  "variantId": "HSI_Cellin_Bomb",
+  "hullId": "HSI_Cellin",
+  "displayName": "战斗轰炸机",
+  "goalVariant": false,
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "quality": 1,
+  "permaMods": [],
+  "hullMods": [],
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS0001": "HWI_GBU_2000",
+        "WS0002": "HWI_GBU_2000"
+      }
+    },
+    {
+        "autofire": true,
+         "mode": "LINKED",
+             "weapons": {
+                "WS0003": "HWI_AimLaser",
+         }
+    }
+  ],
+  "modules": [],
+  "wings": []
+}

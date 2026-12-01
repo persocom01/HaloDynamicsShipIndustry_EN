@@ -3,7 +3,7 @@
 	"type":"ENGINE_MOD",
 	"aiType":"BURN_DRIVE",
 	
-	"statsScript":"data.shipsystems.scripts.HSIOverBurstDrive",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIOverBurstDrive",
 	
 	"engineGlowColor":[240,200,220,255],
 	"engineGlowLengthMult":3,

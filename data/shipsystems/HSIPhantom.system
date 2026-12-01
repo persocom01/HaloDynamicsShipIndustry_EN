@@ -1,0 +1,26 @@
+{
+	"id":"HSI_Phantom",
+	"type":"STAT_MOD",
+	"aiType":"TEMPORAL_SHELL",
+
+	"canUseWhileRightClickSystemOn":true,
+	
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIPhantom",
+	
+	"fadeActivationSoundOnChargedown":true,
+	"useSound":"system_temporalshell",
+	"loopSound":"system_temporalshell_loop",
+	"deactivateSound":"system_temporalshell_off",
+	"outOfUsesSound":"gun_out_of_ammo",
+
+	"soundFilterType":"LOWPASS",
+    "soundFilterGain":0.75,
+    "soundFilterGainHF":0.5,
+	
+	"aiHints":{
+	}
+}
+
+
+
+

@@ -1,0 +1,25 @@
+{
+	"id":"HSI_ThunderStorm",
+	"type":"STAT_MOD",
+	"aiType":"CUSTOM",
+    "aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSIThunderStormAI",
+	
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIThunderStorm",
+
+	"canUseWhileRightClickSystemOn":true,
+
+	"fadeActivationSoundOnChargedown":true,
+	"useSound":"system_interdictor",
+	"outOfUsesSound":"gun_out_of_ammo",
+	
+	"aiHints":{
+		"threatRange":1500,
+		"threatAmount":10,
+		"threatAngle":0,
+		"threatArc":360,
+	}
+}
+
+
+
+

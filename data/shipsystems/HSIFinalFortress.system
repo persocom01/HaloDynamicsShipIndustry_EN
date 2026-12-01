@@ -2,9 +2,9 @@
 	"id":"HSI_FinalFortress",
 	"type":"STAT_MOD",
 	"aiType":"CUSTOM",
-	"aiScript":"data.ai.HSISystemAI.HSIDodgeFighterAI",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSIDodgeFighterAI",
 	
-	"statsScript":"data.shipsystems.scripts.HSIFinalFortress",
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIFinalFortress",
 	
 
 	"fadeActivationSoundOnChargedown":true,

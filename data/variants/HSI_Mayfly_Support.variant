@@ -1,7 +1,7 @@
 {
   "variantId": "HSI_Mayfly_Support",
   "hullId": "HSI_Mayfly",
-  "displayName": "Support Fighter",
+  "displayName": "Support",
   "goalVariant": false,
   "fluxCapacitors": 0,
   "fluxVents": 0,

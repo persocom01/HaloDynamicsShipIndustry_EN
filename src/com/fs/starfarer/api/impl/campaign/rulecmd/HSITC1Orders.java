@@ -10,19 +10,17 @@ import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.PlanetAPI;
 import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
-import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
-import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Misc.Token;
 
-import data.campaign.HSITC1Items.HSITC1Generator;
-import data.campaign.HSITC1Items.HSITC1Intel;
-import data.kit.HSII18nUtil;
-import data.kit.HSIIds;
-import data.scripts.HSIGenerator.HSIIPManager;
+import org.ajimu.HaloDynamics.campaign.HSITC1Items.HSITC1Generator;
+import org.ajimu.HaloDynamics.campaign.HSITC1Items.HSITC1Intel;
+import org.ajimu.HaloDynamics.kit.HSII18nUtil;
+import org.ajimu.HaloDynamics.kit.HSIIds;
+import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIIPManager;
 
 public class HSITC1Orders extends BaseCommandPlugin {
     public static final String HSI_KNIGHT_SP = "$HSI_Knight_SP";

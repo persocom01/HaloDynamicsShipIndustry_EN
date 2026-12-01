@@ -1,7 +1,7 @@
 {
 	"id":"HWI_Phenomenon",
 	"specClass":"projectile",
-	"everyFrameEffect":"data.weapons.scripts.proj.HWIPhenomenonEffect",
+	"everyFrameEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIPhenomenonEffect",
 	"type":"MISSILE",
 	"size":"LARGE",
 	"turretSprite":"",
