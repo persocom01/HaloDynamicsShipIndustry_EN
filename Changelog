@@ -5,47 +5,47 @@ Ripple-class Destroyer Flagship
 A state-of-the-art destroyer serving as the flagship of a destroyer-frigate task force.
 
 Aircraft
-Warlock—Intelligence-Based Unmanned Combat Unit
+Sorcerer—Intelligence-Based Unmanned Combat Unit
 A military support drone capable of deploying several powerful support systems.
 
-Tactical System: Lightning Storm
+Tactical System: Thunder Storm
 
 Orpheus – Heavy Interceptor
 Heavy air-superiority and anti-ship fighter
 
-Celine – Fighter-Bomber
+Selene – Fighter-Bomber
 Inertial bomb bomber
 
 Calliope – Heavy Attack Aircraft
 Heavy rocket attack aircraft
 
 Modules
-Sentinel Turret Deployment System
-Sunblock Upgrade
-Barrier System
-Dead Eye System
+Sentry System
+Eclipse Protocol
+Bulwark System
+Deadeye System
 
 Vision – Modernization Upgrade
 To accommodate new missile armaments, the Vision (M) has had its subsystems redesigned, transforming it from a torpedo corvette into a missile-armed vessel. The addition and modification of these subsystems have occupied some of the space originally allocated for defensive systems, making the Vision (M) more vulnerable than the prototype.
-Removed built-in ship modules: Torpedo Strike Design
-Structure and armor reduced; energy capacity increased
+Removed built-in hullmods: Torpedo Scheme
+Structure and armor reduced; flux capacity increased
 Tactical System: Missile Factory
 
 Changes
-Aura System
-Aura Ratio: 80%/75%/65%/60% → 100%/66%/47%/38%
+Halo System
+Flux Ratio: 80%/75%/65%/60% → 100%/66%/47%/38%
 Regeneration Time: 18/14/10/18
 
 Elite Blueprint Pool
 Appearance Frequency in Auto-Generated Fleets: 1.0 → 0.3
 
-Changfeng
-Aura Capacity: 2000 → 1800
-New Ship Modules: Dream Bubble, Precision Machinery
+Longwind
+Flux Capacity: 2000 → 1800
+New Hullmods: Mirage, Precision Machinery
 
-Cloud Smoke
-Tactical System: Space Wind -> Illusion
-Aura Capacity: 2250 -> 2000
+Mist
+Tactical System: Space Storm -> Phantom
+Flux Capacity: 2250 -> 2000
 Fitting Slots: 60 -> 65
 Deployment Slots: 8 -> 7
 
@@ -58,43 +58,43 @@ Base Barrier Efficiency: 0.6
 Special System: Emergency Barrier
 Deployment Points: 32->22
 
-Kite
-Aura Capacity: 5000->4400
-Special System: Solidified Barrier -> Shield Charge
+Papercut
+Flux Capacity: 5000->4400
+Special System: Fortress Barrier -> Shield Charger
 Base Barrier Efficiency: 0.4
 
-Dawn
+Morningstar
 Deployment Points: 13->10
 
 Elegy
-Tactical System: Funeral -> Soul Bind
+Tactical System: Ruin -> Soulbind
 Moved to the Elite Blueprint Pool
 
 Planet
 Armor: 1000->900
-Energy Capacity: 7500->7000
-Special System: Solidified Barrier -> Shield Charge
+Flux Capacity: 7500->7000
+Special System: Fortress Barrier -> Shield Charger
 Base Barrier Efficiency: 0.3
 
 Promise
-Energy Capacity: 8800->8000
+Flux Capacity: 8800->8000
 
-Guardian III
+3G
 No longer has a toggle-type barrier
 Added special system
 
 Citadel
 Temporarily moved to a new blueprint pool. Awaiting further adjustments
 
-Tyrant
+Overlord
 Rarity 1.0 → 0.2, to match the design
 
-Floating World
+Ukiyo
 Base Barrier Efficiency: 0.6
 Peak Duration (Assault, Air): 840–1080
 Peak Duration (Heavy): 1200
 
-Floating Life
+Ephemeral
 Peak Duration: 900 → 1200
 Base Barrier Efficiency: 0.6
 Increased coverage of the Spacetime Operating System
@@ -104,13 +104,13 @@ Rework
 Fixed an issue where E.G.O. was not functioning correctly.
 Added a tooltip for E.G.O.
 
-Extended Shield
+Enhanced Barrier
 Now adds an additional 5-second regeneration cooldown.
 
-Hardened Shield
+Hardened Barrier
 Additional damage reduction increased to 20% for damage exceeding 400.
 
-Emergency Shield
+Emergency Barrier
 Cooldown: 1 second → 6 seconds
 
 Laminar Flow
@@ -119,14 +119,14 @@ Duration: 3 seconds → 4 seconds
 Cooldown: 6 seconds → 8 seconds
 
 Fixes
-Guardian Third Fleet patrols from other factions will no longer spawn when a space bridge is occupied.
+3rd Guards Fleet patrols from other factions will no longer spawn when a space bridge is occupied.
 Fixed an issue with sub-fleets checking transponders in hyperspace.
 
 Peace Mission
 Modified the rendering logic for the battle background.
 Updated the artwork.
 
-Chairman
+Director
 Updated the character artwork.
 
 1.7.0
@@ -164,9 +164,9 @@ Focus Lance
 ordnance points 25->30
 
 Mass Accelerator
-flux/damage 一 now 0.8
+flux/damage is now 0.8
 
-Starstream DEM
+Astesia DEM
 ammo 12->10
 
 Firework
@@ -332,147 +332,145 @@ Decorative weapons now have the SYSTEM tag to prevent accidental acquisition.
 Texture overhaul
 Numerical adjustments
 
-# Older entries not translated #
-
 1.5.0
-贴图重置
+Texture reset
 
-机制调整
-湍流护盾: 现在称为能量屏障.完全调整了展示形式和内部逻辑.修改了视觉效果.
+Mechanics changes
+Turbulent Shield: now called Energy Barrier. Completely reworked its presentation and internal logic. Changed the visual effects.
 
-Ships调整
-新增: 稻禾 ,稻禾Mk.2 ,征服者(HSI) ,雄鹰(HSI) ,极光(HSI) ,破甲(HSI) ,美杜莎(HSI) ,伯劳鸟(HSI) ,野狼(HSI) ,圣甲虫(HSI).
-Oath(T): 更名为Vision-class.
-黑桃: 更名为未明-class.
-其他Ships性能调整.
+Ship changes
+Added: Riceplant, Riceplant Mk.2, Conquest (HSI), Eagle (HSI), Aurora (HSI), Sunder (HSI), Medusa (HSI), Shrike (HSI), Wolf (HSI), Scarab (HSI).
+Oath (T): renamed to Vision-class.
+Spade: renamed to Twilight-class.
+Other ship performance adjustments.
 
-Weapons调整
-新增: 黄昏炮.
-部分性能调整.
+Weapon changes
+Added: Ragnarok Cannon.
+Some performance adjustments.
 
-船插调整
-势不可挡: 重做
-硬化护盾: 重做
-预测式护盾控制&反射式护盾控制: 移除
+Hullmod changes
+Unstoppable: reworked
+Hardened Shield: reworked
+Predictive Shield Control & Reflective Shield Control: removed
 
-系统调整
-超级护盾充能: 移除
-Laminar Flow: 新增Special ,代替超级护盾充能 ,持续期间屏障承受的伤害计算一次armor 减伤.此效果不会低于50%armor .将屏障恢复计时器调整到较低的水平.
-Emergency Barrier: 额外屏障数值降低 ,取消立刻开始恢复.
+System changes
+Super Shield Charger: removed
+Laminar Flow: added as a Special system, replacing Super Shield Charger. While active, damage taken by the barrier is reduced once by armor. This effect will not drop below 50% armor. The barrier recovery timer is set to a lower value.
+Emergency Barrier: reduced the extra barrier value and no longer begins recovering immediately.
 
-任务
-新增绝望骑士任务.
+Missions
+Added the Desperate Knight mission.
 
 1.5.1
-修复了小帮手导致的问题
+Fixed an issue caused by Small Wingman
 
 1.5.2
 
 1.5.3
-Duality所用的防空导弹更新了制导方法以大幅提高命中率.
-小帮手现在会尽量指向目标.
-修复了 Butterfly-class 部分文本效果未生效的问题.
-调整了 光环系统 Weapons工业升级 柔性机库 船插的说明.现在可以通过按下L-alt键以展开详细的说明.
-调整了 生涯中向安全信息部干员提供稀有物品时的流程.现在会额外说明提交物品对推动进度条的影响.
-修复了数个船插opad错误的问题.
-更新了 理事长 的头像.
-Moonwind-class 山雨-class 贴图更新.
-破甲(HSI)级 不正确的小型导弹炮塔被替换为挂载点.
+The anti-air missiles used by Duality have a new guidance method, greatly increasing their hit rate.
+Small Wingman will now try to point at its target.
+Fixed an issue where some text effects of the Butterfly-class did not take effect.
+Adjusted the descriptions of the Halo System, Weapons Industry Upgrade Kit and Flexible Hangar hullmods. Detailed descriptions can now be expanded by pressing the left Alt key.
+Adjusted the process for giving rare items to Security and Intelligence Department agents during the career. It now additionally explains how submitted items affect the progress bar.
+Fixed several hullmod opad errors.
+Updated the Director's portrait.
+Updated the textures of the Moonwind-class and Monsoon-class.
+The incorrect small missile turrets on the Sunder (HSI) have been replaced with mounts.
 
 1.5.4
 Focus Lance
-爆发dps 2300->1500
-单轮伤害3066->3144
-持续dps 383->383
-总开火间隔 8->8.2
-幅伤比 1.08->1.1
-调整了爆发模式
+burst DPS 2300->1500
+damage per cycle 3066->3144
+sustained DPS 383->383
+total firing interval 8->8.2
+flux/damage 1.08->1.1
+Adjusted burst mode
 
 Moonwind
-柔性机库船插: 
-后备整备速度上限减半
-部署后10秒不进行任何后备部署和后备整备速度补充 ,以双倍速度恢复后备整备速度（即每甲板每秒恢复10%上限）
+Flexible Hangar hullmod:
+reserve refit speed cap halved
+for 10 seconds after deployment, no reserve deployment or reserve refit speed replenishment occurs; reserve refit speed then recovers at double speed (i.e. 10% of the cap per deck per second)
 
 1.5.5
-修复备件生产不正确计算buff导致战斗战备消耗为0的问题.
-修复生产界面闪退的问题.
-和1.5.4兼容.
+Fixed an issue where Spare Part Production miscalculated a buff, causing combat CR consumption to be 0.
+Fixed a crash in the production screen.
+Compatible with 1.5.4.
 fix
-修复rules变量错误的问题.
+Fixed an issue with an incorrect rules variable.
 
 1.5.6
-更新大部分船图.
-野狼(HSI) 移除 ,替换为 Mallet-class
-圣甲虫(HSI) 替换为 长风-class
-美杜莎(HSI) 替换为 Coldrain-class
-破甲(HSI) 替换为 Peregrine-class
-未明-class Tactical Systems 闪现->战术折跃
-Papercut-class Tactical Systems 代码更换
+Updated most ship sprites.
+Wolf (HSI) removed, replaced with Mallet-class
+Scarab (HSI) replaced with Longwind-class
+Medusa (HSI) replaced with Coldrain-class
+Sunder (HSI) replaced with Peregrine-class
+Twilight-class Tactical System: Blink->Phase Teleporter
+Papercut-class Tactical System: code replaced
 
 Butterfly-class
-修复了数个EGO系统与描述不符的问题
+Fixed several issues where EGO systems did not match their descriptions
 
 Citadel-class
-现在不再将部署的模块以撤退方式移除
-现在部署的模块会正确面向附近的目标
+Deployed modules are no longer removed by retreating
+Deployed modules now correctly face nearby targets
 
 Elegy-class
-被动效果不再锁定战机
+The passive effect no longer locks onto fighters
 
-其他文本更新.
+Other text updates.
 
 fix
-修复一个备件生产导致的问题.
+Fixed an issue caused by Spare Part Production.
 
 fix2
-修复了可能导致战斗Ships幅能条/结构条归0导致无敌的问题.
+Fixed an issue that could reset a ship's flux/hull bar to 0 in battle, making it invincible.
 
 fix3
-修复了海拉甲提供的计算甲被复数次计算的问题.
+Fixed an issue where the calculated armor provided by Hela armor was counted multiple times.
 
 1.4.0
-全面重置
+Complete reset
 
 1.4.1
-删除了一部分不使用的素材
-测试Weapons现在不可使用
+Removed some unused assets
+Test weapons can no longer be used
 
 1.4.2
-使用了Scythe提供的li解装配
-修复了一个在军官为空时出错的问题
-修复了充能为0时超级充能不能正确取消的问题
-修复了护盾为0时错误地忽略了计算受击的问题
-修复了护盾恢复时可能因为立刻受到攻击而错误保持在恢复状态的问题
+Used the refit disassembly provided by Scythe
+Fixed an error that occurred when there was no officer
+Fixed an issue where Super Charge could not be cancelled correctly when charge was 0
+Fixed an issue where hit calculation was wrongly skipped when the shield was at 0
+Fixed an issue where a recovering shield could wrongly remain in the recovering state if it was attacked immediately
 
 1.4.3
-修复了船插物品导致错误的问题
-修复了涡轮不正确计算射速提升和过度受升级的影响
-Mass Accelerator现在会在非自动开火时依据最近的目标选择弹药
-修复了酒馆事件导致错误的问题
+Fixed an error caused by hullmod items
+Fixed the Turbo Cannons not calculating rate-of-fire bonuses correctly and being overly affected by upgrades
+Mass Accelerator now selects ammo based on the nearest target when not auto-firing
+Fixed an error caused by the bar event
 
-未明
-Special: 亚空行者->Emergency Barrier
+Twilight
+Special: Subspace Walker->Emergency Barrier
 
-超级护盾充能
-容量: 2.5倍护盾容量->2倍护盾容量
+Super Shield Charger
+Capacity: 2.5x shield capacity->2x shield capacity
 
-星极/Starstream
-增加了升级文本
+Astesia
+Added upgrade text
 
-以上为忘改了
+The above were changes I forgot to make earlier.
 
-感谢大莉老师的试玩
+Thanks to Teacher Dali for playtesting.
 
 1.4.4
-修复了Moonwind ai在战斗最开始崩溃的问题
-fix-修复使用了未更新的settings导致出现加载问题
+Fixed a Moonwind AI crash at the very start of battle
+fix - Fixed a loading issue caused by using outdated settings
 
 1.4.5
-酒馆事件现在不再随机触发 ,而是满足条件后自动出现在玩家拜访的非隐藏星球的酒馆中.
-Arena Store现在会展示购买物品的单价.
-为加密网络增加了引导 ,现在会提示提交物品的位置.
+Bar events are no longer triggered randomly. Instead, once their conditions are met, they appear automatically in the bar on a non-hidden planet the player visits.
+The Arena Store now shows the unit price of items being purchased.
+Added a guide for the HiNet encrypted network. It now indicates where to submit items.
 
 1.4.5-fix2
-尝试修复装配界面发生的随机闪退.
-尝试修复人理之锤制导导致的随机闪退.
-修复Moonwind全空甲板时产生的船插介绍闪退.
+Attempted to fix random crashes in the refit screen.
+Attempted to fix random crashes caused by Hammer of Humanity guidance.
+Fixed a crash in the hullmod description when all of Moonwind's decks are empty.

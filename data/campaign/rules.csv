@@ -785,7 +785,7 @@ HSITC2VisitSearchTheHouseInBedroom,DialogOptionSelected,$option == HSI_TC2_STH_B
 
 Once again, the house extends an invitation: Professor Tarada has no children, and you will become his heir.
 
-The room——if it even is a room rather than part of the hallway————melts away before your eyes. In its place, another bedroom appears.",HSI_TC2_STH_Bedroom_Call:"Yes, you should stay here.",
+The room——if it even is a room rather than part of the hallway——melts away before your eyes. In its place, another bedroom appears.",HSI_TC2_STH_Bedroom_Call:"Yes, you should stay here.",
 HSITC2VisitSearchTheHouseInBedroomAwareness,HSITC2VisitSTHBedroom,$awareness,,,HSI_TC2_STH_Bedroom_Call_SP:Reject it.,
 HSITC2VisitSearchTheHouseInBedroomCall1,DialogOptionSelected,$option == HSI_TC2_STH_Bedroom_Call,$player.HSIHistorianBless--,"You obey the call. Perhaps this is the life you want, better than... than what?
 

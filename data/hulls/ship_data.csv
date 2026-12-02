@@ -52,7 +52,7 @@ Peregrine,HSI_Sunder,Destroyer,Halo Dynamics Ship Industry,highenergyfocus,10,40
 Coldrain,HSI_Medusa,Destroyer,Halo Dynamics Ship Industry,displacer,12,3000,400,4600,,380,115,,100,90,60,40,100,300,PHASE,HSI_EmergencyBarrier,,,,0.02,0.03,35,50,50,40,2,20,9,60000,5,20,300,0.25,12,12,,"HSI_bp,no_autofit",,0.4,2,3,HSI_TravelJump,
 Strix,HSI_Shrike,Light Destroyer,Halo Dynamics Ship Industry,plasmajets,9,2800,400,4400,,380,100,,100,100,80,35,80,250,PHASE,HSI_EmergencyBarrier,,,,0.02,0.03,20,40,40,60,2,30,10,20000,5,15,300,0.25,8,8,,"HSI_bp,no_autofit",,0.8,2,3,HSI_TravelJump,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-Ripples,HSI_Lianyi,Destroyer Leader,Halo Dynamics Ship Industry,HSI_UnstableTimeFlow,16,4000,650,6000,,450,100,,90,100,75,55,90,500,PHASE,HSI_TSControl,,0.6,,0.05,0.03,35,60,80,60,2,60,10,220000,5,12,420,0.25,24,24,COMBAT,"HSI_Elite_bp,no_autofit",,0.8,2,3,HSI_TravelJump,
+Ripple,HSI_Lianyi,Destroyer Leader,Halo Dynamics Ship Industry,HSI_UnstableTimeFlow,16,4000,650,6000,,450,100,,90,100,75,55,90,500,PHASE,HSI_TSControl,,0.6,,0.05,0.03,35,60,80,60,2,60,10,220000,5,12,420,0.25,24,24,COMBAT,"HSI_Elite_bp,no_autofit",,0.8,2,3,HSI_TravelJump,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 #Frigate#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Mist,HSI_YunYan,Heavy Frigate,Halo Dynamics Ship Industry,HSI_Phantom,6,3000,500,2000,,200,65,,105,120,100,60,90,150,PHASE,HSI_LuminarFlow,,,,0.02,0.03,20,40,40,25,1,15,10,11000,10,20,180,0.25,7,7,,"HSI_bp,no_autofit",,0.7,1,2,,
