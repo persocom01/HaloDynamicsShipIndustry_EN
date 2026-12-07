@@ -663,14 +663,18 @@ $hasMarket
 $player.transponderOn
 !$faction.isHostile
 !$global.HSITC2FailedArriveOnTime
-!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"Kazeron对你们的到来非常热情——绝非一般人想要的那种热情。你明显感到许多在暗处审视你的眼神，或许你的履历已经摆上了某个安全部门官员的案头。对于你船上这位声名不显的""高级专员""，英仙座联盟显然希望从任何他们能获取的情报中揣测她来访的目的。",,
+!$global.HSITC2Finished
+!$global.HSITC2ArrivalStarted","HSIAddDelayedFire HSI_TC2_3_1 2
+$global.HSITC2ArrivalStarted = true","Kazeron对你们的到来非常热情——绝非一般人想要的那种热情。你明显感到许多在暗处审视你的眼神，或许你的履历已经摆上了某个安全部门官员的案头。对于你船上这位声名不显的""高级专员""，英仙座联盟显然希望从任何他们能获取的情报中揣测她来访的目的。",,
 HSI_TC2_OnArrival_Hostile,MarketPostOpen,"$market.id == kazeron
 $faction.id == persean
 $hasMarket
 $player.transponderOn
 $faction.isHostile
 !$global.HSITC2FailedArriveOnTime
-!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"你和英仙座联盟结怨已久，原则上他们不会接受你的入港申请。
+!$global.HSITC2Finished
+!$global.HSITC2ArrivalStarted","HSIAddDelayedFire HSI_TC2_3_1 2
+$global.HSITC2ArrivalStarted = true","你和英仙座联盟结怨已久，原则上他们不会接受你的入港申请。
 
 但是这次例外。因为英仙座联盟的原则本人也不得不批准你船上这位""高级专员""的""私人拜访""。",,
 HSI_TC2_OnArrival_TransponderOff,MarketPostOpen,"$market.id == kazeron
@@ -678,7 +682,9 @@ $faction.id == persean
 $hasMarket
 !$player.transponderOn
 !$global.HSITC2FailedArriveOnTime
-!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"港务局没有怀疑你那""应答器故障""的说辞。理事长对此不置可否。
+!$global.HSITC2Finished
+!$global.HSITC2ArrivalStarted","HSIAddDelayedFire HSI_TC2_3_1 2
+$global.HSITC2ArrivalStarted = true","港务局没有怀疑你那""应答器故障""的说辞。理事长对此不置可否。
 
 ""英仙座是个自由的地方。""",,
 HSI_TC2_3_1,DialogOptionSelected,$option == HSI_TC2_3_1,"FireAll HSITC2OnArrivalChoice

@@ -663,14 +663,18 @@ $hasMarket
 $player.transponderOn
 !$faction.isHostile
 !$global.HSITC2FailedArriveOnTime
-!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"Kazeron welcomes your arrival with considerable enthusiasm——though certainly not the kind most people would want. You can clearly feel numerous eyes watching you from the shadows. Perhaps your service record has already landed on the desk of some security official. As for the unassuming ""high commissioner"" traveling aboard your ship, the Persean League is evidently determined to glean whatever information it can to piece together the purpose of her visit.",,
+!$global.HSITC2Finished
+!$global.HSITC2ArrivalStarted","HSIAddDelayedFire HSI_TC2_3_1 2
+$global.HSITC2ArrivalStarted = true","Kazeron welcomes your arrival with considerable enthusiasm——though certainly not the kind most people would want. You can clearly feel numerous eyes watching you from the shadows. Perhaps your service record has already landed on the desk of some security official. As for the unassuming ""high commissioner"" traveling aboard your ship, the Persean League is evidently determined to glean whatever information it can to piece together the purpose of her visit.",,
 HSI_TC2_OnArrival_Hostile,MarketPostOpen,"$market.id == kazeron
 $faction.id == persean
 $hasMarket
 $player.transponderOn
 $faction.isHostile
 !$global.HSITC2FailedArriveOnTime
-!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"You have long been at odds with the Persean League, and under normal circumstances, they would never approve your request for docking clearance.
+!$global.HSITC2Finished
+!$global.HSITC2ArrivalStarted","HSIAddDelayedFire HSI_TC2_3_1 2
+$global.HSITC2ArrivalStarted = true","You have long been at odds with the Persean League, and under normal circumstances, they would never approve your request for docking clearance.
 
 But this is an exception. Because of the League's own principles, they have no choice but to approve the ""private visit"" of the ""high commissioner"" aboard your ship.",,
 HSI_TC2_OnArrival_TransponderOff,MarketPostOpen,"$market.id == kazeron
@@ -678,7 +682,9 @@ $faction.id == persean
 $hasMarket
 !$player.transponderOn
 !$global.HSITC2FailedArriveOnTime
-!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"The port authority does not question your claim of a ""transponder malfunction."" The Director offers no comment.
+!$global.HSITC2Finished
+!$global.HSITC2ArrivalStarted","HSIAddDelayedFire HSI_TC2_3_1 2
+$global.HSITC2ArrivalStarted = true","The port authority does not question your claim of a ""transponder malfunction."" The Director offers no comment.
 
 ""Perseans are a freedom loving people.""",,
 HSI_TC2_3_1,DialogOptionSelected,$option == HSI_TC2_3_1,"FireAll HSITC2OnArrivalChoice
