@@ -146,7 +146,7 @@
         "HSI_ExpectedRealityTravelMission_NextStep": "Travel to Kazeron.",
         "HSI_ExpectedRealityTravelMission_NextStep2": "The matter on Kazeron appears to have been settled, but the Director still has other business to attend to there.",
         "HSI_ExpectedRealityTravelMission_NextStep3": "Although the Director bears you no ill will, she nonetheless has her reasons for needing to go to Kazeron.",
-        "HSI_ExpectedReality_PerseanCrisis_End":"It seems the Director considered this a trivial matter——she didn't even thnk to ask what you wanted in return.",
+        "HSI_ExpectedReality_PerseanCrisis_End":"It seems the Director considered this a trivial matter——she didn't even think to ask what you wanted in return.",
 
 
 		"HSI_TTMission_Name": "Peace Mission",
@@ -292,7 +292,7 @@
 		"HSITurbulanceShieldV2RowDesc7":"#Regen cost: Amount of soft flux generated as the barrier regenerates",
 		"HSITurbulanceDetailedDescTitle":"Energy Barrier Mechanics Explained",
 		"HSITurbulanceDetailedDesc":"Energy barriers absorb all non-fragmentation damage at full value, while fragmentation damage is reduced to one-fourth.\nFor each point of damage sustained by the ship while the barrier is active, a base value is first determined through calculations involving barrier strength, the ship's damage reduction, certain systems, and other special damage reduction mechanics.\nBased on this base value, the effects of relevant hullmods and barrier armor are then applied. In barrier armor calculations, the armor penetration of damage is unaffected by barrier efficiency or damage reduction.",
-		"HSITurbulanceDetailedDescOld":"Energy barriers absorb all non-fragmentation damage at full value, while fragmentation damage is reduced to one-fourth.\nFor each point of damage sustained by the ship while the barrier is active, a base value is first determined through calculations involving barrier strength, half the ship's damage reduction, certain systems, and other special damage reduction mechanics.\nBased on this base value, the effects of relevant hullmods and interrupting regneration are then applied.",
+		"HSITurbulanceDetailedDescOld":"Energy barriers absorb all non-fragmentation damage at full value, while fragmentation damage is reduced to one-fourth.\nFor each point of damage sustained by the ship while the barrier is active, a base value is first determined through calculations involving barrier strength, half the ship's damage reduction, certain systems, and other special damage reduction mechanics.\nBased on this base value, the effects of relevant hullmods and interrupting regeneration are then applied.",
 
 		"HSIShieldModIncompatible":"Barrier upgrade limit reached",
 		"HSIWeaponModIncompatible":"Weapon Industry upgrade limit reached",
@@ -403,9 +403,9 @@
 		"HSIUpgrades":"Upgradable Weapons",
 		"HSIUpgradesEffect":"Upgrade",
 		"HSIUpgradesHWI_Counter":"Gravitational disruption on explosion",
-		"HSIUpgradesHWI_TurbocannonL":"Maintains a minimum 50% charge, and raises the chargr cap by 4",
-		"HSIUpgradesHWI_TurbocannonM":"Maintains a minimum 50% charge, and raises the chargr cap by 4",
-		"HSIUpgradesHWI_TurbocannonS":"Maintains a minimum 50% charge, and raises the chargr cap by 4",
+		"HSIUpgradesHWI_TurbocannonL":"Maintains a minimum 50% charge, and raises the charge cap by 4",
+		"HSIUpgradesHWI_TurbocannonM":"Maintains a minimum 50% charge, and raises the charge cap by 4",
+		"HSIUpgradesHWI_TurbocannonS":"Maintains a minimum 50% charge, and raises the charge cap by 4",
 		"HSIUpgradesHWI_Stella":"Enable ammo regeneration, but reduces damage by 50% ",
 		"HSIUpgradesHWI_Astesia":"Enable ammo regeneration, but reduces damage by 33% ",
 		"HSIUpgradesHWI_mjolnir":"Enable ammo regeneration, but reduces damage by 33% ",

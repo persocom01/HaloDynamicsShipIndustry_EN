@@ -5,8 +5,8 @@
     "modVersion":
     {
         "major":1,
-        "minor":7,
-        "patch":0e3
+        "minor":8,
+        "patch":0a
     },
     "directDownloadURL": "https://github.com/persocom01/HaloDynamicsShipIndustry_EN/releases/latest/download/HaloDynamicsShipIndustry_EN.zip",
     "changelogURL": "https://raw.githubusercontent.com/persocom01/HaloDynamicsShipIndustry_EN/refs/heads/master/Changelog"

@@ -94,7 +94,7 @@ HSITraitor1_1,DialogOptionSelected,"$option == HSITraitorTryToDeal1
 !$faction.HSIFLLostToPlayer",,"""What do you mean by not wanting things to get ugly, Captain $playerName? Attacking Halo Dynamics assets is no small offense, especially for a collaborator to whom we have given benefits.""","HSITraitorTryToDeal2:""Perhaps I can bring even more profit.""",
 HSITraitor1_2,DialogOptionSelected,"$option == HSITraitorTryToDeal1
 $faction.HSIFLLostToPlayer",,"""What do you mean by not wanting things to get ugly, Captain $playerName? Attacking Halo Dynamics assets is no small offense, especially for a collaborator to whom we have given benefits, not to mention the sinking of a dreadnought.""","HSITraitorTryToDeal2:""Perhaps I can bring even more profit.""",
-HSITraitor2,DialogOptionSelected,$option == HSITraitorTryToDeal2,FireAll HSITraitorDealTurnOffOptions,"You almost think you hear a laugh, but it might be your imagination.""How much profit?""","HSITraitorDeal1:""1,000,000 credits.""
+HSITraitor2,DialogOptionSelected,$option == HSITraitorTryToDeal2,FireAll HSITraitorDealTurnOffOptions,"You almost think you hear a laugh, but it might be your imagination. ""How much profit?""","HSITraitorDeal1:""1,000,000 credits.""
 HSITraitorDeal2:""5,000,000 credits.""
 HSITraitorDeal3:""10,000,000 credits.""
 cutCommLink:Leave",
@@ -198,7 +198,7 @@ $faction.id == HSI",,"""Hello. Security Department Field Operator, how may I be 
 HSI_startTurnInDenied,PopulateOptions,"$isPerson
 HSIPersonIdentityCheck PersonIsHPSIDOperator
 $faction.HSIisTraitor
-$faction.id == HSI",FireAll PopulateOptions,"""No one trusts someone who has stabbed them in the back, $PlayerSirOrMadam。""",,
+$faction.id == HSI",FireAll PopulateOptions,"""No one trusts someone who has stabbed them in the back, $PlayerSirOrMadam.""",,
 HSI_aiCores_disableTurnInOption,DisableTurnInCoresOptionIfNeeded,"$isPerson
 AICores personCanAcceptCores
 $faction.id == HSI score:1000","SetTooltip aiCores_startTurnIn ""Look for a Halo Dynamics Security and Intelligence Department Field Operator""
@@ -213,12 +213,12 @@ HSI_ships_turnInOptionSelected,DialogOptionSelected,$option == HSI_specialShip_s
 HSI_specialShip_startTurnInBreak:Change the subject",
 HSI_ships_turnInOptionSelectedContinue,DialogOptionSelected,$option == HSI_specialShip_startTurnInContinue,HPSIDTurnIn SPECIAL_SHIP selectRareship,,,
 HSI_ships_turnInOptionSelectedBreak,DialogOptionSelected,$option == HSI_specialShip_startTurnInBreak,FireAll PopulateOptions,,,
-HSI_ships_turnInResponse,HSITurnedInRareShip,,FireAll PopulateOptions,"Operator $personLastName looks up the status of the ship on a Tripad. ""Well done. You won't regret this.""",,
+HSI_ships_turnInResponse,HSITurnedInRareShip,,FireAll PopulateOptions,"Operator $personLastName looks up the status of the ship on a TriPad. ""Well done. You won't regret this.""",,
 HSI_surveydata_turnInOptionSelectedContinue,DialogOptionSelected,$option == HSI_surveyData_startTurnInContinue,HPSIDTurnIn SURVEY_DATA selectSurveyData,,,
 HSI_surveydata_turnInOptionSelectedBreak,DialogOptionSelected,$option == HSI_surveyData_startTurnInBreak,FireAll PopulateOptions,,,
 HSI_surveydata_turnInOptionSelected,DialogOptionSelected,$option == HSI_surveyData_startTurnIn,,"Exploration data is converted into $global.HPSID_TurnInSD progress points according to level, while also affecting relationships.","HSI_surveyData_startTurnInContinue:Proceed
 HSI_surveyData_startTurnInBreak:Change the subject",
-HSI_surveydata_turnInResponse,HSISurveyDataTurnedIn,,FireAll PopulateOptions,"Operator $personLastName taps a Tripad a few times. ""Well done. Halo Dynamics thanks you for your exploration.""",,
+HSI_surveydata_turnInResponse,HSISurveyDataTurnedIn,,FireAll PopulateOptions,"Operator $personLastName taps a TriPad a few times. ""Well done. Halo Dynamics thanks you for your exploration.""",,
 #END HPSID,,,,,,
 ,,,,,,
 # HSIContractForge,,,,,,
@@ -266,7 +266,7 @@ You get the sense that the other party struggles with communication, and your op
 The planet offers few viable landing spots, so you touch down near a chain of islands. Before long, you spot the communicator resting on a rock, and the 'person' using it.","HSI_Skye_4:""There's no need to review the recordings. It's real.""",
 HSI_Skye_5,DialogOptionSelected,$option == HSI_Skye_4,,"""Ah, it's a sky person."" The other party swishes the tail behind her back, ""Theeey have come downshh.""
 
-The other party latches onto the team and begans bombarding them with questions about how things are up in the ""sky"". Once the barrage of questions subsides and you have a moment to gather your thoughts, you finally ask the question that had been on your mind from the start: ""Who are you?""
+The other party latches onto the team and begins bombarding them with questions about how things are up in the ""sky"". Once the barrage of questions subsides and you have a moment to gather your thoughts, you finally ask the question that had been on your mind from the start: ""Who are you?""
 
 ""Hmm? Yeshh, and also...""
 
@@ -317,7 +317,7 @@ $isPerson","$contact_printedFirstReturnGreeting = true 0
 ShowPersonVisual
 ","""Are you here to register?""","HSI_SS_Ask:""What for?""
 cutCommLink:Leave",
-HSI_Stalker_Ask,DialogOptionSelected,$option == HSI_SS_Ask,,"There was a brief silence from the other party. ""The Stalkers. We're looking for mercenaries. We pay you you for work you've done, and we also offer access to goods you won't find on the open market, that's it. As long as you don't turn on us, the rest is entirely your call.""","HSI_SS_Join:""I'm in.""
+HSI_Stalker_Ask,DialogOptionSelected,$option == HSI_SS_Ask,,"There was a brief silence from the other party. ""The Stalkers. We're looking for mercenaries. We pay you for work you've done, and we also offer access to goods you won't find on the open market, that's it. As long as you don't turn on us, the rest is entirely your call.""","HSI_SS_Join:""I'm in.""
 defaultLeave:Not interested",
 HSI_Stalker_Join,DialogOptionSelected,$option == HSI_SS_Join,"$global.HSISS_Start = true
 $global.HSI_Traitor_Base = true","""Welcome aboard, stalker. I'll log your info into the system. Next time you stop by, there might be some new inventory.""",defaultLeave:Leave,
@@ -341,11 +341,11 @@ HSI_DRT_Leave,HSIDirectorRandomTalk,,,,HSI_DRT_Leave:Have a casual chat,
 HSI_DRT_End,DialogOptionSelected,$option == HSI_DRT_Leave,FireAll PopulateOptions,"You chatted with the Director about your recent experiences, but she doesn't seem very interested.",,
 HSI_DRT_Zig_0,HSIDirectorRandomTalk,"$entity.hasZiggurat
 !$global.HSI_DRT_Zig_Finished",,,HSI_DRT_Zig_Start:Bring up the Ziggurat,
-HSI_DRT_Zig_1,DialogOptionSelected,$option == HSI_DRT_Zig_Start,,You pull up the Ziggurat's data on your Tripad hand it to the Director,"HSI_DRT_Zig_1:""I got it from the Alpha Site.""",
+HSI_DRT_Zig_1,DialogOptionSelected,$option == HSI_DRT_Zig_Start,,You pull up the Ziggurat's data on your TriPad hand it to the Director,"HSI_DRT_Zig_1:""I got it from the Alpha Site.""",
 HSI_DRT_Zig_2,DialogOptionSelected,$option == HSI_DRT_Zig_1,,"The Director glances over the ship's data, before flipping through your research reports. A while later, she suddenly looks up and stares at you.
 
 You feel like she's trying to see something in you.","HSI_DRT_Zig_2:""Why are you suddenly staring at me?""",
-HSI_DRT_Zig_3,DialogOptionSelected,$option == HSI_DRT_Zig_2,,"""I was just thinking about how remarkably inconsistent technology in the Persean Sector can be, and how lucky you are, Captain $playerName。""
+HSI_DRT_Zig_3,DialogOptionSelected,$option == HSI_DRT_Zig_2,,"""I was just thinking about how remarkably inconsistent technology in the Persean Sector can be, and how lucky you are, Captain $playerName.""
 
 Just as you begin to feel confused, the Director slides the TriPad back to you. ""Tell me, what was the conclusion reached by Galatia Academy?""","HSI_DRT_Zig_3:""Someone tried explaining a long list of technical terms to me, but the provost wasn't particularly keen on letting me hear it.""",
 HSI_DRT_Zig_4_Betrayed,DialogOptionSelected,"$option == HSI_DRT_Zig_3
@@ -381,7 +381,7 @@ You recall that fleeting melody. What must it have felt like for the AI core?",,
 HSI_DRT_Zig_O0_2,DialogOptionSelected,$option == HSI_DRT_Zig_O2,"$AskZigO2 = true 0
 FireAll HSIDRTZigOther","""Yes and no."" The Director gives you a meaningful look, ""The method employed by Tri-Tachyon was extremely unreasonable. I don't believe your crew has the ability to properly control its effects.""
 
-""For the sake of the sector's stability and security, I''m afraid we cannot help you repair it. I'm very sorry, Captain $playerName。""",,
+""For the sake of the sector's stability and security, I'm afraid we cannot help you repair it. I'm very sorry, Captain $playerName.""",,
 HSI_DRT_Zig_End,DialogOptionSelected,$option == HSI_DRT_Zig_Leave,"FireAll HSIDirectorRandomTalk
 $global.HSI_DRT_Zig_Finished = true",,,
 #END HSI_RandomTalk,,,,,,
@@ -395,14 +395,14 @@ HSI_TC0Start,AddBarEvents,"!$global.HSITC0Started
 !$global.HSITC0Finished
 !$market.isHidden
 RepIsAtWorst HSI COOPERATIVE","AddBarEvent HSI_TC0_BarEvent ""A young girl sat in a corner, looking out of place in a bar. No one seemed to notice her."" ""In the crowded bar, for some reason, a quiet corner abruptly appeared."" 255,140,200,255",,,
-HSI_TC0Event1,DialogOptionSelected,$option == HSI_TC0_BarEvent,"AddText ""Your approach manages to divert her gaze from her Tripad. \""How do you do, Captain $playerName. It seems like you've finally noticed me.\"""" 255,140,200,255
+HSI_TC0Event1,DialogOptionSelected,$option == HSI_TC0_BarEvent,"AddText ""Your approach manages to divert her gaze from her TriPad. \""How do you do, Captain $playerName. It seems like you've finally noticed me.\"""" 255,140,200,255
 HSISetPerson TheCommissioner
 ShowPersonVisual
 $global.HSITC0Started = true",,"HSI_TC0_1_1:Say nothing
 HSI_TC0_1_2:""It's hard to imagine a lady as dazzling as yourself being ignored.""",
 HSI_TC0Event2_1,DialogOptionSelected,$option == HSI_TC0_1_1,"AddText ""\""Have a seat, Captain $playerName. There's no need for reservations.\"""" 255,140,200,255",,HSI_TC0_2:Sit,
 HSI_TC0Event2_2,DialogOptionSelected,$option == HSI_TC0_1_2,"AddText ""\""I didn't expect you to be such a sweet talker.\"" You seem to see her smile, but it is gone as soon as it appeared. \""Have a seat, Captain $playerName, there's no need to be so... I believe you'd dislike formality.\"""" 255,140,200,255",,HSI_TC0_2:Sit,
-HSI_TC0Event3,DialogOptionSelected,$option == HSI_TC0_2,"AddText ""Her invitation seemed to have some kind of charm, and you ease into a seat opposite her. She taps her Tripad a few times. \""I looked for you purely out of curiosity. To be honest, you are very interesting.\"""" 255,140,200,255",,"HSI_TC0_3_1:""I don't find myself interesting.""
+HSI_TC0Event3,DialogOptionSelected,$option == HSI_TC0_2,"AddText ""Her invitation seemed to have some kind of charm, and you ease into a seat opposite her. She taps her TriPad a few times. \""I looked for you purely out of curiosity. To be honest, you are very interesting.\"""" 255,140,200,255",,"HSI_TC0_3_1:""I don't find myself interesting.""
 HSI_TC0_3_2:""Well... I am indeed very interesting.""",
 HSI_TC0Event4_1,DialogOptionSelected,$option == HSI_TC0_3_2,"AddText ""\""Then I could have praised you more. However, I'd still like a test of your abilities.\"" She pushes a chip towards you. \""This is a little greeting gift.\"" She pauses and pushes the glass of wine that was by her hand to you, \""I hope you are as strong as you are eloquent.\"""" 255,140,200,255",,"HSI_TC0_4_1:Take the chip
 HSI_TC0_4_2:""I don't think it really interests me.""",
@@ -411,7 +411,7 @@ HSI_TC0_4_2:""I don't think it really interests me.""",
 HSI_TC0Fight,DialogOptionSelected,$option == HSI_TC0_4_1,HSITCEventFight TC0,,,
 HSI_TC0Leave,DialogOptionSelected,$option == HSI_TC0_4_2,"AddText ""The other party said nothing more."" 255,140,200,255
 BarCMD returnFromEvent false",,,
-HSI_TC0End,DialogOptionSelected,$option == HSI_TC0_End,"AddText ""Your senses slip away for a moment, and when you snap out of it, the other person is gone. Your Tripad prompts you of a credit transfer, and an odd unread message. Strange..."" 255,140,200,255
+HSI_TC0End,DialogOptionSelected,$option == HSI_TC0_End,"AddText ""Your senses slip away for a moment, and when you snap out of it, the other person is gone. Your TriPad prompts you of a credit transfer, and an odd unread message. Strange..."" 255,140,200,255
 AdjustRepPerson HSI_TheCommisioner FRIENDLY 10
 $global.HSITC0Finished = true",,"backToBar:""Please come to the Space Bridge for a talk... What does this mean?""",
 #END 面向对象,,,,,,
@@ -432,7 +432,7 @@ HSI_TC1_3_1,DialogOptionSelected,$option == HSI_TC1_3_1,"AddText ""\""It's not a
 HSI_TC1_3_2:""I don't intend to take vague commissions.""",
 HSI_TC1_3_2,DialogOptionSelected,$option == HSI_TC1_3_2,"AddText ""The Director frowned slightly. \""You're not making this easy, Captain $playerName.\"" She points towards Intrustion outside the window, \""As we've spoken of before, certain phenomena can influence the human mind. You looked at it, yet remained unaffected, and you won't be affected by similar phenomena either. This isn't an aptitude everyone possesses.\"""" 255,140,200,255",,"HSI_TC1_4_1:""Tell me about your commission.""
 HSI_TC1_4_2:""I am not fond of riddles.""",
-HSI_TC1_4_1,DialogOptionSelected,$option == HSI_TC1_4_1,"AddText ""\""Recover a special entity. I don't know exactly what it looks like.\"" the Director says, \""I only know it's very weak——you should be capable enough to control it. I cannot spare the time, so I can only ask this of you. The coordinates will be sent to your Tripad. It does not seem to be able to move from its location.\"""" 255,140,200,255",,"HSI_TC1_5_1:""Okay, I'll make the trip for you.""",
+HSI_TC1_4_1,DialogOptionSelected,$option == HSI_TC1_4_1,"AddText ""\""Recover a special entity. I don't know exactly what it looks like.\"" the Director says, \""I only know it's very weak——you should be capable enough to control it. I cannot spare the time, so I can only ask this of you. The coordinates will be sent to your TriPad. It does not seem to be able to move from its location.\"""" 255,140,200,255",,"HSI_TC1_5_1:""Okay, I'll make the trip for you.""",
 HSI_TC1_4_2,DialogOptionSelected,$option == HSI_TC1_4_2,"AddText ""After a long pause, the Director finally said: \""I was being presumptuous. Please return, Captain $playerName.\"""" 255,140,200,255",,cutCommLink:Leave her office,
 HSI_TC1_5_1,DialogOptionSelected,$option == HSI_TC1_5_1,"AddText ""\""Thank you, Captain $playerName. However... as you have seen, most special existences highly sensitive and peculiar. Although presumptuous of me, I hope for your safety.\"" She takes out a small communicator: \""Should an unexpected situation occur, contact me immediately.\"""" 255,140,200,255
 HSITC1Orders ShowMap
@@ -479,12 +479,12 @@ HSI_TC1_13_1,DialogOptionSelected,$option == HSI_TC1_13_1,,"You repeatedly reass
 
 Only when you reminded her that someone still needed protecting did the knight finally lift her head. ""Name."" You hear her say.
 
-You hesitate, but cannot think of a way to resolve this. You hear a buzz from the communicator and, in that moment, decide to take a risk.","HSI_TC1_14_1:""$playerName。""",
+You hesitate, but cannot think of a way to resolve this. You hear a buzz from the communicator and, in that moment, decide to take a risk.","HSI_TC1_14_1:""$playerName.""",
 HSI_TC1_13_2,DialogOptionSelected,$option == HSI_TC1_13_2,,"You repeatedly reassure the knight that her actions were just. The blame lay not with her, but with the bishops——in contrast to her peers, she stood as a true knight.
 
 Only when you said she had been misled did the knight finally lift her head. ""Name."" You hear her say.
 
-You hesitate, but cannot think of a way to resolve this. You hear a buzz from the communicator and, in that moment, decide to take a risk.","HSI_TC1_14_2:""$playerName。""",
+You hesitate, but cannot think of a way to resolve this. You hear a buzz from the communicator and, in that moment, decide to take a risk.","HSI_TC1_14_2:""$playerName.""",
 HSI_TC1_14_1,DialogOptionSelected,$option == HSI_TC1_14_1,"AddText ""\""I will protect you.\"" the knight says to you."" 110,110,250,255
 HSITC1Orders GenKnight_SP
 AddText ""\""So... all's well that ends well?\"" The communicator that had been silent for a long time buzzed again, and you realized that you had never turned it off. You can only guess what kind of expression the Director was wearing while listening to your performance. You quickly switch it off."" 110,110,250,255
@@ -507,7 +507,7 @@ $faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
 $isPerson
 HSIPersonIdentityCheck PersonIsTheCommissioner",,,HSI_TC1_A_1:You vaguely recall this secretary wasn't the one who came to pick you up last time...,
-HSI_TC1_A_1,DialogOptionSelected,$option == HSI_TC1_A_1,,"""$playerName $PlayerSirOrMadam, kindly bring the recovered entity with you and follow me.""
+HSI_TC1_A_1,DialogOptionSelected,$option == HSI_TC1_A_1,,"""$PlayerSirOrMadam, kindly bring the recovered entity with you and follow me.""
 It takes a few seconds for you to realize the ""entity"" is the knight. You command the knight to follow you, then proceed to follow the secretary.",HSI_TC1_A_2:Look around...,
 HSI_TC1_A_2,DialogOptionSelected,$option == HSI_TC1_A_2,,"Even though it has been a while since your last visit, you still feel like you are taking a little too quiet a route today.
 
@@ -550,8 +550,8 @@ A search of the specific location revealed no relevant objects.
 The target was equipped with various sensors, and the actions prior to the target's disappearance were replicated according to the protocol of Experiment #2. The sensors were not transported along with the target to the specific location, and the sensors deployed aboard the ship and at the specific location detected no anomalies.
 ......",,
 HSI_TC2_1_4,DialogOptionSelected,$option == HSI_TC2_1_4,HSIAddDelayedFire HSI_TC2_1_5 1.5,"The final conclusion of this report seemed to signal the collapse of someone's scientific faith. You flip to the last page, turn the report back to the front, and push it back to the Director. ""It looks like some kind of paranormal phenomenon. You're not going to ask me to go, are you?""",,
-HSI_TC2_1_5,DialogOptionSelected,$option == HSI_TC2_1_5,HSIAddDelayedFire HSI_TC2_1_6 2,"The Director stirs her coffee, lost in thought, and does not immediately respond. After a few seconds, her gaze shifts away from the light brown swirl. ""I don't know, Captain $playerName. I've seen several cases that are similar, but upon comparison, there were always various differences. In the end, I ruled them all out."" She pushes the report back toward you, then makes a few gestures in the air above the table. Your Tripad chimes. ""I plan to go there myself and catch up with old friends while I'm at it. To avoid unnecessary diplomatic complications, I'll be traveling to the Persean League on a private visit, posing as a senior employee. This way, 'hiring' a renowned captain to escort me wouldn't be out of the ordinary.""",,
-HSI_TC2_1_6,DialogOptionSelected,$option == HSI_TC2_1_6,FireAll HSITC2StartChoice,"She taps your Tripad. ""Take a look, Captain $playerName."" You open the obviously encrypted file, and wait for the decryption process to decode it. After flipping through a few pages, you realize it's actually a contract covering the scope of work, compensation, with dozens of pages of employee regulations and confidentiality clauses, and so on.",,
+HSI_TC2_1_5,DialogOptionSelected,$option == HSI_TC2_1_5,HSIAddDelayedFire HSI_TC2_1_6 2,"The Director stirs her coffee, lost in thought, and does not immediately respond. After a few seconds, her gaze shifts away from the light brown swirl. ""I don't know, Captain $playerName. I've seen several cases that are similar, but upon comparison, there were always various differences. In the end, I ruled them all out."" She pushes the report back toward you, then makes a few gestures in the air above the table. Your TriPad chimes. ""I plan to go there myself and catch up with old friends while I'm at it. To avoid unnecessary diplomatic complications, I'll be traveling to the Persean League on a private visit, posing as a senior employee. This way, 'hiring' a renowned captain to escort me wouldn't be out of the ordinary.""",,
+HSI_TC2_1_6,DialogOptionSelected,$option == HSI_TC2_1_6,FireAll HSITC2StartChoice,"She taps your TriPad. ""Take a look, Captain $playerName."" You open the obviously encrypted file, and wait for the decryption process to decode it. After flipping through a few pages, you realize it's actually a contract covering the scope of work, compensation, with dozens of pages of employee regulations and confidentiality clauses, and so on.",,
 HSI_TC2_2_AskJobContent,HSITC2StartChoice,!$AskedJobContent,,,HSI_TC2_2_AskJobContent:Carefully read the job description,
 HSI_TC2_2_AskPayment,HSITC2StartChoice,!$AskedJobPayment,,,HSI_TC2_2_AskPayment:Carefully read the compensation details,
 HSI_TC2_2_AskContract,HSITC2StartChoice,!$AskedContract,,,HSI_TC2_2_Contract:Carefully read the employee handbook and confidentiality clauses,
@@ -576,14 +576,18 @@ $global.HSITC1AFinished
 $global.HSITC2Accepted
 !$global.HSITC2Failed
 !$global.HSITC2Finished
+!$global.HSITC2JourneyStarted
+!$global.HSITC2ArrivalStarted
 $isPerson
 HSIPersonIdentityCheck PersonIsTheCommissioner",,,"HSI_TC2_Journey_Start:""I'm ready. We can go now.""",
 HSI_TC2_Journey_Start,DialogOptionSelected,$option == HSI_TC2_Journey_Start,"HSIStoryCMD beginChap2Travel
-HSIStoryCMD removeDirectorFrom HSI_SpaceBridge_Market","The Director nods, ""Let's go, Captain $playerName.""","cutCommLink:Time to go
+HSIStoryCMD removeDirectorFrom HSI_SpaceBridge_Market
+$global.HSITC2JourneyStarted = true","The Director nods, ""Let's go, Captain $playerName.""","cutCommLink:Time to go
 HSI_TC2_Journey_Start_Extra_Scene:""I still have some preparations to make.""",
 HSI_TC2_Journey_Start_InPLBlockade,DialogOptionSelected,"$option == HSI_TC2_Journey_Start
 HSIStoryCMD isPLBlockadeOnGoing
-",HSIStoryCMD beginChap2Travel,"The Director nods. Just as she is about to leave with you, the secretary quietly says a few words to her. Their voice is too low for you to make out anything.
+","HSIStoryCMD beginChap2Travel
+$global.HSITC2JourneyStarted = true","The Director nods. Just as she is about to leave with you, the secretary quietly says a few words to her. Their voice is too low for you to make out anything.
 
 The Director gives you a brief look. Once the secretary finishes, she gestures for them to leave. ""Let's go, Captain $playerName.""","cutCommLink:Time to go
 HSI_TC2_Journey_Start_Extra_Scene:""I still have some preparations to make.""",
@@ -636,7 +640,7 @@ HSI_TC2_Journey_Start_Extra_2_WOD,DialogOptionSelected,$option == HSI_TC2_Journe
 She waves goodbye to you in the hallway, and a secretary escorts you back to the lobby.",,
 HSI_TC2_Journey_Start_Extra_2_WOD_1,DialogOptionSelected,$option == HSI_TC2_WOD_1,HSIAddDelayedFire HSI_TC2_WOD_2 4,"After picking up a few things and confirming through the operations panel that all paperwork was in order, you return to the ship shortly afterward.
 
-Thanks to the automated maintenance facilities at the berth, a luxury by the standards of most spacers, the crew's external maintenance work was greatly reduced, allowing them to focus on internal tasks such as replenishing ammunition, replacing parts, and maintaining equipment. By now, preparations for departure were complete.Most of the crew were either resting in their quarters or passing the time in the bar and recreation areas. As a result, you barely saw anyone after entering the airlock.",,
+Thanks to the automated maintenance facilities at the berth, a luxury by the standards of most spacers, the crew's external maintenance work was greatly reduced, allowing them to focus on internal tasks such as replenishing ammunition, replacing parts, and maintaining equipment. By now, preparations for departure were complete. Most of the crew were either resting in their quarters or passing the time in the bar and recreation areas. As a result, you barely saw anyone after entering the airlock.",,
 HSI_TC2_Journey_Start_Extra_2_WOD_2,DialogOptionSelected,$option == HSI_TC2_WOD_2,HSIAddDelayedFire HSI_TC2_WOD_3 4,"When you return to the bridge, you're surprised to find your senior officers engaged in a heated discussion. You set the things you are carrying aside. ""Operations chief, what is going on?""
 
 Your operations chief gives you a complex look, then gestures with his eyes toward the captain's chair.
@@ -649,7 +653,7 @@ Judging by the looks your senior officers are giving you, it doesn't seem like t
 Cecilia smiles mischievously. ""Don't worry. I only told them of how my dear captain often tells me stories of his adventures in the Persean Sector, about how you outsmarted all those factions, your heroic exploits, and..."" She pauses for effect. ""...how you were planning to take me on a tour of the Persean League.""","HSI_TC2_WOD_EXP_1:""When did I say any of that?!""",
 HSI_TC2_Journey_Start_Extra_2_WOD_EXP_1,DialogOptionSelected,$option == HSI_TC2_WOD_EXP_1,$global.HSITC2PersonName = Cecilia,"""You didn't."" She slips the notebook into your hands and taps it several times in a peculiar way.
 
-You open it. Many of the pages are locked, but the parts you can read contain your service record, including the... orignal versions of the stories she just told. There is no doubt this is the work of the intelligence department. You almost have to admire their dedication in gathering all this gossip alongside their official intelligence reports.
+You open it. Many of the pages are locked, but the parts you can read contain your service record, including the... original versions of the stories she just told. There is no doubt this is the work of the intelligence department. You almost have to admire their dedication in gathering all this gossip alongside their official intelligence reports.
 
 ""Still, everything I told them was true."" After you finish reading the notebook in despair, she cheerfully plucks it from your hands. ""I told them we were just friends, but they seemed even less convinced.""
 
@@ -692,7 +696,7 @@ HSIStoryCMD addDirectorTo kazeron","Officials from the local Halo Dynamics embas
 
 $global.HSITC2PersonName exchanges pleasantries with them one by one. You, meanwhile, play the role of an attendant: keeping your eyes downcast and your mind to yourself. After a brief exchange, $global.HSITC2PersonName and some of the officials leave, and a lower-ranking Halo Dynamics official approaches you.
 
-""$SirOrMadam, I am the secretary of the Halo Dynamics embassy in Kazeron. You can call me Vasily."" He checks your nameplate. ""As per our standard protocol, we can provide you with transport and accommodation. Would you like to stay at the accommodations we've arranged, or would you rather arrange your own?""",,
+""$PlayerSirOrMadam, I am the secretary of the Halo Dynamics embassy in Kazeron. You can call me Vasily."" He checks your nameplate. ""As per our standard protocol, we can provide you with transport and accommodation. Would you like to stay at the accommodations we've arranged, or would you rather arrange your own?""",,
 HSI_TC2_3_1_AskAboutCrew,HSITC2OnArrivalChoice,!$AskedCrew,,,"HSI_TC2_OnArrival_AskCrew:""What about my crew?""",
 HSI_TC2_3_1_AskAboutHotel,HSITC2OnArrivalChoice,,,,"HSI_TC2_OnArrival_GoToHotel:""Take me there.""",
 HSI_TC2_3_1_AskAboutAlone,HSITC2OnArrivalChoice,,,,"HSI_TC2_OnArrival_Alone:""No need to trouble yourself, I'll find a place myself.""",
@@ -750,7 +754,7 @@ HSITC2VisitDirectorRoleDescendantContinue,DialogOptionSelected,$option == HSI_TC
 Seeing that you seem hesitant to join the conversation, the Director gestures for you to investigate on your own. The professor doesn't object, allowing you to leave the study.",HSI_TC2_Visit_SearchTheHouse:Search elsewhere,
 HSITC2VisitDirectorRoleCollegueContinue,DialogOptionSelected,$option == HSI_TC2_Visit_DirectorPlayAs‌Collegue‌,,"""Our senior colleague is far too busy to spare the time, with several research projects that require her supervision."" The Director gives an apologetic smile. ""When she heard the department hadn't been able to resolve your problem, she specifically sent me to take care of it.""
 
-The Director opens her Tripad, takes out a stylus, then seems to suddenly remember your presence. ""This is my assistant. I'd like $HeOrShe to examine the house while I go over the details with you. Would that be alright, Professor?""
+The Director opens her TriPad, takes out a stylus, then seems to suddenly remember your presence. ""This is my assistant. I'd like $HeOrShe to examine the house while I go over the details with you. Would that be alright, Professor?""
 
 The professor nods in agreement. As the Director begins to inquire about various details, you leave the study and start your investigation.",HSI_TC2_Visit_SearchTheHouse:Search elsewhere,
 HSITC2VisitDirectorRoleFakeTrueContinue,DialogOptionSelected,$option == HSI_TC2_Visit_DirectorPlayAsTrue,$awareness = true 0,"""What's really going on here, Tarada? I've read the report, but this seems even more complicated than I expected."" The Director's expression grows serious. ""Let's think about what we might have overlooked.""
@@ -834,7 +838,7 @@ Turning to the Director, he says: ""You've brought along quite an interesting as
 
 That strange calling sensation doesn't return. You can't tell whether it has given up, or whether the Professor has nothing to do with it after all.
 
-The Director laughs as well. It is a laugh unlike anything you've ever seen from her. She shakes her head. ""$SirOrMadam, there's no one else here.""",HSITC2Think:(silence),
+The Director laughs as well. It is a laugh unlike anything you've ever seen from her. She shakes her head. ""$PlayerSirOrMadam, there's no one else here.""",HSITC2Think:(silence),
 HSITC2VisitRUN,DialogOptionSelected,$option == HSITC2RUN,,"You don't wait for the Professor's reply. None of this matters anymore. You turn away, leaving the conversation, playing out behind you like an answering machine, behind you in the study.
 
 Once you realized everything you've seen is an illusion, the house's spell had lost much of its power. You finally hear a buzzing sound, one that has been going on for a long time. The warm air inside the house gradually grows cold and lifeless.
@@ -878,7 +882,7 @@ The Director knocks on the door. After a long wait, it finally opens.
 A gaunt woman with disheveled hair stands in the doorway, glaring at the two of you with evident displeasure.",,
 HSITC2End11,DialogOptionSelected,$option == HSI_TC2_End_11,HSIAddDelayedFire HSI_TC2_End_12 4,"The Director takes two steps back, as if trying to use you to shield herself from the woman's gaze. You glance at her, and she quickly abandons the attempt.
 
-""Siran。"" Her voice is gentle, tinged with helplessness. ""You know why I'm here. You can't keep avoiding reality forever.""",,
+""Siran."" Her voice is gentle, tinged with helplessness. ""You know why I'm here. You can't keep avoiding reality forever.""",,
 HSITC2End12,DialogOptionSelected,$option == HSI_TC2_End_12,,"There is no softening of Siran's expression. She looks from the Director to you, then says coldly: ""This is all I have left to hold on to. Why? I'm not hurting anyone. What gives you the right to make this decision for me?""
 
 The Director falls silent.","HSITC2EndSilence:(silence)
@@ -896,7 +900,8 @@ HSITC2EndSilence2,DialogOptionSelected,$option == HSITC2EndSilence2,HSIAddDelaye
 The Director looks at her gently. After a moment, she continues: ""How about we discuss this somewhere else?""
 
 She holds out her hand to Siran.",,
-HSITC2EndSilence3,DialogOptionSelected,$option == HSITC2EndSilence3,$global.HSITC2Finished = true,"Siran ignores her and walks past you toward the stairs.
+HSITC2EndSilence3,DialogOptionSelected,$option == HSITC2EndSilence3,"$global.HSITC2Finished = true
+$global.HSITC2Done = true","Siran ignores her and walks past you toward the stairs.
 
 The Director shakes her head, then gestures for you to follow her out.",cutCommLink:Leave,
 HSITC2EndProf,DialogOptionSelected,$option == HSITC2EndProf,HSIAddDelayedFire HSITC2EndProf2 7,"Siran glares angrily at you. ""And what do you know, to dare tell me what he would think?""
@@ -904,7 +909,8 @@ HSITC2EndProf,DialogOptionSelected,$option == HSITC2EndProf,HSIAddDelayedFire HS
 ""So you'd rather turn him into a ghost, bound to this place? Would he want that?"" You meet Siran's gaze and speak slowly, emphasizing every word. ""Don't you feel guilty towards him?""
 
 Truthfully, you aren't quite sure what has gotten into you. This shouldn't have anything to do with you. Perhaps it was simply the tension of the moment, or perhaps you're still unhappy about how close you came to being trapped here yourself.",,
-HSITC2EndProf2,DialogOptionSelected,$option == HSITC2EndProf2,$global.HSITC2Finished = true,"Siran recoils as though struck. She unconsciously tightens her fingers around the doorframe, her knuckles turning white. ""No... That's not how it is.""
+HSITC2EndProf2,DialogOptionSelected,$option == HSITC2EndProf2,"$global.HSITC2Finished = true
+$global.HSITC2Done = true","Siran recoils as though struck. She unconsciously tightens her fingers around the doorframe, her knuckles turning white. ""No... That's not how it is.""
 
 ""No..."" Strength seems to drain from her, and her hand slips from the doorframe as she begins to pitch forward. Fortunately, the Director catches her. 
 
@@ -924,12 +930,13 @@ HSITC2EndWalkAway2,DialogOptionSelected,$option == HSITC2EndWalkAway2,HSIAddDela
 
 She says nothing more and continues downstairs. You shrug and follow. As you descend, both of you unconsciously quicken your pace. Just as you're about to leave the house, a third set of footsteps joins yours on the stairs.",,
 HSITC2EndWalkAway3,DialogOptionSelected,$option == HSITC2EndWalkAway3,"$global.HSITC2Finished = true
-$global.HSITC2JustFinished = true 15","Siran catches up with you. Her expression is still rather sour. ""You didn't need to come.""
+$global.HSITC2JustFinished = true 15
+$global.HSITC2Done = true","Siran catches up with you. Her expression is still rather sour. ""You didn't need to come.""
 
 Then, in a soft voice, seemingly directed at you alone, she adds, ""I'm sorry.""",cutCommLink:Leave,
 ,,,,,,
 #期望现实 后日谈,,,,,,
-HSITC2AStart,PopulateOptions,"$global.HSITC2Finished
+HSITC2AStart,PopulateOptions,"$global.HSITC2Done
 !$global.HSITC2AFinished
 $isPerson
 HSIPersonIdentityCheck PersonIsTheCommissioner",,,"HSITC2AStart:""Are you okay?""",
@@ -979,7 +986,7 @@ HSISetPerson ShowCommissionerTTMissionBar","You open your mouth to speak, but th
 She leans close, and speaks softly into your ear: ""Here there are eyes everywhere. Be careful. A sound jammer keeps them from hearing us as long as we whisper, so keep your voice down.""
 
 You feel her breath in your ear get further away.","HSI_TTMission_Met2:""Looks like I got involved in some kind of a big deal?""",
-HSI_TTMission_Met2,DialogOptionSelected,$option == HSI_TTMission_Met2,,"With a barely noticeable nod, she turns to lean on your shoulder. A few taps on the Tripad reveals a tiny file, showing the title ""Deputy Chief"" of the Security Department Field Division, assigned to Persean Sector 3, a position with understated significance. You quickly grasp the situation, ask for a drink as a cover, and use the chance to discreetly observe everyone in the bar.
+HSI_TTMission_Met2,DialogOptionSelected,$option == HSI_TTMission_Met2,,"With a barely noticeable nod, she turns to lean on your shoulder. A few taps on the TriPad reveals a tiny file, showing the title ""Deputy Chief"" of the Security Department Field Division 3, assigned to the Persean Sector, a position with understated significance. You quickly grasp the situation, ask for a drink as a cover, and use the chance to discreetly observe everyone in the bar.
 
 You suspect one of the patrons is an agent, and while the bartender seems unremarkable, you feel a sense of dissonance from him that you can't quite explain. You wonder what they're planning. The look in the patron's eyes is sharp enough to keep you on edge. You glance down at the Director, hoping she has more to say.
 
@@ -1016,7 +1023,7 @@ HSI_TTMission_Met7,DialogOptionSelected,$option == HSI_TTMission_Met7,,"The word
 
 After you dodge three waves of strikes, the Tri-Tachyon agent shifts tactics, and you begin to lose track of his position. Did he leave, or...?
 
-A synthesized voice comes from behind, nearly overlapping with a muffled groan: ""Step forward, $playerName $PlayerSirOrMadam, and mind the knife behind you.""",HSI_TTMission_Met8:Carefully do as you are told,
+A synthesized voice comes from behind, nearly overlapping with a muffled groan: ""Step forward, $PlayerSirOrMadam, and mind the knife behind you.""",HSI_TTMission_Met8:Carefully do as you are told,
 HSI_TTMission_Met8,DialogOptionSelected,$option == HSI_TTMission_Met8,,"You take a few steps before turning around. The Tri-Tachyon agent has been impaled through the heart, his lifeless body being dragged out of sight behind cover. Just then, the Director incapacitates the agent who first appeared and runs toward you.
 
 The Director first looks you over, and after confirming that you were unhurt, shifts her gaze to the air in front of you, ""Master Faris, was this the extent of your preparation?""
@@ -1087,7 +1094,7 @@ You start to devise a plan.
 ","HSI_TTMission_BattleBrief_1:""Then our first step is to get a ship.""",
 HSI_TTMission_BattleBrief_1,DialogOptionSelected,$option == HSI_TTMission_BattleBrief_1,,"""I know just the thing... in fact, this was the original plan. Covert Ops controls a classified weapons development facility here which houses a humanoid mech of unknown technological origin. It's strong enough to handle anything we might face in low orbit, but when it comes to high orbit, we can only hope they can't outrun us.""
 
-""Lucily for us, it's also a two seater, yet only requires a single operator. The original plan was to retrieve it through other means, but the operation was paused due to the peace talks, just as we happen to need it.""
+""Luckily for us, it's also a two seater, yet only requires a single operator. The original plan was to retrieve it through other means, but the operation was paused due to the peace talks, just as we happen to need it.""
 
 You suddenly feel like she's been orchestrating this for a while, like an author writing some clichéd hero story eagerly setting the scene for this exact twist, but at this point, there is no other way.","HSI_TTMission_StartBattle:Well, it has to end somehow",
 HSI_TTMission_StartBattle,DialogOptionSelected,$option == HSI_TTMission_StartBattle,"ShowLargePlanet
@@ -1146,12 +1153,12 @@ HSI_TTMission_After_3_1,DialogOptionSelected,$option == HSI_TTMission_After_2_1,
 
 The Director walks over to the massive bookshelf in her office. You watch as she idly runs her fingers along the book spines, as though browsing through a collection of history books. You lack the historical knowledge to recognize the entities written on the spines, such as the ""United Earth Directorate"" or the ""Scyldari Confederacy"". Before long, she makes her way to the literature section and pulls out a beautifully printed book from the shelf.","HSI_TTMission_After_3:""<<The Chameleon>>?""",
 HSI_TTMission_After_3_2,DialogOptionSelected,$option == HSI_TTMission_After_2_2,"$global.HSI_TTMission_Apostle_Got = true
-AdjustRepPerson HSI_TheCommisioner FRIENDLY 1","""Alright then."" The Director turns her gaze back to the Tripad before her. ""Burn bright, Captain $playerName.""",cutCommLink:Maybe there is something else to do,
+AdjustRepPerson HSI_TheCommisioner FRIENDLY 1","""Alright then."" The Director turns her gaze back to the TriPad before her. ""Burn bright, Captain $playerName.""",cutCommLink:Maybe there is something else to do,
 HSI_TTMission_After_4,DialogOptionSelected,$option == HSI_TTMission_After_3,"HSITCEventFight AddShipTTMission
 AdjustRepPerson HSI_TheCommisioner FRIENDLY 1
 $global.HSI_TTMission_Apostle_Got = true","""You'll find it useful, Captain $playerName."" The Director speaks with a smirk in her voice. ""But that's not necessarily a bad thing.""
 
-She taps her Tripad a few times, then turns her attention to the trinkets on the table, as if searching for one to give you. You are not particularly eager to add your collection of trinkets, especially those of unknown origin and purpose but are clearly not just decorative.
+She taps her TriPad a few times, then turns her attention to the trinkets on the table, as if searching for one to give you. You are not particularly eager to add your collection of trinkets, especially those of unknown origin and purpose but are clearly not just decorative.
 
 Fortunately, she quickly abandons the idea, ""Head to the dock, Captain $playerName.""",cutCommLink:Head to the dock,
 #END 和平使命,,,,,,
